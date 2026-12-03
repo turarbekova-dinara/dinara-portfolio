@@ -2,6 +2,9 @@ import { Play, Plus, ShoppingBag } from "lucide-react";
 import { BrandIcon } from "./BrandIcon";
 import { asset, externalLinkProps, getYouTubeId, hasLink } from "../lib/links";
 import type { CreativeWork } from "../data/types";
+import { useLang } from "../i18n/LanguageContext";
+import { ui } from "../i18n/ui";
+import { categoryLabels } from "../data/creative";
 
 const platformName: Record<CreativeWork["platform"], string> = {
   youtube: "YouTube",
@@ -27,9 +30,11 @@ const frames = [
 const jpWords = ["編集", "動画", "アニメ", "マンガ", "創作", "物語", "商品"];
 
 export function VideoCard({ work, index }: { work: CreativeWork; index: number }) {
+  const { t } = useLang();
+  const c = ui.sections.creative;
   const thumb = thumbnailFor(work);
   const linked = hasLink(work.url);
-  const isStore = work.category === "Digital products";
+  const isStore = work.category === "store";
 
   const inner = (
     <>
@@ -63,7 +68,7 @@ export function VideoCard({ work, index }: { work: CreativeWork; index: number }
         </div>
         {work.views && (
           <span className="absolute right-4 top-5 rounded-full bg-sakura/90 px-2.5 py-1 font-mono text-[10px] font-bold text-night">
-            {work.views}
+            {t(work.views)}
           </span>
         )}
 
@@ -82,16 +87,16 @@ export function VideoCard({ work, index }: { work: CreativeWork; index: number }
         <div className="absolute inset-x-0 bottom-0 p-5">
           {work.isPlaceholder && (
             <span className="mb-2 inline-block rounded-full bg-sakura px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-night">
-              Sample
+              {t(ui.common.sample)}
             </span>
           )}
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-blue-soft">{work.category}</p>
-          <h3 className="mt-1 font-display text-xl leading-tight text-white">{work.title}</h3>
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-blue-soft">{t(categoryLabels[work.category])}</p>
+          <h3 className="mt-1 font-display text-xl leading-tight text-white">{t(work.title)}</h3>
         </div>
       </div>
       <p className="mt-3 flex items-center justify-between gap-3 px-1 text-sm text-muted">
-        <span>{work.note}</span>
-        <span className="shrink-0 text-xs text-violet-soft">{linked ? (isStore ? "Visit store ↗" : "Watch ↗") : "Add link"}</span>
+        <span>{t(work.note)}</span>
+        <span className="shrink-0 text-xs text-violet-soft">{linked ? t(isStore ? c.store : c.watch) : t(c.addLink)}</span>
       </p>
     </>
   );
@@ -102,7 +107,7 @@ export function VideoCard({ work, index }: { work: CreativeWork; index: number }
         href={work.url}
         {...externalLinkProps}
         className="group block"
-        aria-label={`${work.title} on ${isStore ? "Gumroad" : platformName[work.platform]} (opens in a new tab)`}
+        aria-label={`${t(work.title)} — ${isStore ? "Gumroad" : platformName[work.platform]} ${t(ui.common.newTab)}`}
       >
         {inner}
       </a>
