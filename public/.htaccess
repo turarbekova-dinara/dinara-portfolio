@@ -1,0 +1,35 @@
+# InfinityFree / Apache configuration for the static portfolio build.
+
+# Always use HTTPS (NFR-05)
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# UTF-8 for HTML, CSS and JS so Kazakh and Cyrillic letters display correctly
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js
+
+# Basic security headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Cache fingerprinted assets for a long time, HTML not at all
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>
+
+# Custom 404 → back to the home page
+ErrorDocument 404 /index.html
+
+# Don't list directory contents
+Options -Indexes
