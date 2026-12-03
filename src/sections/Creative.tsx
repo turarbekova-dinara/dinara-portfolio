@@ -1,37 +1,34 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { BarChart3 } from "lucide-react";
 import { SectionHeading } from "../components/SectionHeading";
 import { Reveal } from "../components/Reveal";
 import { VideoCard } from "../components/VideoCard";
 import { BrandIcon } from "../components/BrandIcon";
-import { creativeHighlights, creativeWorks } from "../data/creative";
+import { analytics, categoryLabels, creativeHighlights, creativeWorks } from "../data/creative";
 import { creativeTools } from "../data/skills";
 import { creatorAccounts } from "../data/socials";
 import { externalLinkProps, hasLink } from "../lib/links";
+import { useLang } from "../i18n/LanguageContext";
+import { ui } from "../i18n/ui";
+import type { CreativeCategory } from "../data/types";
 
 export function Creative() {
-  const categories = useMemo(() => ["All", ...Array.from(new Set(creativeWorks.map((w) => w.category)))], []);
-  const [filter, setFilter] = useState("All");
-  const shown = filter === "All" ? creativeWorks : creativeWorks.filter((w) => w.category === filter);
+  const { lang, t } = useLang();
+  const s = ui.sections.creative;
+  const categories = useMemo(() => Array.from(new Set(creativeWorks.map((w) => w.category))), []);
+  const [filter, setFilter] = useState<CreativeCategory | "all">("all");
+  const shown = filter === "all" ? creativeWorks : creativeWorks.filter((w) => w.category === filter);
+  const g = analytics.gumroad;
+  const nf = new Intl.NumberFormat(lang === "en" ? "en-US" : lang === "ru" ? "ru-RU" : "kk-KZ");
+  const maxSource = Math.max(...g.sources.map((x) => x.views));
 
   return (
     <section id="creative" className="relative py-24 md:py-32" aria-labelledby="creative-title">
-      {/* stronger glow behind the studio section */}
       <div className="pointer-events-none absolute inset-x-0 top-40 mx-auto h-[600px] max-w-5xl rounded-full bg-violet/20 blur-[120px]" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
-        <SectionHeading
-          id="creative-title"
-          index="05"
-          jp="編集"
-          eyebrow="Creative portfolio"
-          title={
-            <>
-              The <span className="text-gradient">studio</span> side.
-            </>
-          }
-          intro="I've been editing videos since 2020 — anime and manga edits, Alight Motion tutorials, transition packs for other editors, and product videos for Kaspi. It's where I learned rhythm, timing and attention to detail."
-        />
+        <SectionHeading id="creative-title" index="06" jp="編集" eyebrow={s.eyebrow} heading={s.title} intro={s.intro} />
 
         {/* Audience */}
         <Reveal>
@@ -48,19 +45,13 @@ export function Creative() {
                   </div>
                   <p className="mt-6 font-display text-5xl leading-none text-gradient">{a.audience}</p>
                   <p className="mt-2 text-sm text-muted">
-                    {a.audienceLabel}
-                    {a.extra && <span className="text-sakura"> · {a.extra}</span>}
+                    {t(a.audienceLabel)}
+                    {a.extra && <span className="text-sakura"> · {t(a.extra)}</span>}
                   </p>
                 </>
               );
               return hasLink(a.url) ? (
-                <a
-                  key={a.platform}
-                  href={a.url}
-                  {...externalLinkProps}
-                  aria-label={`${a.label} ${a.handle}, ${a.audience} ${a.audienceLabel} (opens in a new tab)`}
-                  className="panel panel-hover block p-7"
-                >
+                <a key={a.platform} href={a.url} {...externalLinkProps} aria-label={`${a.label} ${a.handle}: ${a.audience} ${t(a.audienceLabel)} ${t(ui.common.newTab)}`} className="panel panel-hover block p-7">
                   {content}
                 </a>
               ) : (
@@ -72,11 +63,72 @@ export function Creative() {
           </div>
         </Reveal>
 
+        {/* Real analytics */}
+        <Reveal className="mt-8">
+          <div className="panel grid gap-8 p-7 md:grid-cols-2 md:p-9">
+            <div>
+              <h3 className="flex items-center gap-2 font-display text-2xl">
+                <BarChart3 className="size-6 text-sakura" aria-hidden="true" /> {t(s.analytics)}
+              </h3>
+              <p className="mt-2 text-sm text-muted">YouTube · @kirs1ein</p>
+              <dl className="mt-6 grid grid-cols-2 gap-4">
+                {analytics.youtube.map((x) => (
+                  <div key={x.label.en} className="rounded-2xl border border-line bg-white/[0.03] p-4">
+                    <dd className="font-display text-3xl text-white">{x.value}</dd>
+                    <dt className="mt-1 text-sm text-muted">{t(x.label)}</dt>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div>
+              <h3 className="flex items-center gap-2 font-display text-2xl">
+                <span className="[--icon-cutout:var(--color-night)]">
+                  <BrandIcon platform="gumroad" className="size-5" />
+                </span>
+                {t(s.gumroadTitle)}
+              </h3>
+              <p className="mt-2 text-sm text-muted">{t(s.gumroadPeriod)}</p>
+              <div className="mt-6 grid grid-cols-3 gap-2 text-center sm:gap-3">
+                {[
+                  { v: nf.format(g.products), l: { kk: "өнім", ru: "продуктов", en: "products" } },
+                  { v: nf.format(g.sales), l: { kk: "сатылым", ru: "продаж", en: "sales" } },
+                  { v: nf.format(g.views), l: { kk: "қаралым", ru: "просмотров", en: "page views" } },
+                ].map((x) => (
+                  <div key={x.l.en} className="rounded-2xl border border-line bg-white/[0.03] px-1.5 py-3 sm:p-3">
+                    <p className="font-display text-base text-white sm:text-2xl">{x.v}</p>
+                    <p className="mt-1 text-[11px] leading-tight text-muted sm:text-xs">{t(x.l)}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-blue-soft">{t(s.trafficSources)}</p>
+              <ul className="mt-3 space-y-3">
+                {g.sources.map((src) => {
+                  const name = typeof src.name === "string" ? src.name : t(src.name);
+                  return (
+                    <li key={name}>
+                      <div className="flex justify-between text-sm">
+                        <span>{name}</span>
+                        <span className="font-mono text-violet-soft">
+                          {nf.format(src.views)} · {Math.round((src.views / g.views) * 100)}%
+                        </span>
+                      </div>
+                      <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/10">
+                        <div className="h-full rounded-full bg-gradient-to-r from-violet to-blue" style={{ width: `${(src.views / maxSource) * 100}%` }} />
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+            <p className="text-xs text-muted/80 md:col-span-2">{t(s.analyticsNote)}</p>
+          </div>
+        </Reveal>
+
         <Reveal className="mt-8 grid grid-cols-2 gap-6 border-y border-line py-8 md:grid-cols-4">
           {creativeHighlights.map((h) => (
-            <div key={h.label}>
+            <div key={h.label.en}>
               <p className="font-display text-3xl text-white">{h.value}</p>
-              <p className="mt-1 text-sm text-muted">{h.label}</p>
+              <p className="mt-1 text-sm text-muted">{t(h.label)}</p>
             </div>
           ))}
         </Reveal>
@@ -84,23 +136,21 @@ export function Creative() {
         {/* Filters */}
         <Reveal className="mt-16 flex flex-col gap-6">
           <h3 className="font-display text-3xl">
-            Selected work <span className="ml-2 font-sans text-base tracking-[0.3em] text-sakura">作品集</span>
+            {t(s.selected)} <span className="ml-2 font-sans text-base tracking-[0.3em] text-sakura" lang="ja" aria-hidden="true">作品集</span>
           </h3>
           <div className="-mx-5 overflow-x-auto px-5 md:mx-0 md:overflow-visible md:px-0">
-            <div className="flex w-max gap-2 md:w-auto md:flex-wrap" role="group" aria-label="Filter work by category">
-              {categories.map((c) => (
+            <div className="flex w-max gap-2 md:w-auto md:flex-wrap" role="group" aria-label={t(s.filter)}>
+              {(["all", ...categories] as const).map((c) => (
                 <button
                   key={c}
                   type="button"
                   onClick={() => setFilter(c)}
                   aria-pressed={filter === c}
                   className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold transition-all ${
-                    filter === c
-                      ? "btn-primary text-white"
-                      : "border border-violet/25 bg-white/[0.03] text-muted hover:border-violet/60 hover:text-white"
+                    filter === c ? "btn-primary text-white" : "border border-violet/25 bg-white/[0.03] text-muted hover:border-violet/60 hover:text-white"
                   }`}
                 >
-                  <span className="relative z-10">{c}</span>
+                  <span className="relative z-10">{c === "all" ? t(s.all) : t(categoryLabels[c])}</span>
                 </button>
               ))}
             </div>
@@ -110,14 +160,7 @@ export function Creative() {
         <motion.ul layout className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {shown.map((w) => (
-              <motion.li
-                key={w.title}
-                layout
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.35 }}
-              >
+              <motion.li key={w.title.en} layout initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.35 }}>
                 <VideoCard work={w} index={creativeWorks.indexOf(w)} />
               </motion.li>
             ))}
@@ -126,13 +169,13 @@ export function Creative() {
 
         <Reveal className="panel mt-20 p-7 md:flex md:items-center md:justify-between md:gap-10 md:p-9">
           <div className="max-w-sm">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-sakura">Toolkit · 道具</p>
-            <p className="mt-2 font-display text-2xl">Editing software I work with</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-sakura">{t(s.toolkit)}</p>
+            <p className="mt-2 font-display text-2xl">{t(s.software)}</p>
           </div>
           <ul className="mt-6 flex flex-wrap gap-2 md:mt-0 md:justify-end">
-            {creativeTools.map((t) => (
-              <li key={t} className="rounded-full border border-violet/30 bg-violet/10 px-4 py-2 text-sm text-ink/90">
-                {t}
+            {creativeTools.map((tool) => (
+              <li key={tool} className="rounded-full border border-violet/30 bg-violet/10 px-4 py-2 text-sm text-ink/90">
+                {tool}
               </li>
             ))}
           </ul>

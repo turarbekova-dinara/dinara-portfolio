@@ -3,11 +3,14 @@ import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { Button } from "../components/Button";
 import { SocialIconRow } from "../components/SocialIconRow";
 import { profile } from "../data/profile";
+import { useLang } from "../i18n/LanguageContext";
+import { ui } from "../i18n/ui";
 import { socials } from "../data/socials";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
+  const { t } = useLang();
   const reduce = useReducedMotion();
   const fade = (delay: number) =>
     reduce
@@ -44,34 +47,34 @@ export function Hero() {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-sakura opacity-70" />
               <span className="relative inline-flex size-2 rounded-full bg-sakura" />
             </span>
-            {profile.location} · KBTU
+            {t(profile.location)} · KBTU
           </motion.p>
 
           <motion.h1
             {...fade(0.1)}
             id="hero-title"
-            className="mt-8 font-display text-[clamp(3.2rem,9vw,7rem)] leading-[0.95] tracking-tight"
+            className="mt-8 font-display text-[clamp(2.1rem,9.6vw,6.5rem)] leading-[1.05] [overflow-wrap:anywhere] tracking-tight"
           >
-            Hi, I'm
+            {t(ui.hero.hi)}
             <br />
-            <span className="text-gradient drop-shadow-[0_0_40px_rgb(139_92_246/0.45)]">{profile.firstName}.</span>
+            <span className="text-gradient drop-shadow-[0_0_40px_rgb(139_92_246/0.45)]">{t(ui.hero.name)}</span>
           </motion.h1>
 
           <motion.p {...fade(0.2)} className="mt-8 text-lg font-bold text-white md:text-xl">
-            {profile.role}
+            {t(ui.hero.role)}
           </motion.p>
 
           <motion.p {...fade(0.28)} className="mt-3 max-w-xl text-lg leading-relaxed text-muted">
-            {profile.tagline}
+            {t(ui.hero.tagline)}
           </motion.p>
 
           <motion.div {...fade(0.36)} className="mt-10 flex flex-wrap gap-3">
             <Button href="#projects">
-              Explore My Work
+              {t(ui.hero.explore)}
               <ArrowDownRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
             </Button>
-            <Button href="#find-me" variant="ghost">
-              Connect With Me
+            <Button href="#contact" variant="ghost">
+              {t(ui.hero.connect)}
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </Button>
           </motion.div>

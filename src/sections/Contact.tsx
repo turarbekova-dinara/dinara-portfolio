@@ -1,107 +1,264 @@
-import { ArrowRight, Mail, MapPin } from "lucide-react";
-import { Button } from "../components/Button";
+import { useId, useState } from "react";
+import type { FormEvent } from "react";
+import { ArrowRight, CheckCircle2, Info, Mail, MapPin, ShieldCheck } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { BrandIcon } from "../components/BrandIcon";
 import { profile } from "../data/profile";
 import { getSocial } from "../data/socials";
 import { externalLinkProps, hasLink } from "../lib/links";
+import { useLang } from "../i18n/LanguageContext";
+import { ui } from "../i18n/ui";
+import type { L } from "../i18n/types";
 import type { SocialPlatform } from "../data/types";
 
-const contactPlatforms: SocialPlatform[] = ["github", "linkedin", "telegram"];
+type Field = "name" | "email" | "message";
+type Errors = Partial<Record<Field, L>>;
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+/** Pure validation — also used by the docs' test cases. */
+export function validate(values: Record<Field, string>): Errors {
+  const c = ui.sections.contact;
+  const e: Errors = {};
+  if (!values.name.trim()) e.name = c.errRequired;
+  if (!values.email.trim()) e.email = c.errRequired;
+  else if (!EMAIL_RE.test(values.email.trim())) e.email = c.errEmail;
+  const msg = values.message.trim();
+  if (!msg) e.message = c.errRequired;
+  else if (msg.length < 10) e.message = c.errShort;
+  else if (msg.length > 1000) e.message = c.errLong;
+  return e;
+}
 
 export function Contact() {
+  const { lang, t } = useLang();
+  const c = ui.sections.contact;
+  const [pre, hl, post] = c.title[lang];
   const hasEmail = hasLink(profile.email);
+
+  const links: { platform: SocialPlatform; label: string; handle: string; url: string }[] = [
+    { platform: "github", label: "GitHub", handle: getSocial("github")?.handle ?? "", url: getSocial("github")?.url ?? "" },
+    { platform: "linkedin", label: "LinkedIn", handle: getSocial("linkedin")?.handle ?? "", url: getSocial("linkedin")?.url ?? "" },
+    { platform: "telegram", label: "Telegram", handle: profile.telegramContact.handle, url: profile.telegramContact.url },
+  ];
 
   return (
     <section id="contact" className="relative overflow-hidden py-24 md:py-36" aria-labelledby="contact-title">
       <div className="speed-lines pointer-events-none absolute left-1/2 top-1/3 size-[140vmax] -translate-x-1/2 -translate-y-1/2 animate-spin-slow opacity-70" aria-hidden="true" />
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
         <Reveal>
-          <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-violet-soft">
-            <span className="rounded-md bg-violet/20 px-2 py-0.5 ring-1 ring-violet/40">08</span>
-            <span className="font-sans text-sm normal-case tracking-[0.3em] text-blue-soft">連絡</span>
+          <p className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-violet-soft">
+            <span className="rounded-md bg-violet/20 px-2 py-0.5 ring-1 ring-violet/40">10</span>
+            <span className="font-sans text-sm normal-case tracking-[0.3em] text-blue-soft" lang="ja" aria-hidden="true">連絡</span>
             <span className="h-px w-8 bg-gradient-to-r from-violet to-transparent" />
-            <span className="text-muted">Contact</span>
+            <span className="text-muted">{t(c.eyebrow)}</span>
           </p>
-          <h2 id="contact-title" className="mt-6 font-display text-[clamp(2.8rem,8vw,6rem)] leading-[1] tracking-tight">
-            Let's make
-            <br />
-            something <span className="text-gradient">together.</span>
+          <h2 id="contact-title" className="mt-6 max-w-4xl font-display text-[clamp(1.9rem,7.6vw,5.2rem)] leading-[1.1] [overflow-wrap:break-word] tracking-tight">
+            {pre}
+            <span className="text-gradient">{hl}</span>
+            {post}
           </h2>
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted">
-            I'm open to internships, junior frontend roles, student projects and creative collaborations. If you'd like to
-            work together or just say hi, I'd love to hear from you.
-          </p>
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted">{t(c.intro)}</p>
         </Reveal>
 
-        <Reveal delay={0.1} className="mt-12 grid gap-4 md:grid-cols-[1.2fr_1fr]">
-          <div className="panel relative flex flex-col justify-between gap-8 overflow-hidden p-8 md:p-10">
-            <div className="absolute -right-20 -top-20 size-72 rounded-full bg-violet/35 blur-3xl" />
-            <div className="relative">
-              <Mail className="size-6 text-sakura" aria-hidden="true" />
-              <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-blue-soft">Email</p>
-              {hasEmail ? (
-                <a href={`mailto:${profile.email}`} className="mt-1 block break-all font-display text-2xl hover:text-violet-soft md:text-3xl">
-                  {profile.email}
-                </a>
-              ) : (
-                <p className="mt-1 font-display text-2xl text-white/50 md:text-3xl">Email coming soon</p>
-              )}
-              <p className="mt-4 flex items-center gap-2 text-sm text-muted">
-                <MapPin className="size-4" aria-hidden="true" /> {profile.location}
-              </p>
-            </div>
-            <div className="relative flex flex-wrap gap-3">
-              <Button href={hasEmail ? `mailto:${profile.email}` : "#find-me"}>
-                Let's Connect
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-              </Button>
-              {hasLink(profile.resumeUrl) && (
-                <Button href={profile.resumeUrl} variant="ghost" external>
-                  Download CV
-                </Button>
-              )}
-            </div>
-          </div>
+        <Reveal delay={0.1} className="mt-12 grid gap-4 md:grid-cols-[1.25fr_1fr]">
+          <ContactForm hasEmail={hasEmail} />
 
-          <ul className="grid gap-4">
-            {contactPlatforms.map((p) => {
-              const s = getSocial(p);
-              if (!s) return null;
-              const linked = hasLink(s.url);
-              const inner = (
-                <>
-                  <span
-                    className={`grid size-11 place-items-center rounded-xl ${
-                      linked ? "bg-gradient-to-br from-violet to-blue text-white [--icon-cutout:#6d28d9]" : "bg-white/10 text-white/40 [--icon-cutout:var(--color-night)]"
-                    }`}
-                  >
-                    <BrandIcon platform={p} className="size-5" />
-                  </span>
-                  <span className="flex-1">
-                    <span className="block font-bold">{s.label}</span>
-                    <span className="block text-sm text-muted">{linked ? s.handle || "View profile" : "Link coming soon"}</span>
-                  </span>
-                  {linked && <ArrowRight className="size-5 text-muted transition-transform group-hover:translate-x-1 group-hover:text-white" aria-hidden="true" />}
-                </>
-              );
-              const cls = "panel group flex items-center gap-4 p-5";
-              return (
-                <li key={p}>
-                  {linked ? (
-                    <a href={s.url} {...externalLinkProps} className={`${cls} panel-hover`}>
-                      {inner}
-                      <span className="sr-only">(opens in a new tab)</span>
-                    </a>
-                  ) : (
-                    <div className={cls}>{inner}</div>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+          <div className="grid content-start gap-4">
+            <div className="panel flex items-center gap-4 p-5">
+              <span className="grid size-11 place-items-center rounded-xl bg-white/10">
+                <MapPin className="size-5 text-sakura" aria-hidden="true" />
+              </span>
+              <span>
+                <span className="block text-sm text-muted">{t(c.location)}</span>
+                <span className="block font-bold">{t(profile.location)}</span>
+              </span>
+            </div>
+
+            <ul className="grid gap-4">
+              {links.map((l) => {
+                const linked = hasLink(l.url);
+                const inner = (
+                  <>
+                    <span
+                      className={`grid size-11 place-items-center rounded-xl ${
+                        linked ? "bg-gradient-to-br from-violet to-blue text-white [--icon-cutout:#6d28d9]" : "bg-white/10 text-white/40 [--icon-cutout:var(--color-night)]"
+                      }`}
+                    >
+                      <BrandIcon platform={l.platform} className="size-5" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-bold">{l.label}</span>
+                      <span className="block truncate text-sm text-muted">{linked ? l.handle : t(ui.common.linkComingSoon)}</span>
+                    </span>
+                    {linked && <ArrowRight className="size-5 text-muted transition-transform group-hover:translate-x-1 group-hover:text-white" aria-hidden="true" />}
+                  </>
+                );
+                const cls = "panel group flex items-center gap-4 p-5";
+                return (
+                  <li key={l.platform}>
+                    {linked ? (
+                      <a href={l.url} {...externalLinkProps} className={`${cls} panel-hover`}>
+                        {inner}
+                        <span className="sr-only">{t(ui.common.newTab)}</span>
+                      </a>
+                    ) : (
+                      <div className={cls}>{inner}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+
+            <aside className="panel p-6" aria-labelledby="privacy-title">
+              <h3 id="privacy-title" className="flex items-center gap-2 font-display text-lg">
+                <ShieldCheck className="size-5 text-sakura" aria-hidden="true" /> {t(c.privacyTitle)}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{t(c.privacy)}</p>
+            </aside>
+          </div>
         </Reveal>
       </div>
     </section>
+  );
+}
+
+function ContactForm({ hasEmail }: { hasEmail: boolean }) {
+  const { t } = useLang();
+  const c = ui.sections.contact;
+  const uid = useId();
+  const [values, setValues] = useState<Record<Field, string>>({ name: "", email: "", message: "" });
+  const [errors, setErrors] = useState<Errors>({});
+  const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
+  const [status, setStatus] = useState<"idle" | "sent" | "noEmail">("idle");
+
+  const update = (f: Field, v: string) => {
+    const next = { ...values, [f]: v };
+    setValues(next);
+    if (touched[f]) setErrors(validate(next));
+  };
+
+  const onSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const errs = validate(values);
+    setErrors(errs);
+    setTouched({ name: true, email: true, message: true });
+    if (Object.keys(errs).length > 0) {
+      const first = (["name", "email", "message"] as Field[]).find((f) => errs[f]);
+      document.getElementById(`${uid}-${first}`)?.focus();
+      return;
+    }
+    if (!hasEmail) {
+      setStatus("noEmail");
+      return;
+    }
+    const subject = encodeURIComponent(`Portfolio — ${values.name.trim()}`);
+    const body = encodeURIComponent(`${values.message.trim()}\n\n— ${values.name.trim()} (${values.email.trim()})`);
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    setStatus("sent");
+  };
+
+  const fieldCls = (f: Field) =>
+    `mt-2 w-full rounded-xl border bg-night/60 px-4 py-3 text-base text-white placeholder:text-muted/60 outline-none transition focus:border-violet focus:ring-2 focus:ring-violet/40 ${
+      errors[f] ? "border-sakura" : "border-line"
+    }`;
+
+  const renderError = (f: Field) =>
+    errors[f] ? (
+      <p id={`${uid}-${f}-err`} className="mt-1.5 text-sm text-sakura" role="alert">
+        {t(errors[f]!)}
+      </p>
+    ) : null;
+
+  return (
+    <div className="panel relative overflow-hidden p-7 md:p-9">
+      <div className="absolute -right-20 -top-20 size-72 rounded-full bg-violet/30 blur-3xl" />
+      <h3 className="relative flex items-center gap-2 font-display text-2xl">
+        <Mail className="size-6 text-sakura" aria-hidden="true" /> {t(c.formTitle)}
+      </h3>
+
+      <form className="relative mt-6 space-y-5" noValidate onSubmit={onSubmit}>
+        {(["name", "email"] as Field[]).map((f) => (
+          <div key={f}>
+            <label htmlFor={`${uid}-${f}`} className="text-sm font-bold">
+              {t(f === "name" ? c.name : c.email)} <span className="text-sakura" aria-hidden="true">*</span>
+            </label>
+            <input
+              id={`${uid}-${f}`}
+              name={f}
+              type={f === "email" ? "email" : "text"}
+              autoComplete={f === "email" ? "email" : "name"}
+              inputMode={f === "email" ? "email" : undefined}
+              maxLength={f === "email" ? 120 : 80}
+              placeholder={f === "email" ? "name@mail.com" : t(c.namePh)}
+              value={values[f]}
+              onChange={(e) => update(f, e.target.value)}
+              onBlur={() => {
+                setTouched((x) => ({ ...x, [f]: true }));
+                setErrors(validate(values));
+              }}
+              aria-invalid={Boolean(errors[f])}
+              aria-describedby={errors[f] ? `${uid}-${f}-err` : undefined}
+              aria-required="true"
+              className={fieldCls(f)}
+            />
+            {renderError(f)}
+          </div>
+        ))}
+
+        <div>
+          <label htmlFor={`${uid}-message`} className="text-sm font-bold">
+            {t(c.message)} <span className="text-sakura" aria-hidden="true">*</span>
+          </label>
+          <textarea
+            id={`${uid}-message`}
+            name="message"
+            rows={5}
+            placeholder={t(c.messagePh)}
+            value={values.message}
+            onChange={(e) => update("message", e.target.value)}
+            onBlur={() => {
+              setTouched((x) => ({ ...x, message: true }));
+              setErrors(validate(values));
+            }}
+            aria-invalid={Boolean(errors.message)}
+            aria-describedby={`${uid}-message-count${errors.message ? ` ${uid}-message-err` : ""}`}
+            aria-required="true"
+            className={`${fieldCls("message")} resize-y`}
+          />
+          <div className="flex items-start justify-between gap-3">
+            {renderError("message") ?? <span />}
+            <span id={`${uid}-message-count`} className="mt-1.5 shrink-0 font-mono text-xs text-muted">
+              {values.message.trim().length}/1000
+            </span>
+          </div>
+        </div>
+
+        <button type="submit" className="btn-primary group inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold text-white sm:w-auto">
+          <span className="relative z-10 inline-flex items-center gap-2">
+            {t(c.send)}
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </button>
+        <p className="text-xs text-muted">{t(c.sendHint)}</p>
+
+        <div aria-live="polite">
+          {status === "sent" && (
+            <p className="flex items-start gap-2 rounded-xl border border-violet/40 bg-violet/10 p-3 text-sm">
+              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-sakura" aria-hidden="true" />
+              <span>
+                {t(c.success)} <a href={`mailto:${profile.email}`} className="font-bold text-violet-soft underline">{profile.email}</a>
+              </span>
+            </p>
+          )}
+          {status === "noEmail" && (
+            <p className="flex items-start gap-2 rounded-xl border border-blue/40 bg-blue/10 p-3 text-sm">
+              <Info className="mt-0.5 size-4 shrink-0 text-blue-soft" aria-hidden="true" />
+              <span>{t(c.noEmail)}</span>
+            </p>
+          )}
+        </div>
+      </form>
+    </div>
   );
 }

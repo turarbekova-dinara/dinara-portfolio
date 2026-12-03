@@ -3,12 +3,7 @@ import type { SocialAccount } from "./types";
 /**
  * ─────────────────────────────────────────────
  *  SOCIAL MEDIA LINKS — the ONE place to edit them.
- *
- *  • url: your exact profile link.
- *  • Leave url as "" to hide the link (the site shows "coming soon"
- *    instead of a broken link).
- *  • audience / extra: numbers shown on the cards. Update them
- *    whenever your audience grows.
+ *  url "" = shown as "coming soon" (never a broken link).
  * ─────────────────────────────────────────────
  */
 
@@ -19,9 +14,13 @@ export const socials: SocialAccount[] = [
     handle: "@kirs1ein",
     url: "https://www.youtube.com/@kirs1ein",
     audience: "42.7K",
-    audienceLabel: "subscribers",
-    extra: "6.2M views",
-    blurb: "Alight Motion tutorials, transition packs and anime edits.",
+    audienceLabel: { kk: "жазылушы", ru: "подписчиков", en: "subscribers" },
+    extra: { kk: "6.2M қаралым", ru: "6.2M просмотров", en: "6.2M views" },
+    blurb: {
+      kk: "Alight Motion сабақтары, transition пактар және аниме эдиттер.",
+      ru: "Уроки по Alight Motion, наборы переходов и аниме-эдиты.",
+      en: "Alight Motion tutorials, transition packs and anime edits.",
+    },
     showInHero: true,
   },
   {
@@ -30,9 +29,13 @@ export const socials: SocialAccount[] = [
     handle: "@_datteba_ne",
     url: "https://www.tiktok.com/@_datteba_ne",
     audience: "51.6K",
-    audienceLabel: "followers",
-    extra: "1.6M likes",
-    blurb: "Short-form anime edits, transitions and quick experiments.",
+    audienceLabel: { kk: "жазылушы", ru: "подписчиков", en: "followers" },
+    extra: { kk: "1.6M лайк", ru: "1.6M лайков", en: "1.6M likes" },
+    blurb: {
+      kk: "Қысқа аниме эдиттер, transition-дар және жылдам эксперименттер.",
+      ru: "Короткие аниме-эдиты, переходы и быстрые эксперименты.",
+      en: "Short-form anime edits, transitions and quick experiments.",
+    },
     showInHero: true,
   },
   {
@@ -41,8 +44,12 @@ export const socials: SocialAccount[] = [
     handle: "@kirs1ein",
     url: "https://www.instagram.com/kirs1ein/",
     audience: "12.5K",
-    audienceLabel: "followers",
-    blurb: "Manga and manhwa reels, edits and mini tutorials.",
+    audienceLabel: { kk: "жазылушы", ru: "подписчиков", en: "followers" },
+    blurb: {
+      kk: "Манга мен манхва рилстері, эдиттер және шағын сабақтар.",
+      ru: "Рилсы по манге и манхве, эдиты и мини-уроки.",
+      en: "Manga and manhwa reels, edits and mini tutorials.",
+    },
     showInHero: true,
   },
   {
@@ -51,9 +58,13 @@ export const socials: SocialAccount[] = [
     handle: "@kirs1ein",
     url: "https://t.me/kirs1ein",
     audience: "",
-    audienceLabel: "",
-    blurb: "My channel — updates, presets and new packs.",
-    showInHero: true,
+    audienceLabel: { kk: "", ru: "", en: "" },
+    blurb: {
+      kk: "Арнам — жаңалықтар, пресеттер және жаңа пактар.",
+      ru: "Мой канал — новости, пресеты и новые наборы.",
+      en: "My channel — updates, presets and new packs.",
+    },
+    showInHero: false,
   },
   {
     platform: "gumroad",
@@ -61,8 +72,12 @@ export const socials: SocialAccount[] = [
     handle: "kirs1ein.gumroad.com",
     url: "https://kirs1ein.gumroad.com",
     audience: "19",
-    audienceLabel: "digital products",
-    blurb: "My store of Alight Motion transition packs and presets.",
+    audienceLabel: { kk: "цифрлық өнім", ru: "цифровых продуктов", en: "digital products" },
+    blurb: {
+      kk: "Alight Motion transition пактары мен пресеттерінің дүкені.",
+      ru: "Магазин наборов переходов и пресетов для Alight Motion.",
+      en: "My store of Alight Motion transition packs and presets.",
+    },
     showInHero: false,
   },
   {
@@ -71,8 +86,12 @@ export const socials: SocialAccount[] = [
     handle: "turarbekova-dinara",
     url: "https://github.com/turarbekova-dinara",
     audience: "",
-    audienceLabel: "",
-    blurb: "University labs, team projects and experiments.",
+    audienceLabel: { kk: "", ru: "", en: "" },
+    blurb: {
+      kk: "Университеттік зертханалар, командалық жобалар және эксперименттер.",
+      ru: "Университетские лабораторные, командные проекты и эксперименты.",
+      en: "University labs, team projects and experiments.",
+    },
     showInHero: true,
   },
   {
@@ -81,17 +100,17 @@ export const socials: SocialAccount[] = [
     handle: "Dinara Turarbekova",
     url: "https://www.linkedin.com/in/dinara-turarbekova-173a42426/",
     audience: "",
-    audienceLabel: "",
-    blurb: "Education, courses and professional updates.",
+    audienceLabel: { kk: "", ru: "", en: "" },
+    blurb: {
+      kk: "Білім, курстар және кәсіби жаңалықтар.",
+      ru: "Образование, курсы и профессиональные новости.",
+      en: "Education, courses and professional updates.",
+    },
     showInHero: true,
   },
 ];
 
-/** Helper: find one account by platform. */
-export const getSocial = (platform: SocialAccount["platform"]) =>
-  socials.find((s) => s.platform === platform);
+export const getSocial = (platform: SocialAccount["platform"]) => socials.find((s) => s.platform === platform);
 
-/** Video platforms with audience numbers (used for the creator stats). */
-export const creatorAccounts = socials.filter((s) =>
-  ["youtube", "tiktok", "instagram"].includes(s.platform),
-);
+/** Video platforms with audience numbers (creator stats). */
+export const creatorAccounts = socials.filter((s) => ["youtube", "tiktok", "instagram"].includes(s.platform));

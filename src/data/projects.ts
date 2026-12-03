@@ -2,59 +2,82 @@ import type { Project } from "./types";
 
 /**
  * ─────────────────────────────────────────────
- *  PROJECTS
- *
- *  To add a project: copy one object, paste it into the list and
- *  fill in the fields. isPlaceholder: true shows a "Sample" label.
- *
- *  image: put a screenshot in /public/images/projects/ and write
- *         "images/projects/your-file.png". Leave "" for a generated cover.
- *  githubUrl / demoUrl: leave "" and the button shows "soon" (disabled).
+ *  PROJECTS — only real projects, with links that are safe to publish.
+ *  image: screenshot in /public/images/projects/ ("" = generated cover)
+ *  githubUrl / demoUrl: "" = button shown as "soon" (disabled)
  * ─────────────────────────────────────────────
  */
 
 export const projects: Project[] = [
   {
-    title: "Kesh — Ticket Booking System",
-    description:
-      "Team project for Basics of Information Systems (Team 6, 5 contributors). An event ticket-booking web app. My role was Architecture & Security; I also built seat selection and password reset by email.",
+    title: { kk: "Kesh — билет брондау жүйесі", ru: "Kesh — система бронирования билетов", en: "Kesh — Ticket Booking System" },
+    description: {
+      kk: "«Ақпараттық жүйелер негіздері» пәні бойынша командалық жоба (6-команда, 5 қатысушы). Іс-шараларға билет брондайтын веб-қосымша. Менің рөлім — архитектура және қауіпсіздік; сонымен қатар орын таңдау мен email арқылы құпиясөзді қалпына келтіруді жасадым.",
+      ru: "Командный проект по курсу «Основы информационных систем» (команда 6, 5 участников). Веб-приложение для бронирования билетов на мероприятия. Моя роль — архитектура и безопасность; также я сделала выбор мест и восстановление пароля по email.",
+      en: "Team project for Basics of Information Systems (Team 6, 5 contributors). A web app for booking event tickets. My role was Architecture & Security; I also built seat selection and password reset by email.",
+    },
     technologies: ["React", "TypeScript", "Supabase", "PostgreSQL"],
     githubUrl: "https://github.com/ayozzzn/ticket-booking-system",
     demoUrl: "https://kesh-ruddy.vercel.app",
     image: "",
-    category: "University · team project",
+    category: { kk: "Университет · командалық жоба", ru: "Университет · командный проект", en: "University · team project" },
     isPlaceholder: false,
   },
   {
-    title: "Қазақстан тарихы — Course Website",
-    description:
-      "A 20-week Kazakhstan history course site with weekly video lessons and topic tests, designed to be phone-friendly and easy to share.",
+    title: { kk: "Smart Study веб-қосымшасы", ru: "Веб-приложение Smart Study", en: "Smart Study Web App" },
+    // ← TODO: add one sentence about what the app does for students
+    description: {
+      kk: "Студенттерге арналған командалық веб-қосымша: Angular фронтенді және Django REST бэкенді. Ашық демо нұсқасы тек браузерде жұмыс істейді.",
+      ru: "Командное веб-приложение для студентов: фронтенд на Angular и бэкенд на Django REST. Публичная демо-версия работает только в браузере.",
+      en: "A team web app for students with an Angular frontend and a Django REST backend. The public demo runs in browser-only mode.",
+    },
+    technologies: ["Angular", "Django REST", "Python"],
+    githubUrl: "https://github.com/turarbekova-dinara/smart-study-app",
+    demoUrl: "https://smart-study-app-weld.vercel.app",
+    image: "",
+    category: { kk: "Университет · командалық жоба", ru: "Университет · командный проект", en: "University · team project" },
+    isPlaceholder: false,
+  },
+  {
+    title: { kk: "Қазақстан тарихы — курс сайты", ru: "История Казахстана — сайт курса", en: "Kazakhstan History — Course Website" },
+    description: {
+      kk: "Апта сайынғы видео сабақтар мен тақырыптық тесттері бар 20 апталық курс сайты. Телефонда ыңғайлы әрі бөлісуге оңай.",
+      ru: "Сайт 20-недельного курса по истории Казахстана с еженедельными видеоуроками и тестами по темам. Удобен на телефоне и легко делится.",
+      en: "A 20-week Kazakhstan history course site with weekly video lessons and topic tests, designed to be phone-friendly and easy to share.",
+    },
     technologies: ["HTML", "CSS", "JavaScript", "Vercel"],
     githubUrl: "https://github.com/turarbekova-dinara/kz-tarihy",
     demoUrl: "https://kz-tarihy.vercel.app",
     image: "",
-    category: "Personal project",
+    category: { kk: "Жеке жоба", ru: "Личный проект", en: "Personal project" },
     isPlaceholder: false,
   },
   {
-    title: "Personal Portfolio Website",
-    description:
-      "This website. A responsive portfolio that brings together my studies and my creative work, built with reusable components and data files that are easy to update.",
+    title: { kk: "Жеке портфолио сайты", ru: "Личный сайт-портфолио", en: "Personal Portfolio Website" },
+    description: {
+      kk: "Осы сайт. Software Engineering пәнінің TSIS #01 тапсырмасы: үш тілде (қаз/орыс/ағылш) жұмыс істейтін, AI көмекшісімен құжатталған процесс арқылы жасалған портфолио.",
+      ru: "Этот сайт. Задание TSIS #01 по Software Engineering: трёхъязычное (каз/рус/англ) портфолио, созданное через задокументированный процесс с AI-ассистентом.",
+      en: "This website. TSIS #01 for Software Engineering: a three-language (KZ/RU/EN) portfolio built through a documented AI-assisted workflow.",
+    },
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS"],
-    githubUrl: "", // ← TODO: add the repository link after you push it
-    demoUrl: "", // ← TODO: add the deployed link (e.g. Vercel)
+    githubUrl: "https://github.com/turarbekova-dinara/dinara-portfolio",
+    demoUrl: "", // ← TODO: your InfinityFree HTTPS URL after deployment
     image: "",
-    category: "Personal project",
+    category: { kk: "Жеке жоба", ru: "Личный проект", en: "Personal project" },
     isPlaceholder: false,
   },
   {
-    title: "Data Analysis Labs",
-    description: "Data analysis laboratory works from my university course, done in Jupyter notebooks.",
+    title: { kk: "Деректерді талдау зертханалары", ru: "Лабораторные по анализу данных", en: "Data Analysis Labs" },
+    description: {
+      kk: "Университеттегі деректерді талдау пәні бойынша Jupyter-дегі зертханалық жұмыстар.",
+      ru: "Лабораторные работы по анализу данных в Jupyter из университетского курса.",
+      en: "Data analysis laboratory works from my university course, done in Jupyter notebooks.",
+    },
     technologies: ["Python", "Jupyter Notebook"],
     githubUrl: "https://github.com/turarbekova-dinara/DATA_ANALYSIS_LABS",
     demoUrl: "",
     image: "",
-    category: "University coursework",
+    category: { kk: "Оқу жұмысы", ru: "Учебная работа", en: "University coursework" },
     isPlaceholder: false,
   },
 ];

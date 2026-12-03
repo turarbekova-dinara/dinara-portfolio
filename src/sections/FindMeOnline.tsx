@@ -5,22 +5,14 @@ import { BrandIcon } from "../components/BrandIcon";
 import { socials } from "../data/socials";
 import { externalLinkProps, hasLink } from "../lib/links";
 import type { SocialAccount } from "../data/types";
+import { useLang } from "../i18n/LanguageContext";
+import { ui } from "../i18n/ui";
 
 export function FindMeOnline() {
   return (
     <section id="find-me" className="relative py-24 md:py-32" aria-labelledby="find-title">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <SectionHeading
-          id="find-title"
-          index="07"
-          jp="つながる"
-          eyebrow="Social"
-          title={
-            <>
-              Find me <span className="text-gradient">online</span>.
-            </>
-          }
-        />
+        <SectionHeading id="find-title" index="09" jp="つながる" eyebrow={ui.sections.findMe.eyebrow} heading={ui.sections.findMe.title} />
 
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {socials.map((s, i) => (
@@ -35,6 +27,7 @@ export function FindMeOnline() {
 }
 
 function SocialCard({ account: s }: { account: SocialAccount }) {
+  const { t } = useLang();
   const linked = hasLink(s.url);
   const body = (
     <>
@@ -55,18 +48,18 @@ function SocialCard({ account: s }: { account: SocialAccount }) {
           />
         ) : (
           <span className="rounded-full border border-dashed border-white/20 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-            Coming soon
+            {t(ui.common.comingSoon)}
           </span>
         )}
       </div>
       <h3 className="mt-6 font-display text-2xl">{s.label}</h3>
       <p className="font-mono text-xs text-violet-soft">{s.handle || " "}</p>
-      <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{s.blurb}</p>
+      <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{t(s.blurb)}</p>
       {s.audience && (
         <p className="mt-5 border-t border-line pt-4 text-sm">
           <span className="font-display text-xl text-gradient">{s.audience}</span>{" "}
-          <span className="text-muted">{s.audienceLabel}</span>
-          {s.extra && <span className="text-sakura"> · {s.extra}</span>}
+          <span className="text-muted">{t(s.audienceLabel)}</span>
+          {s.extra && <span className="text-sakura"> · {t(s.extra)}</span>}
         </p>
       )}
     </>
@@ -74,11 +67,11 @@ function SocialCard({ account: s }: { account: SocialAccount }) {
 
   const cls = "panel group flex h-full flex-col p-7";
   return linked ? (
-    <a href={s.url} {...externalLinkProps} className={`${cls} panel-hover`} aria-label={`${s.label}${s.handle ? ` ${s.handle}` : ""} (opens in a new tab)`}>
+    <a href={s.url} {...externalLinkProps} className={`${cls} panel-hover`} aria-label={`${s.label}${s.handle ? ` ${s.handle}` : ""} ${t(ui.common.newTab)}`}>
       {body}
     </a>
   ) : (
-    <div className={`${cls} opacity-80`} aria-label={`${s.label}: link coming soon`}>
+    <div className={`${cls} opacity-80`} aria-label={`${s.label}: ${t(ui.common.linkComingSoon)}`}>
       {body}
     </div>
   );
