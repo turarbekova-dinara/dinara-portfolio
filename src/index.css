@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+/* ─── Design tokens ───────────────────────────────────────────
+   Night-sky anime palette: deep violet + deep blue.
+   Change colours or fonts here and the whole site follows. */
+@theme {
+  --color-night: #07061a;
+  --color-night-2: #0d0b2b;
+  --color-panel: #120f33;
+  --color-ink: #eceaff;
+  --color-muted: #a6a1d4;
+  --color-line: rgb(167 139 250 / 0.16);
+  --color-violet: #8b5cf6;
+  --color-violet-soft: #c4b5fd;
+  --color-violet-deep: #4c1d95;
+  --color-blue: #3b82f6;
+  --color-blue-soft: #93c5fd;
+  --color-blue-deep: #1e3a8a;
+  --color-sakura: #f9a8d4;
+
+  --font-display: "Dela Gothic One", "Zen Kaku Gothic New", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Zen Kaku Gothic New", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --animate-playhead: playhead 9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-spin-slow: spin 60s linear infinite;
+  --animate-gradient: gradient-shift 6s ease infinite;
+
+  @keyframes playhead {
+    0% { left: 4%; }
+    50% { left: 92%; }
+    100% { left: 4%; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    color-scheme: dark;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-night text-ink font-sans antialiased;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-violet);
+    color: white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-violet-soft);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+}
+
+/* ─── Live background layers ─────────────────────────────── */
+.aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
+  will-change: transform;
+}
+.aurora-a { animation: drift-a 26s ease-in-out infinite; }
+.aurora-b { animation: drift-b 32s ease-in-out infinite; }
+.aurora-c { animation: drift-c 40s ease-in-out infinite; }
+@keyframes drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(12vw, 8vh) scale(1.15); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1.1); }
+  50% { transform: translate(-10vw, -6vh) scale(0.9); }
+}
+@keyframes drift-c {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(6vw, -10vh); }
+}
+
+/* Manga screentone (halftone dots) */
+.screentone {
+  background-image: radial-gradient(rgb(196 181 253 / 0.22) 1px, transparent 1.4px);
+  background-size: 7px 7px;
+}
+
+/* Speed lines (集中線) used in the hero */
+.speed-lines {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgb(167 139 250 / 0.09) 0deg 0.6deg,
+    transparent 0.6deg 5deg
+  );
+  mask-image: radial-gradient(circle, transparent 18%, black 42%, transparent 72%);
+}
+
+/* Cursor spotlight */
+.spotlight {
+  background: radial-gradient(
+    520px circle at var(--mx, 50%) var(--my, 30%),
+    rgb(139 92 246 / 0.12),
+    transparent 60%
+  );
+}
+
+/* ─── Components ─────────────────────────────────────────── */
+
+/* Glass "manga panel" card with a glowing gradient border */
+.panel {
+  position: relative;
+  background: linear-gradient(160deg, rgb(30 24 80 / 0.55), rgb(12 10 40 / 0.65));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 1.75rem;
+  isolation: isolate;
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(140deg, rgb(167 139 250 / 0.45), rgb(59 130 246 / 0.12) 40%, rgb(167 139 250 / 0.08) 60%, rgb(96 165 250 / 0.4));
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.4s;
+}
+.panel-hover {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s;
+}
+.panel-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 1px rgb(167 139 250 / 0.35), 0 24px 70px -24px rgb(124 58 237 / 0.55);
+}
+
+/* Gradient text */
+.text-gradient {
+  background: linear-gradient(100deg, #c4b5fd 0%, #8b5cf6 35%, #60a5fa 70%, #c4b5fd 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 7s ease infinite;
+}
+
+/* Outlined giant kanji */
+.kanji-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgb(167 139 250 / 0.16);
+}
+
+/* Primary button — animated gradient + shine sweep */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(100deg, #6d28d9, #4f46e5, #2563eb, #6d28d9);
+  background-size: 300% 100%;
+  animation: gradient-shift 6s ease infinite;
+  box-shadow: 0 10px 40px -10px rgb(124 58 237 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.2);
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s ease;
+}
+.btn-primary:hover::after { transform: translateX(120%); }
+.btn-primary:hover { box-shadow: 0 14px 50px -8px rgb(99 102 241 / 0.95), inset 0 1px 0 rgb(255 255 255 / 0.25); }
+
+/* Secondary button — glass with gradient ring */
+.btn-ghost {
+  position: relative;
+  background: rgb(255 255 255 / 0.04);
+  backdrop-filter: blur(8px);
+}
+.btn-ghost::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(120deg, #a78bfa, #3b82f6);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+.btn-ghost:hover { background: rgb(139 92 246 / 0.16); box-shadow: 0 0 30px -6px rgb(139 92 246 / 0.6); }
+
+/* Film-strip perforations for creative cards */
+.film-edge {
+  background-image: radial-gradient(circle, rgb(236 234 255 / 0.3) 2px, transparent 2.5px);
+  background-size: 14px 10px;
+  background-repeat: repeat-x;
+}
+
+.vertical-jp {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.3em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
