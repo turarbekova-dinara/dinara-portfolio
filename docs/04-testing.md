@@ -1,0 +1,116 @@
+# T6 — Testing, security and quality
+
+## 1. How tests were run
+
+| Type | Tool | When |
+|---|---|---|
+| Static checks | `npm run build` (TypeScript strict `tsc -b` + Vite build) | Every change |
+| Automated end-to-end tests | `tests/smoke_test.py` (Playwright, headless Chromium) — 18 tests | Local build: 3 Dec 2026 · Hosted site: *(re-run after deployment)* |
+| Overflow / layout scan | Playwright script checking every element at 360 px in KZ/RU/EN | 3 Dec 2026 |
+| Accessibility & performance audit | Chrome DevTools → Lighthouse (Accessibility, Best Practices, Performance) | *(run on the hosted URL, add scores + screenshot)* |
+| Manual browser tests | Chrome, Safari, Firefox (desktop) + phone | *(after deployment)* |
+| User test | One other person completes 5 tasks (section 5) | *(after deployment)* |
+
+Run the automated suite yourself:
+```bash
+npm run build && npm run preview           # terminal 1
+pip install playwright && playwright install chromium
+python tests/smoke_test.py                 # terminal 2 (local)
+python tests/smoke_test.py https://<your-subdomain>.free.nf/   # hosted site
+```
+
+## 2. Requirements traceability
+
+| AC | Requirement(s) | Test | How it is checked | Result (local, 3 Dec) | Result (hosted) |
+|---|---|---|---|---|---|
+| AC-01 | FR-02, FR-03 | T01 | Click РУС → `<html lang>`, `<h1>` and title change, no reload | ✅ Pass | ☐ |
+| AC-02 | FR-04 | T02 | Reload without `?lang` keeps Russian (localStorage) | ✅ Pass | ☐ |
+| AC-03 | FR-04 | T03 | Open `?lang=en` → English | ✅ Pass | ☐ |
+| AC-04 | FR-01 | T04 | Hero shows name, role, two CTA links | ✅ Pass | ☐ |
+| AC-05 | FR-05, NFR-04 | T05 | Education visible; page contains no "132/140", "49/50", "44/50", "UNT" | ✅ Pass | ☐ |
+| AC-06 | FR-07, NFR-05 | T06 | All `target=_blank` links have `noopener`; no empty `href`; missing links rendered disabled | ✅ Pass (2 disabled) | ☐ |
+| AC-07 | FR-08 | T07 | Filter "Anime edits" → 1 card, `aria-pressed=true` | ✅ Pass | ☐ |
+| AC-08 | FR-08, NFR-04 | T08 | Creative section shows public counts, no "$" | ✅ Pass | ☐ |
+| AC-09 | FR-10, NFR-03 | T09 | Empty submit → 3 errors (`role=alert`), focus on Name | ✅ Pass | ☐ |
+| AC-10 | FR-03, FR-10 | T10 | Invalid email in Kazakh → «Дұрыс email енгізіңіз…» | ✅ Pass | ☐ |
+| AC-11 | FR-10, NFR-04 | T11 | Valid submit → no POST request; mailto / notice shown | ✅ Pass (notice: email not set yet) | ☐ |
+| AC-12 | NFR-01, FR-11 | T12 | 360 px: `scrollWidth` = 360; menu opens → Projects → closes, scrolls | ✅ Pass | ☐ |
+| AC-13 | NFR-03 | T13 | First Tab stop = "Skip to content" | ✅ Pass | ☐ |
+| AC-14 | NFR-03 | T14 | 0 unnamed links/buttons; icon label localized (RU) | ✅ Pass | ☐ |
+| AC-15 | NFR-04 | T15 | Privacy statement present in kk/ru/en | ✅ Pass | ☐ |
+| — | NFR-03 | T16 | All images have `alt`; exactly one `<h1>` | ✅ Pass | ☐ |
+| — | NFR-08 | T17 | Kazakh heading uses a font containing ә ғ қ ң ө ұ ү і | ✅ Pass | ☐ |
+| — | NFR-08 | T18 | No console / page errors during the run | ✅ Pass | ☐ |
+| — | NFR-05 | M01 | Hosted URL opens with 🔒 HTTPS; `http://` redirects to `https://` | — | ☐ |
+| — | NFR-08 | M02 | Kazakh letters display correctly on the hosted site (UTF-8) | — | ☐ |
+| — | NFR-08 | M03 | Safari + Firefox desktop: switch language, open menu, submit form | — | ☐ |
+| — | NFR-01 | M04 | Real phone: all sections readable, no sideways scroll | — | ☐ |
+| — | NFR-06 | M05 | Lighthouse Performance / Accessibility / Best Practices scores recorded | — | ☐ |
+| — | NFR-05 | M06 | Unknown path (e.g. `/abc`) → returns to home page, no server error | — | ☐ |
+
+**Automated result (local): 18 / 18 passed.** Raw output: see section 6.
+
+## 3. Defects found and fixed
+
+| ID | Found by | Defect | Fix | Verified by |
+|---|---|---|---|---|
+| D-01 | Visual review (screenshot) | Marquee ribbon made the page wider than the screen (horizontal scroll) | Wrapped the ribbon in an `overflow-hidden` container; `overflow-x: clip` on `<html>` | Layout scan, T12 |
+| D-02 | Visual review | Mobile menu links changed the URL hash but didn't scroll | Close menu first, then scroll with `scrollIntoView` | Manual + T12 |
+| D-03 | Visual review | Kazakh letters (ә, қ, ң, ұ…) rendered in a fallback font because Dela Gothic One lacks them | Kazakh/Russian use Unbounded + Inter (full Cyrillic); Japanese decorations keep Dela | T17 |
+| D-04 | Overflow scan at 360 px | «Динарамын.» and long Kazakh words overflowed headings; skill cards wider than screen | Responsive `clamp()` font sizes, `overflow-wrap`, `min-width: 0` on flex/grid children | Overflow scan, T12 |
+| D-05 | Overflow scan | Gumroad numbers ("22 009") overflowed their boxes on phones | Smaller mobile font and padding | Overflow scan |
+| D-06 | Test T07 (first run) | Test counted cards before the exit animation finished | Test waits 1.5 s after filtering (not a site bug) | T07 |
+
+## 4. Security and dependability review
+
+| Area | Status |
+|---|---|
+| HTTPS | Enforced by `public/.htaccess` (301 redirect); check 🔒 on the hosted site (M01) |
+| Input validation | Contact form validates required fields, email format, 10–1000 characters; values are only URL-encoded into a `mailto:` link, never inserted as HTML (React escapes all text) |
+| Secret handling | No API keys, tokens or passwords exist in the project; `.gitignore` excludes `node_modules`, `dist` |
+| Authentication | Not used (out of scope), so no login page and no credentials in `04_Demo.txt` |
+| External links | `rel="noopener noreferrer"` on every new-tab link (T06) |
+| Security headers | `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` in `.htaccess` |
+| Graceful failure | `localStorage` access wrapped in `try/catch`; missing links/email show "coming soon" states; unknown paths fall back to `index.html` |
+| Third-party requests | None at runtime except thumbnails if YouTube video links are added; fonts are self-hosted |
+| Backup | Source in GitHub (`turarbekova-dinara/dinara-portfolio`) + local copy; release tagged `v1.0` |
+| Dependencies | `npm audit`: 0 vulnerabilities (3 Dec 2026) |
+
+## 5. Manual user test (with another person)
+
+Tester: *(name or "classmate", with permission)* · Device: *(…)* · Date: *(…)*
+
+| # | Task given to the tester | Success? | Time | Comment / problem |
+|---|---|---|---|---|
+| 1 | Switch the site to Russian, then to Kazakh | ☐ | | |
+| 2 | Find which university Dinara studies at and her major | ☐ | | |
+| 3 | Open the GitHub repository of the Kesh project | ☐ | | |
+| 4 | Show only anime edits in the creative section | ☐ | | |
+| 5 | Try to send a message with a wrong email — what happens? | ☐ | | |
+
+Changes made after the user test: *(…)*
+
+## 6. Raw automated output (local build, 3 Dec 2026)
+
+```
+PASS  T01  AC-01 FR-02/03   lang=ru, h1='Привет, я Динара.'
+PASS  T02  AC-02 FR-04      reload without ?lang keeps Russian
+PASS  T03  AC-03 FR-04      ?lang=en → English
+PASS  T04  AC-04 FR-01      name, role, 2 CTA buttons
+PASS  T05  AC-05 NFR-04     no exam scores published
+PASS  T06  AC-06 NFR-05     noopener ok, empty href=0, disabled buttons=2
+PASS  T07  AC-07 FR-08      1 item(s) after filter
+PASS  T08  AC-08 NFR-04     public counts only, no $
+PASS  T09  AC-09 FR-10      3 errors, focus on 'name'
+PASS  T10  AC-10 FR-03      'Дұрыс email енгізіңіз, мысалы: name@mail'
+PASS  T11  AC-11 NFR-04     no POST requests; message: 'Email жақында қосылады. Әзірге LinkedIn '
+PASS  T12  AC-12 NFR-01     scrollWidth=360, menu closed=True, projects top=92px
+PASS  T13  AC-13 NFR-03     first focus: 'Skip to content'
+PASS  T14  AC-14 NFR-03     unnamed=0, 'YouTube @kirs1ein (откроется в новой вкладке)'
+PASS  T15  AC-15 NFR-04     privacy text present in kk/ru/en
+PASS  T16  NFR-03           imgs without alt=0, h1=1
+PASS  T17  NFR-08           h1 font: Unbounded
+PASS  T18  NFR-08           0 console/page errors
+
+18/18 tests passed
+```

@@ -1,0 +1,57 @@
+classDiagram
+    direction LR
+    class App {
+      +LanguageProvider
+      +Page()
+    }
+    class LanguageProvider {
+      -lang: Lang
+      +setLang(l: Lang)
+      +t(value: L) string
+    }
+    class ui {
+      <<i18n/ui.ts>>
+      meta, common, hero, nav, sections, footer
+    }
+    class DataFiles {
+      <<src/data/*.ts>>
+      profile, education, experience,
+      skills, projects, creative,
+      hobbies, socials, navigation
+    }
+    class Navbar
+    class LanguageSwitcher
+    class SectionHeading {
+      +index, jp, eyebrow: L, heading: Heading, intro?: L
+    }
+    class Sections {
+      <<sections/*.tsx>>
+      Hero, About, Education, Experience, Skills,
+      Projects, Creative, Journey, Hobbies,
+      FindMeOnline, Contact
+    }
+    class ContactForm {
+      -values, errors, status
+      +validate(values) Errors
+      +onSubmit() mailto
+    }
+    class Cards {
+      <<components>>
+      ProjectCard, VideoCard, SocialIconRow, BrandIcon, Button
+    }
+    class LiveBackground {
+      canvas: stars, petals, shooting stars
+    }
+    App *-- LanguageProvider
+    App *-- Navbar
+    App *-- Sections
+    App *-- LiveBackground
+    Navbar *-- LanguageSwitcher
+    Sections *-- SectionHeading
+    Sections *-- Cards
+    Sections *-- ContactForm
+    LanguageSwitcher ..> LanguageProvider : setLang()
+    Sections ..> LanguageProvider : useLang().t()
+    Sections ..> DataFiles : reads content {kk,ru,en}
+    Sections ..> ui : reads labels {kk,ru,en}
+    LanguageProvider ..> ui : title / description

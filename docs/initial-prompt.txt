@@ -1,0 +1,381 @@
+# Create My Personal Website — Dinara Turarbekova
+
+Act as a senior frontend developer, UI/UX designer, and creative portfolio designer.
+
+I need you to build a beautiful, professional, modern, and fully functional personal website about me for my Software Engineering university course.
+
+I do not want a basic student website or a generic template. I want a website that feels like a real personal brand and could also be used as my portfolio when applying for internships and junior developer positions.
+
+## 1. About Me
+
+My name is Dinara Turarbekova.
+
+I am a third-year IT student at KBTU (Kazakhstan-British Technical University) in Almaty, Kazakhstan.
+
+I study on a university grant.
+
+My academic achievements:
+- Altyn Belgi graduate
+- UNT score: 132/140
+- Mathematics: 49/50
+- Informatics: 44/50
+
+My current career direction is frontend development and software engineering. I am interested in building useful, beautiful, and functional digital products.
+
+I am also studying through an AI Frontend Developer course provided through the EPAM and Astana Hub educational program.
+
+I am currently developing my technical skills and working toward gaining practical experience in the IT industry.
+
+## 2. My Creative Side
+
+One of the most important parts of my personality is my creativity.
+
+I have been editing videos since approximately 2020, starting when I was in school.
+
+My creative interests and hobbies include:
+
+- Video editing
+- Anime and manga edits
+- Creating short-form videos
+- Editing tutorials
+- Learning new editing techniques
+- Creating digital content
+- Exploring visual storytelling
+- Experimenting with transitions, effects, typography, and motion
+- Working with creative software
+- Learning programming and building digital projects
+
+I have experience using:
+- Alight Motion
+- CapCut
+- VN Video Editor
+- YouCut
+- Funimate
+
+I also had a sponsorship with Funimate for approximately three months.
+
+I have created anime and manga-related content, editing tutorials, and other creative videos.
+
+I have also created product videos for Kaspi.
+
+My creative work is an important part of my identity. Please make it a significant section of the website, not just a small hobby paragraph.
+
+## 3. My Social Media
+
+I have built an audience through my creative content.
+
+My social media accounts:
+
+YouTube:
+Handle: @kirs1ein
+Approximate audience: 40.8K subscribers
+
+TikTok:
+Handle: @_datteba_ne
+Approximate audience: 53.5K followers
+
+Instagram:
+Handle: @kirs1ein
+Approximate audience: 14.5K followers
+
+Telegram:
+I want a clickable Telegram link as well.
+
+IMPORTANT:
+I will provide my exact profile URLs separately. Do not invent URLs or usernames.
+
+Create a clearly organized social media configuration file where I can easily replace the links.
+
+Make every social media icon clickable.
+
+The social media section should look elegant and visually impressive, with platform icons, account handles, and audience statistics.
+
+Do not make the site look like a social media dashboard. Keep it clean and premium.
+
+## 4. Website Structure
+
+Create a complete website with the following sections:
+
+### Hero Section
+
+Create a visually impressive first screen.
+
+Include:
+
+"Hi, I'm Dinara."
+
+"Software Engineering Student & Digital Creator"
+
+A short introduction:
+
+"I build digital experiences and create visual stories through code and creativity."
+
+Include:
+- A beautiful animated background or subtle visual effect
+- My name in large elegant typography
+- A small introduction
+- A button: "Explore My Work"
+- A button: "Connect With Me"
+- Social media icons
+
+The hero section should immediately communicate that I am both a developer and a creative content creator.
+
+### About Me
+
+Create an attractive About Me section.
+
+Tell my story as a university student who combines technology and creativity.
+
+Mention that I started creating videos in 2020 and am now exploring software engineering and frontend development.
+
+Make the text personal, natural, and authentic.
+
+Do not make me sound like an experienced senior developer. I am a student who is actively learning and growing.
+
+### Education & Achievements
+
+Create a visually attractive education section.
+
+Include:
+- KBTU
+- Third-year IT student
+- University grant
+- Altyn Belgi
+- UNT 132/140
+- Mathematics 49/50
+- Informatics 44/50
+- EPAM and Astana Hub AI Frontend Developer educational program
+
+Use elegant cards, a timeline, or another creative layout.
+
+### Technical Skills
+
+Create a technical skills section.
+
+Include skills and technologies I have studied or am currently learning:
+
+- HTML
+- CSS
+- JavaScript
+- Frontend development
+- Python
+- C++
+- SQL
+- PostgreSQL
+- Git
+- GitHub
+- Data structures and algorithms
+- Software engineering fundamentals
+
+IMPORTANT:
+Present these as my learning and development skills, not as expert-level professional experience.
+
+Make the skills section visually attractive with clean skill cards or organized categories.
+
+Do not invent proficiency percentages.
+
+### Projects
+
+Create a beautiful project portfolio section.
+
+I want to add my university projects, personal projects, and future internship portfolio projects.
+
+Each project card should support:
+- Project title
+- Short description
+- Technologies used
+- GitHub link
+- Live demo link
+- Project image or preview
+
+I do not have all my project details ready yet.
+
+Therefore, create editable placeholder project cards with clearly marked sample content that I can replace later.
+
+Do not invent completed projects or claim that I have built applications that I have not built.
+
+### Creative Portfolio
+
+This is one of the most important sections.
+
+Create a separate creative portfolio for my video editing work.
+
+Include:
+- Anime edits
+- Manga edits
+- Editing tutorials
+- Short-form videos
+- Product videos
+- Social media content
+
+Create a beautiful gallery with video thumbnails or preview cards.
+
+Allow me to add YouTube video links, TikTok links, or Instagram Reel links.
+
+If possible, make the video cards open the original video when clicked.
+
+The design should feel like a creative studio portfolio.
+
+### My Creative Journey
+
+Create a timeline showing my journey:
+
+2020 — Started video editing
+
+Later years — Improved my editing skills and explored different editing applications
+
+Creative growth — Created anime and manga edits, tutorials, and short-form content
+
+Funimate — Collaborated through a sponsorship
+
+Present day — Combining creativity with software engineering and frontend development
+
+Make this timeline visually engaging and elegant.
+
+### Social Media
+
+Create a dedicated section called:
+
+"Find Me Online"
+
+Include:
+- YouTube
+- TikTok
+- Instagram
+- Telegram
+- GitHub
+- LinkedIn
+
+Use clickable icons and profile links.
+
+For GitHub and LinkedIn, create editable placeholders if I have not provided the URLs.
+
+For Telegram, also use an editable placeholder until I provide my exact link.
+
+### Contact Section
+
+Create a beautiful contact section.
+
+Include:
+- Email placeholder
+- GitHub
+- LinkedIn
+- Telegram
+- Social media links
+
+Add a button such as "Let's Connect".
+
+Do not invent my email address.
+
+## 5. Design Requirements
+
+I want the website to look like a modern personal portfolio created by a talented frontend developer.
+
+Design inspiration:
+- Minimalist portfolio websites
+- Modern editorial design
+- Premium digital portfolios
+- Clean typography
+- Creative developer websites
+
+Visual style:
+- Elegant
+- Minimalist
+- Modern
+- Creative
+- Professional
+- Slightly artistic
+
+Use a beautiful color palette, preferably a sophisticated light theme with dark typography and subtle accent colors.
+
+You may choose a more creative color palette if it fits the design better.
+
+Use:
+- Smooth scrolling
+- Subtle animations
+- Beautiful hover effects
+- Responsive layouts
+- Elegant typography
+- Clean spacing
+- Rounded cards where appropriate
+- Modern buttons
+- A polished navigation bar
+- A beautiful footer
+
+Avoid:
+- Generic templates
+- Excessive gradients
+- Too many colors
+- Excessive animations
+- Huge unnecessary text blocks
+- Unprofessional emoji decorations
+- Fake statistics
+- Fake testimonials
+- Fake professional experience
+
+The website should feel personal, not corporate.
+
+## 6. Technical Requirements
+
+Build the actual website, not just a design concept.
+
+Use:
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Lucide React icons
+
+Use a clean and organized project structure.
+
+Make the website:
+- Fully responsive
+- Mobile-friendly
+- Desktop-friendly
+- Accessible
+- Easy to maintain
+- Easy to customize
+
+Create reusable components.
+
+Store my personal information, social media links, project information, and skills in separate configuration files or data objects.
+
+For example, I want to be able to change my YouTube URL in one place without searching through the entire codebase.
+
+Use real clickable links.
+
+Add appropriate external link behavior.
+
+Use smooth but lightweight animations. You may use Framer Motion if it is appropriate.
+
+Make sure there are no broken buttons, empty links, or non-functional navigation elements.
+
+## 7. Final Result
+
+I want a complete, working personal website that I can present to my Software Engineering teacher.
+
+The website should represent both sides of me:
+
+1. A KBTU IT student who is developing as a software engineer.
+2. A creative digital creator who has been making videos since 2020.
+
+The result should be visually impressive, professional, personal, and memorable.
+
+Please implement the website directly in the available project environment.
+
+First inspect the existing project files and determine the appropriate setup. If the project is empty, create the necessary files and install the required dependencies.
+
+Do not stop after giving me code snippets or instructions.
+
+Build the complete website, run it if the environment supports it, and fix any errors you encounter.
+
+At the end, explain briefly:
+- What you created
+- How to run the website
+- Where I can replace my social media links
+- Where I can add my projects
+- How I can replace images and video previews
+
+Make the website look like something I would genuinely be proud to show at KBTU and use as my personal portfolio.
+
+The final website should be in English, with a clean and natural writing style.

@@ -1,0 +1,17 @@
+flowchart LR
+    V([Visitor]):::actor
+    R([Recruiter / Teacher]):::actor
+    subgraph Site["Personal website (static SPA)"]
+      UC1((Switch language KZ/RU/EN))
+      UC2((Navigate to a section))
+      UC3((View education & experience))
+      UC4((Open project repo / demo))
+      UC5((Filter creative work))
+      UC6((Open original video))
+      UC7((Send message via email app))
+      UC8((Read privacy statement))
+    end
+    V --- UC1 & UC2 & UC5 & UC6 & UC7 & UC8
+    R --- UC1 & UC2 & UC3 & UC4 & UC7
+    UC7 -. includes .-> VAL((Validate form fields))
+    classDef actor fill:#2a1f66,stroke:#a78bfa,color:#fff

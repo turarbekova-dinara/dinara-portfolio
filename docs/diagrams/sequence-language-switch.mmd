@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant LS as LanguageSwitcher
+    participant LP as LanguageProvider (React context)
+    participant ST as localStorage
+    participant DOM as document / URL
+    participant UI as Sections (useLang → t())
+
+    V->>DOM: Opens https://<site>/?lang=ru
+    DOM->>LP: detectInitialLang()
+    LP->>DOM: read ?lang
+    alt ?lang is kk | ru | en
+        DOM-->>LP: "ru"
+    else no / invalid param
+        LP->>ST: getItem("dinara-portfolio-lang")
+        ST-->>LP: saved language or null
+        Note over LP: fallback → browser language → "kk"
+    end
+    LP->>UI: lang = "ru" (context value)
+    UI-->>V: Page rendered in Russian
+    V->>LS: Clicks "ҚАЗ"
+    LS->>LP: setLang("kk")
+    LP->>DOM: html lang="kk", document.title, meta description
+    LP->>ST: setItem("dinara-portfolio-lang", "kk")
+    LP->>DOM: history.replaceState(?lang=kk) — no reload
+    LP->>UI: re-render with t(value) = value.kk
+    UI-->>V: Same scroll position, Kazakh text

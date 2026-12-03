@@ -1,5 +1,7 @@
-node_modules
-dist
-.DS_Store
 *.log
+*.pyc
+.DS_Store
+__pycache__/
+dist
+node_modules
 tsconfig.tsbuildinfo
