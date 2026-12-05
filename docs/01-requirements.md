@@ -49,6 +49,7 @@ a validated contact form (opens the visitor's email app), public channel analyti
 | FR-10 | The Contact section provides a form with client-side validation that opens the visitor's email app, plus professional links and a privacy statement. |
 | FR-11 | Navigation links scroll to each section; the current section is highlighted; a mobile menu is available below 1280 px. |
 | FR-12 | Future study and career plans are presented in the About section. |
+| FR-13 | A sun/moon button in the header switches between the dark (default) and a light colour theme; the choice is remembered on the device. |
 
 ## 4. Non-functional requirements
 
@@ -94,6 +95,7 @@ a validated contact form (opens the visitor's email app), public channel analyti
 - **AC-14** Given an icon-only link, then it has an accessible name in the current language.
 
 **US-08 — Trust the information.** As the teacher I want to know what data is published and why so that privacy rules are respected.
+- **AC-16** Given any page, when the visitor presses the theme button, then the light theme applies, the choice survives a reload, and pressing again returns to dark; the button has a translated label.
 - **AC-15** Given the Contact section, then a privacy statement explains storage (language only), the form behaviour and what is intentionally not published.
 
 ## 6. Prioritized backlog
@@ -103,7 +105,8 @@ a validated contact form (opens the visitor's email app), public channel analyti
 | P1 | Three-language system + switcher | FR-02, FR-03, FR-04, US-01 | Done (iteration 2) |
 | P1 | Required content: education, high school, subjects, future plans, privacy statement | FR-05, FR-12, AC-05, AC-15 | Done (4 Dec, owner details added) |
 | P1 | Remove grades / exam scores | NFR-04 | Done (iteration 2) |
-| P1 | Deploy to InfinityFree over HTTPS | NFR-05, T8 | To do (iteration 3) |
+| P1 | Deploy to InfinityFree over HTTPS | NFR-05, T8 | Done 5 Dec - https://dinara-turarbekova.freedev.app |
+| P3 | Light / dark theme toggle (owner request after launch) | FR-13, AC-16 | Done (iteration 3, 5 Dec) |
 | P2 | Work experience section | FR-06 | Done (iteration 2) |
 | P2 | Contact form with validation + public email | FR-10, AC-09..AC-11 | Done (iteration 2; email added 4 Dec) |
 | P2 | Real analytics panel | FR-08, AC-08 | Done (iteration 2) |
@@ -117,4 +120,4 @@ a validated contact form (opens the visitor's email app), public channel analyti
 |---|---|---|---|
 | 1 — First version | 2 Dec 2026 | React + Vite + Tailwind single-page portfolio generated from the initial prompt; light editorial theme; English only. | Owner asked for an anime/manga style with deep violet and blue colours and a live background → full visual redesign; real social links and statistics added. |
 | 2 — TSIS alignment | 3 Dec 2026 | Requirements baseline; KZ/RU/EN i18n; new sections (Experience, Hobbies, learning portfolio, languages, future plans, privacy); grades removed; contact form; AGENTS.md and docs. | TSIS brief review showed: three languages mandatory, grades must not be published, InfinityFree hosting required. |
-| 3 — Launch | 4–6 Dec 2026 | Owner fills remaining personal details; deploy to InfinityFree; tests on the hosted site; manual user test; agentic review; reflection. | *(fill in after checkpoints #3–#5)* |
+| 3 — Launch | 4–6 Dec 2026 | Owner fills remaining personal details; deploy to InfinityFree; tests on the hosted site; manual user test; agentic review; reflection. Owner asked for a light-mode button after seeing the live site → FR-13 added. | Mobile browser forced-dark mode repainted the beige text (defect D-08) → `color-scheme` declared. *(add teacher feedback here)* |

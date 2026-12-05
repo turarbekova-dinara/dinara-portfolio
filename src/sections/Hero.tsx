@@ -60,7 +60,7 @@ export function Hero() {
             <span className="text-gradient drop-shadow-[0_0_40px_rgb(196_154_108/0.45)]">{t(ui.hero.name)}</span>
           </motion.h1>
 
-          <motion.p {...fade(0.2)} className="mt-8 text-lg font-bold text-white md:text-xl">
+          <motion.p {...fade(0.2)} className="mt-8 text-lg font-bold text-ink md:text-xl">
             {t(ui.hero.role)}
           </motion.p>
 
@@ -124,7 +124,7 @@ function EditorVisual() {
           <pre className="font-mono text-[12px] leading-6 text-ink/85">
             <span className="text-muted">// 私について - who I am</span>
             {"\n"}
-            <span className="text-[#d8b48a]">const</span> dinara = {"{"}
+            <span className="text-beige">const</span> dinara = {"{"}
             {"\n"}  student: <span className="text-gold">"KBTU · IT"</span>,
             {"\n"}  focus: <span className="text-gold">"frontend"</span>,
             {"\n"}  editingSince: <span className="text-sand">2020</span>,
@@ -165,10 +165,10 @@ function EditorVisual() {
 
       {/* manga speech bubble */}
       <div className="absolute -bottom-10 -left-3 md:-left-8">
-        <div className="relative rounded-[22px] border-2 border-night bg-white px-5 py-3 text-night shadow-[6px_6px_0_rgb(196_154_108)]">
+        <div className="relative rounded-[22px] border-2 border-[#1e150e] bg-[#fffaf2] px-5 py-3 text-[#1e150e] shadow-[6px_6px_0_rgb(196_154_108)]">
           <p className="font-display text-lg leading-none">コード × 編集</p>
-          <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-umber">developer & creator</p>
-          <span className="absolute -top-[11px] left-8 size-5 rotate-45 border-l-2 border-t-2 border-night bg-white" />
+          <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#5a3c26]">developer & creator</p>
+          <span className="absolute -top-[11px] left-8 size-5 rotate-45 border-l-2 border-t-2 border-[#1e150e] bg-[#fffaf2]" />
         </div>
       </div>
     </div>

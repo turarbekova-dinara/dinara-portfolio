@@ -5,7 +5,7 @@
 | Type | Tool | When |
 |---|---|---|
 | Static checks | `npm run build` (TypeScript strict `tsc -b` + Vite build) | Every change |
-| Automated end-to-end tests | `tests/smoke_test.py` (Playwright, headless Chromium) — 18 tests | Local build: 3 Dec 2026 · Hosted site: *(re-run after deployment)* |
+| Automated end-to-end tests | `tests/smoke_test.py` (Playwright, headless Chromium) — 19 tests | Local build: 3 Dec 2026 · Hosted site: *(re-run after deployment)* |
 | Overflow / layout scan | Playwright script checking every element at 360 px in KZ/RU/EN | 3 Dec 2026 |
 | Accessibility & performance audit | Chrome DevTools → Lighthouse (Accessibility, Best Practices, Performance) | *(run on the hosted URL, add scores + screenshot)* |
 | Manual browser tests | Chrome, Safari, Firefox (desktop) + phone | *(after deployment)* |
@@ -41,6 +41,7 @@ python tests/smoke_test.py https://<your-subdomain>.free.nf/   # hosted site
 | — | NFR-03 | T16 | All images have `alt`; exactly one `<h1>` | ✅ Pass | ☐ |
 | — | NFR-08 | T17 | Each of the 18 Kazakh letters (Ә ә Ғ ғ Қ қ Ң ң Ө ө Ұ ұ Ү ү Һ һ І і) renders in the heading font, not a fallback | ✅ Pass (after D-07 fix) | ☐ |
 | — | NFR-08 | T18 | No console / page errors during the run | ✅ Pass | ☐ |
+| AC-16 | FR-13 | T19 | Theme toggle switches, persists after reload, switches back | ✅ Pass | ☐ |
 | — | NFR-05 | M01 | Hosted URL opens with 🔒 HTTPS; `http://` redirects to `https://` | — | ☐ |
 | — | NFR-08 | M02 | Kazakh letters display correctly on the hosted site (UTF-8) | — | ☐ |
 | — | NFR-08 | M03 | Safari + Firefox desktop: switch language, open menu, submit form | — | ☐ |
@@ -61,6 +62,8 @@ python tests/smoke_test.py https://<your-subdomain>.free.nf/   # hosted site
 | D-05 | Overflow scan | Gumroad numbers ("22 009") overflowed their boxes on phones | Smaller mobile font and padding | Overflow scan |
 | D-06 | Test T07 (first run) | Test counted cards before the exit animation finished | Test waits 1.5 s after filtering (not a site bug) | T07 |
 | D-07 | Visual review of «Көкпекті», «Сүйікті» (4 Dec) | The replacement font **Unbounded** also lacked ә ғ қ ң ө ұ ү һ — but T17 still **passed**, because it only checked that the font file loaded, not that the letters exist in it (a weak AI-written test) | Checked glyph coverage of 9 fonts with fontTools; switched KZ/RU headings to **Rubik** (all 18 Kazakh letters); rewrote T17 to measure each Kazakh letter on a canvas and fail if any falls back | New T17 |
+| D-08 | Owner's phone on the live site (5 Dec) | Mobile browser "auto dark mode" repainted the beige/gold text dark brown, so the hero name and logo were barely visible | Declared `color-scheme: only dark` (meta + CSS) so the browser leaves the colours alone; switches to `only light` in the light theme | Manual re-check on phone |
+| D-09 | Screenshot review of the new light theme (5 Dec) | Speech bubble text in the hero became invisible (cream on white) because it used theme tokens on a fixed white background | Bubble uses fixed dark-on-cream colours in both themes | T19 + screenshots |
 
 ## 4. Security and dependability review
 

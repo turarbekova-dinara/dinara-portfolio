@@ -23,7 +23,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
             aria-label={l.name}
             title={l.name}
             className={`min-w-11 rounded-full px-2.5 py-1.5 font-mono text-[11px] font-bold tracking-wider transition-all ${
-              active ? "btn-primary text-white" : "text-muted hover:bg-caramel/15 hover:text-white"
+              active ? "btn-primary text-white" : "text-muted hover:bg-caramel/15 hover:text-ink"
             }`}
           >
             <span className="relative z-10">{l.short}</span>

@@ -6,6 +6,7 @@ import { scrollToId } from "../lib/links";
 import { useLang } from "../i18n/LanguageContext";
 import { ui } from "../i18n/ui";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
   const { t } = useLang();
@@ -65,7 +66,7 @@ export function Navbar() {
               <a
                 href={`#${l.id}`}
                 aria-current={active === l.id ? "true" : undefined}
-                className={`relative rounded-full px-3 py-2 text-sm transition-colors ${active === l.id ? "text-white" : "text-muted hover:text-white"}`}
+                className={`relative rounded-full px-3 py-2 text-sm transition-colors ${active === l.id ? "text-ink" : "text-muted hover:text-ink"}`}
               >
                 {active === l.id && (
                   <motion.span
@@ -82,6 +83,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
+          <ThemeToggle />
           <button
             type="button"
             className="grid size-11 place-items-center rounded-full border border-caramel/40 bg-white/5 xl:hidden"

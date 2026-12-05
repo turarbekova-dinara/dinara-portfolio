@@ -31,7 +31,7 @@ export function Education() {
               <h3 className="relative mt-2 font-display text-[clamp(3rem,7vw,5rem)] leading-none text-gradient">{university.short}</h3>
               <p className="relative mt-3 text-lg text-ink/85">{t(university.name)}</p>
               <p className="relative mt-4 text-sm text-muted">
-                {t(s.major)}: <span className="font-bold text-white">{t(university.major)}</span>
+                {t(s.major)}: <span className="font-bold text-ink">{t(university.major)}</span>
               </p>
               <ul className="relative mt-6 flex flex-wrap gap-2">
                 {[university.year, university.funding].map((x) => (

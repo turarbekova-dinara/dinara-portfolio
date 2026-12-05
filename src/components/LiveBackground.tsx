@@ -66,14 +66,20 @@ export function LiveBackground() {
       flakes = Array.from({ length: flakeCount }, () => makeFlake());
     };
 
+    // In the light theme the "snow" becomes soft brown specks so it stays visible on cream.
+    const isLight = () => document.documentElement.dataset.theme === "light";
+
     const drawFlake = (f: Flake) => {
-      const alpha = 0.18 + f.depth * 0.55;
-      const color = f.warm ? `rgba(230, 211, 184, ${alpha})` : `rgba(246, 240, 230, ${alpha})`;
+      const light = isLight();
+      const alpha = light ? 0.12 + f.depth * 0.4 : 0.18 + f.depth * 0.55;
+      const color = light
+        ? f.warm ? `rgba(168, 116, 63, ${alpha})` : `rgba(122, 86, 56, ${alpha})`
+        : f.warm ? `rgba(230, 211, 184, ${alpha})` : `rgba(246, 240, 230, ${alpha})`;
       if (f.depth > 0.9) {
         // near flakes get a soft glow
         const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 2.2);
         g.addColorStop(0, color);
-        g.addColorStop(1, "rgba(246, 240, 230, 0)");
+        g.addColorStop(1, light ? "rgba(122, 86, 56, 0)" : "rgba(246, 240, 230, 0)");
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r * 2.2, 0, Math.PI * 2);
@@ -86,9 +92,10 @@ export function LiveBackground() {
     };
 
     const drawStars = (t: number) => {
+      const light = isLight();
       for (const s of stars) {
         const a = 0.2 + 0.5 * Math.abs(Math.sin(t * s.speed + s.phase));
-        ctx.fillStyle = `rgba(244, 236, 225, ${a * 0.7})`;
+        ctx.fillStyle = light ? `rgba(122, 86, 56, ${a * 0.35})` : `rgba(244, 236, 225, ${a * 0.7})`;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
@@ -161,11 +168,15 @@ export function LiveBackground() {
       document.documentElement.style.setProperty("--my", `${e.clientY}px`);
     };
 
+    const themeObserver = new MutationObserver(() => reduce && drawStatic());
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
     window.addEventListener("resize", onResize);
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("pointermove", onPointer, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
+      themeObserver.disconnect();
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("pointermove", onPointer);
@@ -174,10 +185,10 @@ export function LiveBackground() {
 
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-night" aria-hidden="true">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,#1c150e_0%,#0b0907_60%)]" />
+      <div className="absolute inset-0 sky-gradient" />
       <div className="aurora aurora-a -left-[10vw] -top-[10vh] size-[55vw] bg-umber opacity-40" />
       <div className="aurora aurora-b -right-[15vw] top-[30vh] size-[50vw] bg-espresso opacity-25" />
-      <div className="aurora aurora-c bottom-[-20vh] left-[25vw] size-[40vw] bg-[#2a1a10] opacity-30" />
+      <div className="aurora aurora-c bottom-[-20vh] left-[25vw] size-[40vw] bg-umber opacity-30" />
       <canvas ref={canvasRef} className="absolute inset-0" />
       <div className="screentone absolute inset-0 opacity-15 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
       <div className="spotlight absolute inset-0" />

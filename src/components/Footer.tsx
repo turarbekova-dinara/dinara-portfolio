@@ -29,7 +29,7 @@ export function Footer() {
             <ul className="mt-4 grid grid-cols-2 gap-y-2 text-sm">
               {navLinks.map((l) => (
                 <li key={l.id}>
-                  <a href={`#${l.id}`} className="text-muted transition-colors hover:text-white">
+                  <a href={`#${l.id}`} className="text-muted transition-colors hover:text-ink">
                     {t(l.label)}
                   </a>
                 </li>
@@ -52,7 +52,7 @@ export function Footer() {
             </p>
             <p className="mt-1 text-xs text-muted/80">{t(ui.footer.built)}</p>
           </div>
-          <a href="#top" className="group inline-flex items-center gap-2 transition-colors hover:text-white">
+          <a href="#top" className="group inline-flex items-center gap-2 transition-colors hover:text-ink">
             {t(ui.common.backToTop)}
             <ArrowUp className="size-4 transition-transform group-hover:-translate-y-0.5" />
           </a>

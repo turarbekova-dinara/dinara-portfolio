@@ -33,7 +33,7 @@ export function About() {
           <div className="space-y-6">
             {profile.about.map((p, i) => (
               <Reveal key={i} delay={i * 0.05}>
-                <p className={i === 0 ? "text-2xl font-bold leading-snug text-white md:text-[1.6rem]" : "text-lg leading-relaxed text-muted"}>{t(p)}</p>
+                <p className={i === 0 ? "text-2xl font-bold leading-snug text-ink md:text-[1.6rem]" : "text-lg leading-relaxed text-muted"}>{t(p)}</p>
               </Reveal>
             ))}
 
@@ -95,12 +95,12 @@ function Portrait() {
             />
             <div className="absolute inset-0 shadow-[inset_0_0_80px_10px_rgb(11_9_7/0.55)]" aria-hidden="true" />
             <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night/95 via-night/40 to-transparent" aria-hidden="true" />
-                        <span className="vertical-jp absolute right-3 top-4 font-display text-base text-white/85 drop-shadow-[0_0_12px_rgb(196_154_108/0.9)]" lang="ja" aria-hidden="true">
+                        <span className="vertical-jp absolute right-3 top-4 font-display text-base text-ink/85 drop-shadow-[0_0_12px_rgb(196_154_108/0.9)]" lang="ja" aria-hidden="true">
               ディナラ
             </span>
             <figcaption className="absolute inset-x-0 bottom-0 p-4">
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-beige">Student · Creator</p>
-              <p className="mt-1 font-display text-lg leading-tight text-white">{profile.fullName}</p>
+              <p className="mt-1 font-display text-lg leading-tight text-ink">{profile.fullName}</p>
               <p className="mt-0.5 text-xs text-muted">{t(profile.location)}</p>
             </figcaption>
           </div>
@@ -110,19 +110,19 @@ function Portrait() {
   }
   return (
     <div className="panel relative mx-auto flex aspect-square w-full max-w-[300px] flex-col justify-between overflow-hidden p-5" role="img" aria-label={profile.fullName}>
-      <div className="absolute inset-0 bg-gradient-to-br from-umber/70 via-[#1e160f] to-espresso/70" />
+      <div className="absolute inset-0 bg-gradient-to-br from-umber/70 via-night-2 to-espresso/70" />
       <div className="speed-lines absolute inset-[-60%] animate-spin-slow" />
       <div className="screentone absolute inset-0 opacity-30 [mask-image:linear-gradient(to_top,black,transparent)]" />
       <div className="relative flex items-start justify-between">
         <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-beige">Student · Creator</p>
-        <span className="vertical-jp font-display text-lg text-white/80" lang="ja">ディナラ</span>
+        <span className="vertical-jp font-display text-lg text-ink/80" lang="ja">ディナラ</span>
       </div>
       <p className="relative font-display text-[5rem] leading-[0.8]">
         <span className="text-gradient">D</span>
         <span className="text-gold">t</span>
       </p>
       <div className="relative">
-        <p className="font-display text-xl leading-tight text-white">{profile.fullName}</p>
+        <p className="font-display text-xl leading-tight text-ink">{profile.fullName}</p>
         <p className="mt-1 text-sm text-muted">{t(profile.location)}</p>
       </div>
     </div>

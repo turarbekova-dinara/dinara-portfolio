@@ -23,9 +23,9 @@ function thumbnailFor(work: CreativeWork): string | null {
 }
 
 const frames = [
-  "from-umber via-[#241a12] to-night",
-  "from-espresso via-[#221810] to-night",
-  "from-[#4a3020] via-[#2e2016] to-night",
+  "from-umber via-night-2 to-night",
+  "from-espresso via-night-2 to-night",
+  "from-bronze/40 via-night-2 to-night",
 ];
 const jpWords = ["編集", "動画", "アニメ", "マンガ", "創作", "物語", "商品"];
 
@@ -45,7 +45,7 @@ export function VideoCard({ work, index }: { work: CreativeWork; index: number }
           <div className={`relative size-full bg-gradient-to-br ${frames[index % frames.length]}`} aria-hidden="true">
             <div className="speed-lines absolute inset-[-40%] opacity-70 transition-transform duration-[2s] group-hover:rotate-12" />
             <div className="screentone absolute inset-0 opacity-25" />
-            <span className="vertical-jp absolute right-5 top-14 font-display text-3xl text-white/15">
+            <span className="vertical-jp absolute right-5 top-14 font-display text-3xl text-ink/15">
               {jpWords[index % jpWords.length]}
             </span>
             <div className="absolute -left-10 top-1/3 size-40 rounded-full bg-caramel/30 blur-3xl" />
@@ -76,8 +76,8 @@ export function VideoCard({ work, index }: { work: CreativeWork; index: number }
           <span
             className={`grid size-16 place-items-center rounded-full transition-all duration-500 ${
               linked
-                ? "bg-white/10 text-white ring-1 ring-white/30 backdrop-blur group-hover:scale-110 group-hover:bg-caramel group-hover:shadow-[0_0_40px_rgb(196_154_108/0.9)] group-hover:ring-beige"
-                : "border border-dashed border-white/30 text-white/50"
+                ? "bg-white/10 text-ink ring-1 ring-white/30 backdrop-blur group-hover:scale-110 group-hover:bg-caramel group-hover:text-white group-hover:shadow-[0_0_40px_rgb(196_154_108/0.9)] group-hover:ring-beige"
+                : "border border-dashed border-white/30 text-ink/50"
             }`}
           >
             {!linked ? <Plus className="size-5" /> : isStore ? <ShoppingBag className="size-5" /> : <Play className="size-5 translate-x-px fill-current" />}
@@ -91,7 +91,7 @@ export function VideoCard({ work, index }: { work: CreativeWork; index: number }
             </span>
           )}
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-sand">{t(categoryLabels[work.category])}</p>
-          <h3 className="mt-1 font-display text-xl leading-tight text-white">{t(work.title)}</h3>
+          <h3 className="mt-1 font-display text-xl leading-tight text-ink">{t(work.title)}</h3>
         </div>
       </div>
       <p className="mt-3 flex items-center justify-between gap-3 px-1 text-sm text-muted">

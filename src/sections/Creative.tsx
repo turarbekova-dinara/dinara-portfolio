@@ -74,7 +74,7 @@ export function Creative() {
               <dl className="mt-6 grid grid-cols-2 gap-4">
                 {analytics.youtube.map((x) => (
                   <div key={x.label.en} className="rounded-2xl border border-line bg-white/[0.03] p-4">
-                    <dd className="font-display text-3xl text-white">{x.value}</dd>
+                    <dd className="font-display text-3xl text-ink">{x.value}</dd>
                     <dt className="mt-1 text-sm text-muted">{t(x.label)}</dt>
                   </div>
                 ))}
@@ -95,7 +95,7 @@ export function Creative() {
                   { v: nf.format(g.views), l: { kk: "қаралым", ru: "просмотров", en: "page views" } },
                 ].map((x) => (
                   <div key={x.l.en} className="rounded-2xl border border-line bg-white/[0.03] px-1.5 py-3 sm:p-3">
-                    <p className="font-display text-base text-white sm:text-2xl">{x.v}</p>
+                    <p className="font-display text-base text-ink sm:text-2xl">{x.v}</p>
                     <p className="mt-1 text-[11px] leading-tight text-muted sm:text-xs">{t(x.l)}</p>
                   </div>
                 ))}
@@ -127,7 +127,7 @@ export function Creative() {
         <Reveal className="mt-8 grid grid-cols-2 gap-6 border-y border-line py-8 md:grid-cols-4">
           {creativeHighlights.map((h) => (
             <div key={h.label.en}>
-              <p className="font-display text-3xl text-white">{h.value}</p>
+              <p className="font-display text-3xl text-ink">{h.value}</p>
               <p className="mt-1 text-sm text-muted">{t(h.label)}</p>
             </div>
           ))}
@@ -147,7 +147,7 @@ export function Creative() {
                   onClick={() => setFilter(c)}
                   aria-pressed={filter === c}
                   className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold transition-all ${
-                    filter === c ? "btn-primary text-white" : "border border-caramel/25 bg-white/[0.03] text-muted hover:border-caramel/60 hover:text-white"
+                    filter === c ? "btn-primary text-white" : "border border-caramel/25 bg-white/[0.03] text-muted hover:border-caramel/60 hover:text-ink"
                   }`}
                 >
                   <span className="relative z-10">{c === "all" ? t(s.all) : t(categoryLabels[c])}</span>

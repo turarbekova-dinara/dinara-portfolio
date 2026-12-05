@@ -18,7 +18,7 @@ export function Marquee() {
   const row = [...words, ...words];
   return (
     <div className="overflow-hidden py-6">
-    <div className="relative -mx-4 -rotate-1 border-y border-caramel/30 bg-gradient-to-r from-umber/70 via-[#2e2016]/70 to-espresso/70 py-4 backdrop-blur" aria-hidden="true">
+    <div className="relative -mx-4 -rotate-1 border-y border-caramel/30 bg-gradient-to-r from-umber/70 via-night-2/70 to-espresso/70 py-4 backdrop-blur" aria-hidden="true">
       <div className="flex w-max animate-marquee">
         {row.map((w, i) => (
           <span key={i} className="flex items-center gap-8 px-4 font-display text-xl text-ink/90 md:text-2xl">

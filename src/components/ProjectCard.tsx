@@ -88,7 +88,7 @@ function GeneratedCover({ index }: { index: number }) {
   const kanji = ["壱", "弐", "参", "肆", "伍", "陸"][index % 6];
   return (
     <div
-      className="relative flex size-full items-center justify-center bg-gradient-to-br from-umber/60 via-[#1e160f] to-espresso/60"
+      className="relative flex size-full items-center justify-center bg-gradient-to-br from-umber/60 via-night-2 to-espresso/60"
       aria-hidden="true"
     >
       <div className="speed-lines absolute inset-[-50%] animate-spin-slow opacity-80" />

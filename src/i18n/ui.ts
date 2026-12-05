@@ -38,6 +38,8 @@ export const ui = {
     openMenu: { kk: "Мәзірді ашу", ru: "Открыть меню", en: "Open menu" } as L,
     closeMenu: { kk: "Мәзірді жабу", ru: "Закрыть меню", en: "Close menu" } as L,
     mainNav: { kk: "Негізгі мәзір", ru: "Главное меню", en: "Main" } as L,
+    lightMode: { kk: "Жарық режимге ауысу", ru: "Включить светлую тему", en: "Switch to light mode" } as L,
+    darkMode: { kk: "Қараңғы режимге ауысу", ru: "Включить тёмную тему", en: "Switch to dark mode" } as L,
     letsConnect: { kk: "Байланысу", ru: "Связаться", en: "Let's connect" } as L,
   },
 

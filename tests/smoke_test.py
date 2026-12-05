@@ -150,6 +150,20 @@ async def main() -> None:
         }""")
         check("T17", "NFR-08", "Rubik" in ff and missing == "", f"h1 font: {ff.split(',')[0]}, letters missing: '{missing}'")
 
+        # T19 — light/dark theme toggle switches, is remembered after reload, and switches back
+        await page.goto(BASE + "?lang=en", wait_until="networkidle")
+        dark_bg = await page.evaluate("getComputedStyle(document.body).backgroundColor")
+        await page.click("[data-testid=theme-toggle]")
+        light_attr = await page.evaluate("document.documentElement.dataset.theme || 'dark'")
+        light_bg = await page.evaluate("getComputedStyle(document.body).backgroundColor")
+        await page.reload(wait_until="networkidle")
+        kept = await page.evaluate("document.documentElement.dataset.theme || 'dark'")
+        label = await page.get_attribute("[data-testid=theme-toggle]", "aria-label")
+        await page.click("[data-testid=theme-toggle]")
+        back = await page.evaluate("document.documentElement.dataset.theme || 'dark'")
+        check("T19", "AC-16 NFR-03", light_attr == "light" and kept == "light" and back == "dark" and light_bg != dark_bg and "dark" in (label or ""),
+              f"{dark_bg} -> {light_bg}, kept after reload={kept}, back={back}")
+
         # T18 — no JavaScript errors during the run
         check("T18", "NFR-08", len(errors) == 0, f"{len(errors)} console/page errors")
 

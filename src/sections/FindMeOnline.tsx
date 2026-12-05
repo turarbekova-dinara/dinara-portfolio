@@ -36,14 +36,14 @@ function SocialCard({ account: s }: { account: SocialAccount }) {
           className={`grid size-12 place-items-center rounded-2xl transition-all duration-500 ${
             linked
               ? "bg-gradient-to-br from-caramel to-bronze text-white shadow-[0_0_24px_-4px_rgb(196_154_108/0.8)] [--icon-cutout:#8a5a3b] group-hover:scale-110"
-              : "bg-white/10 text-white/40 [--icon-cutout:var(--color-night)]"
+              : "bg-white/10 text-ink/40 [--icon-cutout:var(--color-night)]"
           }`}
         >
           <BrandIcon platform={s.platform} className="size-5" />
         </span>
         {linked ? (
           <ArrowUpRight
-            className="size-5 text-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
+            className="size-5 text-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink"
             aria-hidden="true"
           />
         ) : (

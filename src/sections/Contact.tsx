@@ -68,7 +68,7 @@ export function Contact() {
             {hasEmail && (
               <a href={`mailto:${profile.email}`} className="panel panel-hover group flex items-center gap-4 p-5">
                 <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-caramel to-bronze">
-                  <Mail className="size-5 text-white" aria-hidden="true" />
+                  <Mail className="size-5 text-ink" aria-hidden="true" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm text-muted">Email</span>
@@ -93,7 +93,7 @@ export function Contact() {
                   <>
                     <span
                       className={`grid size-11 place-items-center rounded-xl ${
-                        linked ? "bg-gradient-to-br from-caramel to-bronze text-white [--icon-cutout:#8a5a3b]" : "bg-white/10 text-white/40 [--icon-cutout:var(--color-night)]"
+                        linked ? "bg-gradient-to-br from-caramel to-bronze text-white [--icon-cutout:#8a5a3b]" : "bg-white/10 text-ink/40 [--icon-cutout:var(--color-night)]"
                       }`}
                     >
                       <BrandIcon platform={l.platform} className="size-5" />
@@ -102,7 +102,7 @@ export function Contact() {
                       <span className="block font-bold">{l.label}</span>
                       <span className="block truncate text-sm text-muted">{linked ? l.handle : t(ui.common.linkComingSoon)}</span>
                     </span>
-                    {linked && <ArrowRight className="size-5 text-muted transition-transform group-hover:translate-x-1 group-hover:text-white" aria-hidden="true" />}
+                    {linked && <ArrowRight className="size-5 text-muted transition-transform group-hover:translate-x-1 group-hover:text-ink" aria-hidden="true" />}
                   </>
                 );
                 const cls = "panel group flex items-center gap-4 p-5";
@@ -170,7 +170,7 @@ function ContactForm({ hasEmail }: { hasEmail: boolean }) {
   };
 
   const fieldCls = (f: Field) =>
-    `mt-2 w-full rounded-xl border bg-night/60 px-4 py-3 text-base text-white placeholder:text-muted/60 outline-none transition focus:border-caramel focus:ring-2 focus:ring-caramel/40 ${
+    `mt-2 w-full rounded-xl border bg-night/60 px-4 py-3 text-base text-ink placeholder:text-muted/60 outline-none transition focus:border-caramel focus:ring-2 focus:ring-caramel/40 ${
       errors[f] ? "border-gold" : "border-line"
     }`;
 
