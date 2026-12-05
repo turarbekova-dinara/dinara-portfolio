@@ -2,7 +2,7 @@ import type { SocialAccount } from "./types";
 
 /**
  * ─────────────────────────────────────────────
- *  SOCIAL MEDIA LINKS — the ONE place to edit them.
+ *  SOCIAL MEDIA LINKS - the ONE place to edit them.
  *  url "" = shown as "coming soon" (never a broken link).
  * ─────────────────────────────────────────────
  */
@@ -60,9 +60,9 @@ export const socials: SocialAccount[] = [
     audience: "",
     audienceLabel: { kk: "", ru: "", en: "" },
     blurb: {
-      kk: "Арнам — жаңалықтар, пресеттер және жаңа пактар.",
-      ru: "Мой канал — новости, пресеты и новые наборы.",
-      en: "My channel — updates, presets and new packs.",
+      kk: "Арнам - жаңалықтар, пресеттер және жаңа пактар.",
+      ru: "Мой канал - новости, пресеты и новые наборы.",
+      en: "My channel - updates, presets and new packs.",
     },
     showInHero: false,
   },

@@ -18,12 +18,12 @@ export function SocialIconRow({ accounts }: { accounts: SocialAccount[] }) {
               {...externalLinkProps}
               aria-label={`${a.label}${a.handle ? ` ${a.handle}` : ""} ${t(ui.common.newTab)}`}
               title={`${a.label}${a.handle ? ` · ${a.handle}` : ""}`}
-              className={`${base} border-violet/30 bg-white/[0.04] text-ink backdrop-blur hover:-translate-y-1 hover:border-violet hover:bg-violet/25 hover:shadow-[0_0_24px_-2px_rgb(139_92_246/0.7)]`}
+              className={`${base} border-caramel/30 bg-white/[0.04] text-ink backdrop-blur hover:-translate-y-1 hover:border-caramel hover:bg-caramel/25 hover:shadow-[0_0_24px_-2px_rgb(196_154_108/0.7)]`}
             >
               <BrandIcon platform={a.platform} className="size-[18px]" />
             </a>
           ) : (
-            <span className={`${base} cursor-default border-white/10 text-ink/30`} title={`${a.label} — ${t(ui.common.linkComingSoon)}`} role="img" aria-label={`${a.label}: ${t(ui.common.linkComingSoon)}`}>
+            <span className={`${base} cursor-default border-white/10 text-ink/30`} title={`${a.label} - ${t(ui.common.linkComingSoon)}`} role="img" aria-label={`${a.label}: ${t(ui.common.linkComingSoon)}`}>
               <BrandIcon platform={a.platform} className="size-[18px]" />
             </span>
           )}

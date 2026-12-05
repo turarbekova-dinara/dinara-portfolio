@@ -23,9 +23,9 @@ function thumbnailFor(work: CreativeWork): string | null {
 }
 
 const frames = [
-  "from-violet-deep via-[#1b1458] to-night",
-  "from-blue-deep via-[#151a5c] to-night",
-  "from-[#581c87] via-[#1e1b6b] to-night",
+  "from-umber via-[#241a12] to-night",
+  "from-espresso via-[#221810] to-night",
+  "from-[#4a3020] via-[#2e2016] to-night",
 ];
 const jpWords = ["編集", "動画", "アニメ", "マンガ", "創作", "物語", "商品"];
 
@@ -48,7 +48,7 @@ export function VideoCard({ work, index }: { work: CreativeWork; index: number }
             <span className="vertical-jp absolute right-5 top-14 font-display text-3xl text-white/15">
               {jpWords[index % jpWords.length]}
             </span>
-            <div className="absolute -left-10 top-1/3 size-40 rounded-full bg-violet/30 blur-3xl" />
+            <div className="absolute -left-10 top-1/3 size-40 rounded-full bg-caramel/30 blur-3xl" />
           </div>
         )}
 
@@ -56,7 +56,7 @@ export function VideoCard({ work, index }: { work: CreativeWork; index: number }
         <div className="film-edge absolute inset-x-0 bottom-0 h-3 opacity-60" />
         <div className="absolute inset-0 bg-gradient-to-t from-night via-night/20 to-transparent" />
 
-        <div className="absolute left-4 top-5 flex items-center gap-2 rounded-full bg-night/70 px-2.5 py-1 text-[11px] text-ink ring-1 ring-violet/30 backdrop-blur">
+        <div className="absolute left-4 top-5 flex items-center gap-2 rounded-full bg-night/70 px-2.5 py-1 text-[11px] text-ink ring-1 ring-caramel/30 backdrop-blur">
           {work.platform !== "other" ? (
             <BrandIcon platform={work.platform} className="size-3" />
           ) : isStore ? (
@@ -67,7 +67,7 @@ export function VideoCard({ work, index }: { work: CreativeWork; index: number }
           {isStore ? "Gumroad" : platformName[work.platform]}
         </div>
         {work.views && (
-          <span className="absolute right-4 top-5 rounded-full bg-sakura/90 px-2.5 py-1 font-mono text-[10px] font-bold text-night">
+          <span className="absolute right-4 top-5 rounded-full bg-gold/90 px-2.5 py-1 font-mono text-[10px] font-bold text-night">
             {t(work.views)}
           </span>
         )}
@@ -76,7 +76,7 @@ export function VideoCard({ work, index }: { work: CreativeWork; index: number }
           <span
             className={`grid size-16 place-items-center rounded-full transition-all duration-500 ${
               linked
-                ? "bg-white/10 text-white ring-1 ring-white/30 backdrop-blur group-hover:scale-110 group-hover:bg-violet group-hover:shadow-[0_0_40px_rgb(139_92_246/0.9)] group-hover:ring-violet-soft"
+                ? "bg-white/10 text-white ring-1 ring-white/30 backdrop-blur group-hover:scale-110 group-hover:bg-caramel group-hover:shadow-[0_0_40px_rgb(196_154_108/0.9)] group-hover:ring-beige"
                 : "border border-dashed border-white/30 text-white/50"
             }`}
           >
@@ -86,17 +86,17 @@ export function VideoCard({ work, index }: { work: CreativeWork; index: number }
 
         <div className="absolute inset-x-0 bottom-0 p-5">
           {work.isPlaceholder && (
-            <span className="mb-2 inline-block rounded-full bg-sakura px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-night">
+            <span className="mb-2 inline-block rounded-full bg-gold px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-night">
               {t(ui.common.sample)}
             </span>
           )}
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-blue-soft">{t(categoryLabels[work.category])}</p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-sand">{t(categoryLabels[work.category])}</p>
           <h3 className="mt-1 font-display text-xl leading-tight text-white">{t(work.title)}</h3>
         </div>
       </div>
       <p className="mt-3 flex items-center justify-between gap-3 px-1 text-sm text-muted">
         <span>{t(work.note)}</span>
-        <span className="shrink-0 text-xs text-violet-soft">{linked ? t(isStore ? c.store : c.watch) : t(c.addLink)}</span>
+        <span className="shrink-0 text-xs text-beige">{linked ? t(isStore ? c.store : c.watch) : t(c.addLink)}</span>
       </p>
     </>
   );
@@ -107,7 +107,7 @@ export function VideoCard({ work, index }: { work: CreativeWork; index: number }
         href={work.url}
         {...externalLinkProps}
         className="group block"
-        aria-label={`${t(work.title)} — ${isStore ? "Gumroad" : platformName[work.platform]} ${t(ui.common.newTab)}`}
+        aria-label={`${t(work.title)} - ${isStore ? "Gumroad" : platformName[work.platform]} ${t(ui.common.newTab)}`}
       >
         {inner}
       </a>

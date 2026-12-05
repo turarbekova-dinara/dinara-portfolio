@@ -3,7 +3,7 @@ import type { L } from "./types";
 /**
  * ─────────────────────────────────────────────
  *  INTERFACE TEXT in Kazakh (kk), Russian (ru) and English (en).
- *  Personal content lives in /src/data — this file holds labels,
+ *  Personal content lives in /src/data - this file holds labels,
  *  buttons, headings, form messages and page metadata.
  * ─────────────────────────────────────────────
  */
@@ -14,9 +14,9 @@ export type Heading = Record<"kk" | "ru" | "en", [string, string, string]>;
 export const ui = {
   meta: {
     title: {
-      kk: "Динара Турарбекова — IT студенті және digital-автор",
-      ru: "Динара Турарбекова — студентка IT и digital-автор",
-      en: "Dinara Turarbekova — Software Engineering Student & Digital Creator",
+      kk: "Динара Турарбекова - IT студенті және digital-автор",
+      ru: "Динара Турарбекова - студентка IT и digital-автор",
+      en: "Dinara Turarbekova - Software Engineering Student & Digital Creator",
     } as L,
     description: {
       kk: "KBTU-дің үшінші курс IT студенті Динара Турарбекованың портфолиосы: фронтенд-жобалар, видео монтаж және шығармашылық жұмыстар.",
@@ -88,9 +88,9 @@ export const ui = {
         en: ["Built on a ", "strong", " foundation."],
       } as Heading,
       intro: {
-        kk: "Математика мен информатика әрқашан менің ең мықты пәндерім болды — солар мені IT-ға алып келді.",
-        ru: "Математика и информатика всегда были моими сильными предметами — именно они привели меня в IT.",
-        en: "Mathematics and informatics have always been my strongest subjects — and they led me to IT.",
+        kk: "Математика мен информатика әрқашан менің ең мықты пәндерім болды - солар мені IT-ға алып келді.",
+        ru: "Математика и информатика всегда были моими сильными предметами - именно они привели меня в IT.",
+        en: "Mathematics and informatics have always been my strongest subjects - and they led me to IT.",
       } as L,
       university: { kk: "Университет", ru: "Университет", en: "University" } as L,
       major: { kk: "Мамандық", ru: "Специальность", en: "Major" } as L,
@@ -108,9 +108,9 @@ export const ui = {
         en: ["Work ", "experience", "."],
       } as Heading,
       intro: {
-        kk: "Нақты жұмыс, нақты мерзімдер — алдымен контент авторы, кейін ментор ретінде.",
-        ru: "Настоящая работа с настоящими дедлайнами — сначала как автор контента, затем как ментор.",
-        en: "Real work with real deadlines — first as a content creator, then as a mentor.",
+        kk: "Нақты жұмыс, нақты мерзімдер - алдымен контент авторы, кейін ментор ретінде.",
+        ru: "Настоящая работа с настоящими дедлайнами - сначала как автор контента, затем как ментор.",
+        en: "Real work with real deadlines - first as a content creator, then as a mentor.",
       } as L,
       present: { kk: "қазір", ru: "н.в.", en: "present" } as L,
     },
@@ -122,9 +122,9 @@ export const ui = {
         en: ["What I'm ", "learning", " & building with."],
       } as Heading,
       intro: {
-        kk: "Бұл — университетте және фронтенд бағдарламасында оқып жүрген технологиялар. Әр жобамен бірге осы бағыттарда өсіп келемін.",
+        kk: "Бұл - университетте және фронтенд бағдарламасында оқып жүрген технологиялар. Әр жобамен бірге осы бағыттарда өсіп келемін.",
         ru: "Это технологии, которые я изучаю в университете и на фронтенд-программе. С каждым проектом я расту в каждом из этих направлений.",
-        en: "These are the technologies I've studied or am actively learning through university and my frontend program — I'm growing in each of them, one project at a time.",
+        en: "These are the technologies I've studied or am actively learning through university and my frontend program - I'm growing in each of them, one project at a time.",
       } as L,
       status: {
         Practicing: { kk: "Жаттығудамын", ru: "Практикую", en: "Practicing" } as L,
@@ -157,9 +157,9 @@ export const ui = {
         en: ["The ", "studio", " side."],
       } as Heading,
       intro: {
-        kk: "2020 жылдан бері видео монтаждаймын — аниме мен манга эдиттері, Alight Motion сабақтары, басқа эдиторларға арналған transition пактар және Kaspi-ге арналған өнім видеолары. Ырғақты, таймингті және ұсақ детальдарды сезінуді осы жерде үйрендім.",
-        ru: "Я монтирую видео с 2020 года — аниме- и манга-эдиты, уроки по Alight Motion, наборы переходов для других эдиторов и продуктовые видео для Kaspi. Именно здесь я научилась чувствовать ритм, тайминг и детали.",
-        en: "I've been editing videos since 2020 — anime and manga edits, Alight Motion tutorials, transition packs for other editors, and product videos for Kaspi. It's where I learned rhythm, timing and attention to detail.",
+        kk: "2020 жылдан бері видео монтаждаймын - аниме мен манга эдиттері, Alight Motion сабақтары, басқа эдиторларға арналған transition пактар және Kaspi-ге арналған өнім видеолары. Ырғақты, таймингті және ұсақ детальдарды сезінуді осы жерде үйрендім.",
+        ru: "Я монтирую видео с 2020 года - аниме- и манга-эдиты, уроки по Alight Motion, наборы переходов для других эдиторов и продуктовые видео для Kaspi. Именно здесь я научилась чувствовать ритм, тайминг и детали.",
+        en: "I've been editing videos since 2020 - anime and manga edits, Alight Motion tutorials, transition packs for other editors, and product videos for Kaspi. It's where I learned rhythm, timing and attention to detail.",
       } as L,
       analytics: { kk: "Нақты аналитика", ru: "Реальная аналитика", en: "Real analytics" } as L,
       analyticsNote: {
@@ -169,9 +169,9 @@ export const ui = {
       } as L,
       gumroadTitle: { kk: "Gumroad дүкені", ru: "Магазин на Gumroad", en: "Gumroad store" } as L,
       gumroadPeriod: {
-        kk: "2025 ж. шілде — 2026 ж. желтоқсан",
-        ru: "июль 2025 — декабрь 2026",
-        en: "July 2025 — December 2026",
+        kk: "2025 ж. шілде - 2026 ж. желтоқсан",
+        ru: "июль 2025 - декабрь 2026",
+        en: "July 2025 - December 2026",
       } as L,
       trafficSources: { kk: "Келушілер көзі", ru: "Источники посетителей", en: "Where visitors come from" } as L,
       selected: { kk: "Таңдаулы жұмыстар", ru: "Избранные работы", en: "Selected work" } as L,
@@ -181,6 +181,7 @@ export const ui = {
       store: { kk: "Дүкенге өту ↗", ru: "В магазин ↗", en: "Visit store ↗" } as L,
       addLink: { kk: "Сілтеме қосу", ru: "Добавить ссылку", en: "Add link" } as L,
       toolkit: { kk: "Құралдар", ru: "Инструменты", en: "Toolkit" } as L,
+      dream: { kk: "Арманым - келесі үйренетінім:", ru: "Мечта - освоить следующим:", en: "Dream to learn next:" } as L,
       software: { kk: "Мен жұмыс істейтін монтаж бағдарламалары", ru: "Программы для монтажа, в которых я работаю", en: "Editing software I work with" } as L,
     },
     journey: {
@@ -222,8 +223,8 @@ export const ui = {
         en: ["Let's make something ", "together", "."],
       } as Heading,
       intro: {
-        kk: "Мен тағылымдамаларға, junior frontend позицияларына, студенттік жобаларға және шығармашылық серіктестікке ашықпын. Бірге жұмыс істегіңіз келсе немесе жай сәлем айтқыңыз келсе — жазыңыз.",
-        ru: "Я открыта для стажировок, junior frontend-позиций, студенческих проектов и творческих коллабораций. Если хотите поработать вместе или просто поздороваться — напишите мне.",
+        kk: "Мен тағылымдамаларға, junior frontend позицияларына, студенттік жобаларға және шығармашылық серіктестікке ашықпын. Бірге жұмыс істегіңіз келсе немесе жай сәлем айтқыңыз келсе - жазыңыз.",
+        ru: "Я открыта для стажировок, junior frontend-позиций, студенческих проектов и творческих коллабораций. Если хотите поработать вместе или просто поздороваться - напишите мне.",
         en: "I'm open to internships, junior frontend roles, student projects and creative collaborations. If you'd like to work together or just say hi, I'd love to hear from you.",
       } as L,
       formTitle: { kk: "Хат жазу", ru: "Написать письмо", en: "Send a message" } as L,
@@ -238,9 +239,9 @@ export const ui = {
       } as L,
       send: { kk: "Пошта қолданбасында ашу", ru: "Открыть в почтовом приложении", en: "Open in my email app" } as L,
       sendHint: {
-        kk: "Хат сіздің пошта қолданбаңызда ашылады — сайт ешқандай деректі сақтамайды.",
-        ru: "Письмо откроется в вашем почтовом приложении — сайт не сохраняет никаких данных.",
-        en: "The message opens in your own email app — this site doesn't store anything.",
+        kk: "Хат сіздің пошта қолданбаңызда ашылады - сайт ешқандай деректі сақтамайды.",
+        ru: "Письмо откроется в вашем почтовом приложении - сайт не сохраняет никаких данных.",
+        en: "The message opens in your own email app - this site doesn't store anything.",
       } as L,
       errRequired: { kk: "Бұл өрісті толтырыңыз.", ru: "Заполните это поле.", en: "Please fill in this field." } as L,
       errEmail: {
@@ -271,9 +272,9 @@ export const ui = {
       location: { kk: "Орналасуы", ru: "Местоположение", en: "Location" } as L,
       privacyTitle: { kk: "Құпиялылық", ru: "Конфиденциальность", en: "Privacy" } as L,
       privacy: {
-        kk: "Бұл сайтта cookie, трекер немесе аналитика жоқ. Ол тек таңдаған тіліңізді өз браузеріңізде есте сақтайды. Байланыс формасы деректерді серверге жібермейді және сақтамайды — ол тек сіздің пошта қолданбаңызды ашады. Мен тек өзім бөлісуге дайын ақпаратты жариялаймын: жеке куәлік нөмірлері, мекенжай, телефон нөмірі және бағалар мұнда жоқ.",
-        ru: "На этом сайте нет cookie, трекеров и аналитики. Он лишь запоминает выбранный язык в вашем браузере. Форма связи ничего не отправляет и не хранит на сервере — она просто открывает ваше почтовое приложение. Я публикую только ту информацию, которой готова делиться: здесь нет номеров документов, адреса, телефона и оценок.",
-        en: "This site has no cookies, trackers or analytics. It only remembers your language choice in your own browser. The contact form doesn't send or store anything on a server — it simply opens your email app. I publish only what I'm comfortable sharing: no ID numbers, home address, phone number or grades.",
+        kk: "Бұл сайтта cookie, трекер немесе аналитика жоқ. Ол тек таңдаған тіліңізді өз браузеріңізде есте сақтайды. Байланыс формасы деректерді серверге жібермейді және сақтамайды - ол тек сіздің пошта қолданбаңызды ашады. Мен тек өзім бөлісуге дайын ақпаратты жариялаймын: жеке куәлік нөмірлері, мекенжай, телефон нөмірі және бағалар мұнда жоқ.",
+        ru: "На этом сайте нет cookie, трекеров и аналитики. Он лишь запоминает выбранный язык в вашем браузере. Форма связи ничего не отправляет и не хранит на сервере - она просто открывает ваше почтовое приложение. Я публикую только ту информацию, которой готова делиться: здесь нет номеров документов, адреса, телефона и оценок.",
+        en: "This site has no cookies, trackers or analytics. It only remembers your language choice in your own browser. The contact form doesn't send or store anything on a server - it simply opens your email app. I publish only what I'm comfortable sharing: no ID numbers, home address, phone number or grades.",
       } as L,
     },
   },

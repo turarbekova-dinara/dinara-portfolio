@@ -101,13 +101,13 @@ a validated contact form (opens the visitor's email app), public channel analyti
 | Priority | Item | Linked IDs | Status |
 |---|---|---|---|
 | P1 | Three-language system + switcher | FR-02, FR-03, FR-04, US-01 | Done (iteration 2) |
-| P1 | Required content: education, high school, subjects, future plans, privacy statement | FR-05, FR-12, AC-05, AC-15 | Done — owner fills school name |
+| P1 | Required content: education, high school, subjects, future plans, privacy statement | FR-05, FR-12, AC-05, AC-15 | Done (4 Dec, owner details added) |
 | P1 | Remove grades / exam scores | NFR-04 | Done (iteration 2) |
 | P1 | Deploy to InfinityFree over HTTPS | NFR-05, T8 | To do (iteration 3) |
 | P2 | Work experience section | FR-06 | Done (iteration 2) |
-| P2 | Contact form with validation | FR-10, AC-09..AC-11 | Done (iteration 2) |
+| P2 | Contact form with validation + public email | FR-10, AC-09..AC-11 | Done (iteration 2; email added 4 Dec) |
 | P2 | Real analytics panel | FR-08, AC-08 | Done (iteration 2) |
-| P2 | Hobbies section | FR-09 | Done — owner fills lists & playlist |
+| P2 | Hobbies section | FR-09 | Done (4 Dec) — no playlist link by owner's choice |
 | P3 | Own drawings gallery, project screenshots | FR-09, FR-07 | To do |
 | P3 | Exact video links for the gallery | FR-08 | To do |
 

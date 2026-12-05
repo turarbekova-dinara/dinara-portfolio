@@ -46,17 +46,17 @@ export function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled || open
-          ? "border-b border-line bg-night/75 shadow-[0_10px_40px_-20px_rgb(76_29_149/0.8)] backdrop-blur-xl"
+          ? "border-b border-line bg-night/75 shadow-[0_10px_40px_-20px_rgb(61_42_28/0.8)] backdrop-blur-xl"
           : "border-b border-transparent"
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 md:px-8" aria-label={t(ui.common.mainNav)}>
         <a href="#top" className="group flex shrink-0 items-baseline gap-2 font-display text-xl" onClick={() => setOpen(false)}>
           <span className="text-gradient">dinara</span>
-          <span className="hidden font-sans text-xs tracking-[0.3em] text-muted transition-colors group-hover:text-sakura sm:inline" lang="ja" aria-hidden="true">
+          <span className="hidden font-sans text-xs tracking-[0.3em] text-muted transition-colors group-hover:text-gold sm:inline" lang="ja" aria-hidden="true">
             ディナラ
           </span>
-          <span className="sr-only"> — {t(ui.common.backToTop)}</span>
+          <span className="sr-only"> - {t(ui.common.backToTop)}</span>
         </a>
 
         <ul className="hidden items-center gap-0.5 xl:flex">
@@ -70,7 +70,7 @@ export function Navbar() {
                 {active === l.id && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 -z-10 rounded-full bg-violet/25 ring-1 ring-violet/40"
+                    className="absolute inset-0 -z-10 rounded-full bg-caramel/25 ring-1 ring-caramel/40"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 )}
@@ -84,7 +84,7 @@ export function Navbar() {
           <LanguageSwitcher />
           <button
             type="button"
-            className="grid size-11 place-items-center rounded-full border border-violet/40 bg-white/5 xl:hidden"
+            className="grid size-11 place-items-center rounded-full border border-caramel/40 bg-white/5 xl:hidden"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -117,7 +117,7 @@ export function Navbar() {
                     }}
                     className="flex items-baseline gap-4 py-3.5 font-display text-2xl"
                   >
-                    <span className="font-mono text-xs text-violet-soft">0{i + 1}</span>
+                    <span className="font-mono text-xs text-beige">0{i + 1}</span>
                     {t(l.label)}
                   </a>
                 </li>

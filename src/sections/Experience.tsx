@@ -31,11 +31,11 @@ export function Experience() {
             <Reveal as="li" key={job.org.en} delay={i * 0.06}>
               <article className="panel panel-hover grid gap-6 p-7 md:grid-cols-[220px_1fr] md:p-9">
                 <div>
-                  <p className="font-mono text-sm text-sakura">
-                    <time dateTime={job.start}>{formatMonth(job.start, lang)}</time> —{" "}
+                  <p className="font-mono text-sm text-gold">
+                    <time dateTime={job.start}>{formatMonth(job.start, lang)}</time> -{" "}
                     {job.end ? <time dateTime={job.end}>{formatMonth(job.end, lang)}</time> : t(s.present)}
                   </p>
-                  <p className="mt-3 flex items-center gap-2 text-sm text-blue-soft">
+                  <p className="mt-3 flex items-center gap-2 text-sm text-sand">
                     <Briefcase className="size-4" aria-hidden="true" /> {t(job.org)}
                   </p>
                 </div>
@@ -44,7 +44,7 @@ export function Experience() {
                   <ul className="mt-4 space-y-2.5">
                     {job.points.map((p, j) => (
                       <li key={j} className="flex gap-3 leading-relaxed text-muted">
-                        <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-gradient-to-r from-violet to-blue" aria-hidden="true" />
+                        <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-gradient-to-r from-caramel to-bronze" aria-hidden="true" />
                         {t(p)}
                       </li>
                     ))}

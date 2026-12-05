@@ -4,7 +4,7 @@ import type { CreativeCategory, CreativeWork, JourneyStep } from "./types";
 /**
  * ─────────────────────────────────────────────
  *  CREATIVE PORTFOLIO (video work)
- *  url — link to the ORIGINAL video (Share → Copy link).
+ *  url - link to the ORIGINAL video (Share → Copy link).
  *  YouTube video links get their thumbnail automatically.
  * ─────────────────────────────────────────────
  */
@@ -24,17 +24,17 @@ export const creativeWorks: CreativeWork[] = [
     title: { kk: "Twitch shake сабағы", ru: "Урок: twitch shake", en: "Twitch shake tutorial" },
     category: "tutorials",
     platform: "youtube",
-    url: "https://www.youtube.com/@kirs1ein/videos",
+    url: "https://youtu.be/DcwYOMGEl1g?si=vlXr1nY0cVNqZxia",
     thumbnail: "",
     views: { kk: "177K қаралым", ru: "177K просмотров", en: "177K views" },
     note: { kk: "Alight Motion сабағы", ru: "Урок по Alight Motion", en: "Alight Motion tutorial" },
     isPlaceholder: false,
   },
   {
-    title: { kk: "TikTok тренд эдиттері — пресет", ru: "Трендовые эдиты TikTok — пресет", en: "Popular TikTok trend edits — preset base" },
+    title: { kk: "TikTok тренд эдиттері - пресет", ru: "Трендовые эдиты TikTok - пресет", en: "Popular TikTok trend edits - preset base" },
     category: "tutorials",
     platform: "youtube",
-    url: "https://www.youtube.com/@kirs1ein/videos",
+    url: "https://youtu.be/rfMdjX8fC6Q?si=D2u2n8vmFGg-rBvg",
     thumbnail: "",
     views: { kk: "174K қаралым", ru: "174K просмотров", en: "174K views" },
     note: { kk: "Alight Motion пресеті", ru: "Пресет Alight Motion", en: "Alight Motion preset" },
@@ -44,7 +44,7 @@ export const creativeWorks: CreativeWork[] = [
     title: { kk: "+20 transition пак", ru: "Набор из 20 переходов", en: "+20 transition pack" },
     category: "tutorials",
     platform: "youtube",
-    url: "https://www.youtube.com/@kirs1ein/videos",
+    url: "https://youtu.be/k1f4OVW-LkQ?si=nuLYsxfc-2xvf1nx",
     thumbnail: "",
     views: { kk: "152K қаралым", ru: "152K просмотров", en: "152K views" },
     note: { kk: "XML / Alight Motion сілтемесі", ru: "XML / ссылка Alight Motion", en: "XML / Alight Motion link" },
@@ -54,7 +54,7 @@ export const creativeWorks: CreativeWork[] = [
     title: { kk: "TikTok-тағы аниме эдиттер", ru: "Аниме-эдиты в TikTok", en: "Anime edits on TikTok" },
     category: "anime",
     platform: "tiktok",
-    url: "https://www.tiktok.com/@_datteba_ne",
+    url: "https://vt.tiktok.com/ZSspcc8nT/",
     thumbnail: "",
     views: { kk: "2.9M-ға дейін", ru: "до 2.9M просмотров", en: "up to 2.9M views" },
     note: { kk: "Қысқа вертикал эдиттер", ru: "Короткие вертикальные эдиты", en: "Short vertical edits" },
@@ -64,7 +64,7 @@ export const creativeWorks: CreativeWork[] = [
     title: { kk: "Манга мен манхва рилстері", ru: "Рилсы по манге и манхве", en: "Manga & manhwa reels" },
     category: "manga",
     platform: "instagram",
-    url: "https://www.instagram.com/kirs1ein/reels/",
+    url: "https://www.instagram.com/share/_fz8kEvDO",
     thumbnail: "",
     views: { kk: "1M-ға дейін", ru: "до 1M просмотров", en: "up to 1M views" },
     note: { kk: "Панельдер, типографика, қозғалыс", ru: "Панели, типографика, движение", en: "Panels, typography & motion" },
@@ -82,7 +82,7 @@ export const creativeWorks: CreativeWork[] = [
   },
 ];
 
-/** Public channel + store analytics (no revenue — it is private). */
+/** Public channel + store analytics (no revenue - it is private). */
 export const analytics = {
   youtube: [
     { value: "42.7K", label: { kk: "жазылушы", ru: "подписчиков", en: "subscribers" } as L },
@@ -157,9 +157,9 @@ export const journey: JourneyStep[] = [
     jp: "今",
     title: { kk: "Код пен шығармашылық", ru: "Код и творчество", en: "Code meets creativity" },
     text: {
-      kk: "KBTU-де IT мамандығында оқып, фронтенд-әзірлемеге назар аударамын — монтаждан алған ырғақ пен детальды сезінуді цифрлық өнімдерге қолданамын.",
-      ru: "Учусь на IT в KBTU и фокусируюсь на фронтенд-разработке — переношу чувство ритма и деталей из монтажа в цифровые продукты.",
-      en: "Studying IT at KBTU and focusing on frontend development — bringing an editor's eye for rhythm and detail into digital products.",
+      kk: "KBTU-де IT мамандығында оқып, фронтенд-әзірлемеге назар аударамын - монтаждан алған ырғақ пен детальды сезінуді цифрлық өнімдерге қолданамын.",
+      ru: "Учусь на IT в KBTU и фокусируюсь на фронтенд-разработке - переношу чувство ритма и деталей из монтажа в цифровые продукты.",
+      en: "Studying IT at KBTU and focusing on frontend development - bringing an editor's eye for rhythm and detail into digital products.",
     },
   },
 ];

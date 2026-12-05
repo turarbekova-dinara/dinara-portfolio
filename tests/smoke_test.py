@@ -138,8 +138,17 @@ async def main() -> None:
         await page.goto(BASE + "?lang=kk", wait_until="networkidle")
         await page.wait_for_timeout(800)
         ff = await page.evaluate("getComputedStyle(document.querySelector('h1')).fontFamily")
-        loaded = await page.evaluate("document.fonts.check('700 40px Unbounded', document.querySelector('h1').textContent)")
-        check("T17", "NFR-08", "Unbounded" in ff and loaded, f"h1 font: {ff.split(',')[0]}")
+        await page.evaluate("document.fonts.load('800 40px Rubik', 'әғқңөұүһі')")
+        # A letter missing from the font falls back to monospace and gets the monospace width.
+        missing = await page.evaluate("""() => {
+          const c = document.createElement('canvas').getContext('2d');
+          return [...'ӘәҒғҚқҢңӨөҰұҮүҺһІі'].filter(ch => {
+            c.font = '800 40px Rubik, monospace'; const a = c.measureText(ch).width;
+            c.font = '800 40px monospace'; const b = c.measureText(ch).width;
+            return Math.abs(a - b) < 0.01;
+          }).join('');
+        }""")
+        check("T17", "NFR-08", "Rubik" in ff and missing == "", f"h1 font: {ff.split(',')[0]}, letters missing: '{missing}'")
 
         # T18 — no JavaScript errors during the run
         check("T18", "NFR-08", len(errors) == 0, f"{len(errors)} console/page errors")

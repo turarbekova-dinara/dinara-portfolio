@@ -35,7 +35,7 @@ function SocialCard({ account: s }: { account: SocialAccount }) {
         <span
           className={`grid size-12 place-items-center rounded-2xl transition-all duration-500 ${
             linked
-              ? "bg-gradient-to-br from-violet to-blue text-white shadow-[0_0_24px_-4px_rgb(139_92_246/0.8)] [--icon-cutout:#6d28d9] group-hover:scale-110"
+              ? "bg-gradient-to-br from-caramel to-bronze text-white shadow-[0_0_24px_-4px_rgb(196_154_108/0.8)] [--icon-cutout:#8a5a3b] group-hover:scale-110"
               : "bg-white/10 text-white/40 [--icon-cutout:var(--color-night)]"
           }`}
         >
@@ -53,13 +53,13 @@ function SocialCard({ account: s }: { account: SocialAccount }) {
         )}
       </div>
       <h3 className="mt-6 font-display text-2xl">{s.label}</h3>
-      <p className="font-mono text-xs text-violet-soft">{s.handle || " "}</p>
+      <p className="font-mono text-xs text-beige">{s.handle || " "}</p>
       <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{t(s.blurb)}</p>
       {s.audience && (
         <p className="mt-5 border-t border-line pt-4 text-sm">
           <span className="font-display text-xl text-gradient">{s.audience}</span>{" "}
           <span className="text-muted">{t(s.audienceLabel)}</span>
-          {s.extra && <span className="text-sakura"> · {t(s.extra)}</span>}
+          {s.extra && <span className="text-gold"> · {t(s.extra)}</span>}
         </p>
       )}
     </>

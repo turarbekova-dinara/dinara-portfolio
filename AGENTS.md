@@ -44,7 +44,7 @@ public/          static files copied as-is (favicon, images)
   add it to `src/i18n/ui.ts` (interface text) or `src/data/*.ts` (personal content) as `{ kk, ru, en }`.
 - Every new string must exist in **all three languages**. Kazakh uses proper letters (ә, ғ, қ, ң, ө, ұ, ү, һ, і).
 - TypeScript strict mode; no `any`. Components are function components with hooks.
-- Styling: Tailwind utilities + the tokens in `src/index.css`. Palette: deep violet / deep blue, sakura accent.
+- Styling: Tailwind utilities + the tokens in `src/index.css`. Palette: warm black, beige and brown, gold accent.
 - External links: use `externalLinkProps` (`target="_blank" rel="noopener noreferrer"`) and add the
   localized "(opens in a new tab)" text for screen readers.
 - Empty URLs (`""`) must render a disabled "coming soon" state — never an empty `href`.

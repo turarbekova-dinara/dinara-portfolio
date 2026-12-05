@@ -16,7 +16,7 @@ type Errors = Partial<Record<Field, L>>;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-/** Pure validation — also used by the docs' test cases. */
+/** Pure validation - also used by the docs' test cases. */
 export function validate(values: Record<Field, string>): Errors {
   const c = ui.sections.contact;
   const e: Errors = {};
@@ -47,10 +47,10 @@ export function Contact() {
       <div className="speed-lines pointer-events-none absolute left-1/2 top-1/3 size-[140vmax] -translate-x-1/2 -translate-y-1/2 animate-spin-slow opacity-70" aria-hidden="true" />
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
         <Reveal>
-          <p className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-violet-soft">
-            <span className="rounded-md bg-violet/20 px-2 py-0.5 ring-1 ring-violet/40">10</span>
-            <span className="font-sans text-sm normal-case tracking-[0.3em] text-blue-soft" lang="ja" aria-hidden="true">連絡</span>
-            <span className="h-px w-8 bg-gradient-to-r from-violet to-transparent" />
+          <p className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-beige">
+            <span className="rounded-md bg-caramel/20 px-2 py-0.5 ring-1 ring-caramel/40">10</span>
+            <span className="font-sans text-sm normal-case tracking-[0.3em] text-sand" lang="ja" aria-hidden="true">連絡</span>
+            <span className="h-px w-8 bg-gradient-to-r from-caramel to-transparent" />
             <span className="text-muted">{t(c.eyebrow)}</span>
           </p>
           <h2 id="contact-title" className="mt-6 max-w-4xl font-display text-[clamp(1.9rem,7.6vw,5.2rem)] leading-[1.1] [overflow-wrap:break-word] tracking-tight">
@@ -65,9 +65,20 @@ export function Contact() {
           <ContactForm hasEmail={hasEmail} />
 
           <div className="grid content-start gap-4">
+            {hasEmail && (
+              <a href={`mailto:${profile.email}`} className="panel panel-hover group flex items-center gap-4 p-5">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-caramel to-bronze">
+                  <Mail className="size-5 text-white" aria-hidden="true" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm text-muted">Email</span>
+                  <span className="block break-all font-bold">{profile.email}</span>
+                </span>
+              </a>
+            )}
             <div className="panel flex items-center gap-4 p-5">
               <span className="grid size-11 place-items-center rounded-xl bg-white/10">
-                <MapPin className="size-5 text-sakura" aria-hidden="true" />
+                <MapPin className="size-5 text-gold" aria-hidden="true" />
               </span>
               <span>
                 <span className="block text-sm text-muted">{t(c.location)}</span>
@@ -82,7 +93,7 @@ export function Contact() {
                   <>
                     <span
                       className={`grid size-11 place-items-center rounded-xl ${
-                        linked ? "bg-gradient-to-br from-violet to-blue text-white [--icon-cutout:#6d28d9]" : "bg-white/10 text-white/40 [--icon-cutout:var(--color-night)]"
+                        linked ? "bg-gradient-to-br from-caramel to-bronze text-white [--icon-cutout:#8a5a3b]" : "bg-white/10 text-white/40 [--icon-cutout:var(--color-night)]"
                       }`}
                     >
                       <BrandIcon platform={l.platform} className="size-5" />
@@ -112,7 +123,7 @@ export function Contact() {
 
             <aside className="panel p-6" aria-labelledby="privacy-title">
               <h3 id="privacy-title" className="flex items-center gap-2 font-display text-lg">
-                <ShieldCheck className="size-5 text-sakura" aria-hidden="true" /> {t(c.privacyTitle)}
+                <ShieldCheck className="size-5 text-gold" aria-hidden="true" /> {t(c.privacyTitle)}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{t(c.privacy)}</p>
             </aside>
@@ -152,36 +163,36 @@ function ContactForm({ hasEmail }: { hasEmail: boolean }) {
       setStatus("noEmail");
       return;
     }
-    const subject = encodeURIComponent(`Portfolio — ${values.name.trim()}`);
-    const body = encodeURIComponent(`${values.message.trim()}\n\n— ${values.name.trim()} (${values.email.trim()})`);
+    const subject = encodeURIComponent(`Portfolio - ${values.name.trim()}`);
+    const body = encodeURIComponent(`${values.message.trim()}\n\n- ${values.name.trim()} (${values.email.trim()})`);
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
     setStatus("sent");
   };
 
   const fieldCls = (f: Field) =>
-    `mt-2 w-full rounded-xl border bg-night/60 px-4 py-3 text-base text-white placeholder:text-muted/60 outline-none transition focus:border-violet focus:ring-2 focus:ring-violet/40 ${
-      errors[f] ? "border-sakura" : "border-line"
+    `mt-2 w-full rounded-xl border bg-night/60 px-4 py-3 text-base text-white placeholder:text-muted/60 outline-none transition focus:border-caramel focus:ring-2 focus:ring-caramel/40 ${
+      errors[f] ? "border-gold" : "border-line"
     }`;
 
   const renderError = (f: Field) =>
     errors[f] ? (
-      <p id={`${uid}-${f}-err`} className="mt-1.5 text-sm text-sakura" role="alert">
+      <p id={`${uid}-${f}-err`} className="mt-1.5 text-sm text-gold" role="alert">
         {t(errors[f]!)}
       </p>
     ) : null;
 
   return (
     <div className="panel relative overflow-hidden p-7 md:p-9">
-      <div className="absolute -right-20 -top-20 size-72 rounded-full bg-violet/30 blur-3xl" />
+      <div className="absolute -right-20 -top-20 size-72 rounded-full bg-caramel/30 blur-3xl" />
       <h3 className="relative flex items-center gap-2 font-display text-2xl">
-        <Mail className="size-6 text-sakura" aria-hidden="true" /> {t(c.formTitle)}
+        <Mail className="size-6 text-gold" aria-hidden="true" /> {t(c.formTitle)}
       </h3>
 
       <form className="relative mt-6 space-y-5" noValidate onSubmit={onSubmit}>
         {(["name", "email"] as Field[]).map((f) => (
           <div key={f}>
             <label htmlFor={`${uid}-${f}`} className="text-sm font-bold">
-              {t(f === "name" ? c.name : c.email)} <span className="text-sakura" aria-hidden="true">*</span>
+              {t(f === "name" ? c.name : c.email)} <span className="text-gold" aria-hidden="true">*</span>
             </label>
             <input
               id={`${uid}-${f}`}
@@ -208,7 +219,7 @@ function ContactForm({ hasEmail }: { hasEmail: boolean }) {
 
         <div>
           <label htmlFor={`${uid}-message`} className="text-sm font-bold">
-            {t(c.message)} <span className="text-sakura" aria-hidden="true">*</span>
+            {t(c.message)} <span className="text-gold" aria-hidden="true">*</span>
           </label>
           <textarea
             id={`${uid}-message`}
@@ -244,16 +255,16 @@ function ContactForm({ hasEmail }: { hasEmail: boolean }) {
 
         <div aria-live="polite">
           {status === "sent" && (
-            <p className="flex items-start gap-2 rounded-xl border border-violet/40 bg-violet/10 p-3 text-sm">
-              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-sakura" aria-hidden="true" />
+            <p className="flex items-start gap-2 rounded-xl border border-caramel/40 bg-caramel/10 p-3 text-sm">
+              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
               <span>
-                {t(c.success)} <a href={`mailto:${profile.email}`} className="font-bold text-violet-soft underline">{profile.email}</a>
+                {t(c.success)} <a href={`mailto:${profile.email}`} className="font-bold text-beige underline">{profile.email}</a>
               </span>
             </p>
           )}
           {status === "noEmail" && (
-            <p className="flex items-start gap-2 rounded-xl border border-blue/40 bg-blue/10 p-3 text-sm">
-              <Info className="mt-0.5 size-4 shrink-0 text-blue-soft" aria-hidden="true" />
+            <p className="flex items-start gap-2 rounded-xl border border-bronze/40 bg-bronze/10 p-3 text-sm">
+              <Info className="mt-0.5 size-4 shrink-0 text-sand" aria-hidden="true" />
               <span>{t(c.noEmail)}</span>
             </p>
           )}

@@ -85,6 +85,6 @@ Grades, exam scores, ID numbers, phone number, home address, revenue and custome
 
 - Code: [MIT](LICENSE). Personal content, texts and images © Dinara Turarbekova — not covered by the MIT licence.
 - Libraries: React, Vite, Tailwind CSS, Framer Motion (MIT) · TypeScript (Apache-2.0) · lucide-react (ISC) · simple-icons (CC0-1.0).
-- Fonts (SIL OFL 1.1): Dela Gothic One, Unbounded, Inter, JetBrains Mono via Fontsource.
+- Fonts (SIL OFL 1.1): Dela Gothic One, Rubik, Inter, JetBrains Mono via Fontsource.
 - Platform logos are trademarks of their owners and are used only to link to my own profiles.
 - Built with help from an AI coding assistant (Claude, Anthropic); every requirement, claim and line of code was reviewed by me.

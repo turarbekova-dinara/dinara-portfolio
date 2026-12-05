@@ -10,7 +10,7 @@ import { ui } from "./ui";
  *  2. otherwise the visitor's saved choice (localStorage),
  *  3. otherwise the browser language (kk / ru), falling back to Kazakh.
  * The choice updates <html lang>, the page title, the meta description
- * and the URL — without reloading the page or losing the scroll position.
+ * and the URL - without reloading the page or losing the scroll position.
  */
 
 const STORAGE_KEY = "dinara-portfolio-lang";
@@ -22,7 +22,7 @@ function detectInitialLang(): Lang {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (isLang(saved)) return saved;
   } catch {
-    /* storage can be blocked — ignore */
+    /* storage can be blocked - ignore */
   }
   const nav = (navigator.language || "").toLowerCase();
   if (nav.startsWith("ru")) return "ru";

@@ -10,13 +10,13 @@ Every item below exists in Kazakh (kk), Russian (ru) and English (en). Source fi
 | Navigation | 8 nav labels, menu buttons, skip link, language names | `i18n/ui.ts` | ✓ | ✓ | ✓ |
 | Hero | Greeting, name, role, tagline, 2 buttons | `i18n/ui.ts` | ✓ | ✓ | ✓ |
 | About | 3 paragraphs, 4 quick facts, languages, future plans | `data/profile.ts` | ✓ | ✓ | ✓ |
-| Education | KBTU, major, high school, 2 achievements, 8 subjects, 1 course, 2 extracurriculars | `data/education.ts` | ✓ | ✓ | ✓ |
+| Education | KBTU, major (Information Systems), high school (Kokpekti), 2 achievements, 6 subjects, 1 course, 2 extracurriculars | `data/education.ts` | ✓ | ✓ | ✓ |
 | Experience | 2 positions, 5 bullet points | `data/experience.ts` | ✓ | ✓ | ✓ |
 | Skills | 4 groups, 14 skills, 3 status labels | `data/skills.ts` | ✓ | ✓ | ✓ |
 | Projects | 5 projects (title, description, category) | `data/projects.ts` | ✓ | ✓ | ✓ |
 | Creative | Intro, analytics labels, 6 works, 7 categories, highlights | `data/creative.ts` | ✓ | ✓ | ✓ |
 | Journey | 5 steps | `data/creative.ts` | ✓ | ✓ | ✓ |
-| Hobbies | Music, drawing, anime, manhwa, books | `data/hobbies.ts` | ✓ | ✓ | ✓ |
+| Hobbies | Music, drawing, 5 anime, 3 manhwa (titles only), 5 other interests | `data/hobbies.ts` | ✓ | ✓ | ✓ |
 | Social | 7 accounts with descriptions | `data/socials.ts` | ✓ | ✓ | ✓ |
 | Contact | Form labels, placeholders, 4 validation messages, success/notice, privacy statement | `i18n/ui.ts` | ✓ | ✓ | ✓ |
 
@@ -32,9 +32,9 @@ Proper names (KBTU, Kaspi.kz, Funimate, JUZ40 ONLINE, tool names, anime/manhwa t
 | Platform logos (YouTube, TikTok, Instagram, Telegram, GitHub, Gumroad) | `simple-icons` npm package | CC0 1.0; brands are trademarks of their owners, used only to link to the owner's profiles |
 | LinkedIn mark | Hand-drawn simple "in" SVG in `BrandIcon.tsx` | Own work; trademark of LinkedIn |
 | UI icons | `lucide-react` | ISC licence |
-| Fonts: Dela Gothic One, Unbounded, Inter, JetBrains Mono | `@fontsource/*` packages | SIL Open Font License 1.1 |
-| Background (stars, sakura petals, speed lines, screentone) | Generated in code (`LiveBackground.tsx`, `index.css`) | Own work |
-| Photos / drawings | None yet; future drawings are the owner's own work | © Dinara Turarbekova |
+| Fonts: Dela Gothic One, Rubik, Inter, JetBrains Mono | `@fontsource/*` packages | SIL Open Font License 1.1 |
+| Background (stars, falling snow, speed lines, screentone) | Generated in code (`LiveBackground.tsx`, `index.css`) | Own work |
+| Portrait photo (`public/images/me.jpeg`) | Owner's own photo, location metadata removed before publishing | © Dinara Turarbekova |
 | Anime / manhwa | Titles only, no images | Titles are not copyrighted artwork |
 
 ## 3. Personal detail classification
@@ -43,18 +43,19 @@ Proper names (KBTU, Kaspi.kz, Funimate, JUZ40 ONLINE, tool names, anime/manhwa t
 |---|---|---|
 | Full name, city (Almaty) | Public | Needed for a professional portfolio |
 | University, major, year, grant | Public | Required by TSIS; not sensitive |
-| High school name | Public | Required by TSIS |
+| High school name and district (Kokpekti Secondary School, Kokpekti District, Abai Region) | Public | Required by TSIS; no street address |
 | Altyn Belgi award | Public | Achievement, not a grade |
 | UNT total and subject scores | **Omitted** | TSIS forbids publishing grades |
 | Course grades / transcript | **Omitted** | TSIS rule |
 | Student ID number | **Omitted** | Private identifier |
 | Phone number, home address | **Omitted** | Private |
-| Email | Public (dedicated address) | Clear contact method; personal address not exposed |
-| Personal Telegram handle | Public | Owner chose to publish it as a contact |
+| Email (turarbekovadinara5@gmail.com) | Public | Clear contact method chosen by the owner; phone not exposed |
+| Personal Telegram handle (@tt_ddina) | Public | Owner chose to publish it as a secondary contact |
 | Social profiles and their public statistics | Public | Already public; owner's own accounts |
 | Gumroad revenue, customer names and emails | **Omitted** | Financial and third-party personal data |
-| Work experience (Kirstein, Funimate, Kaspi.kz, JUZ40 ONLINE) | Public | Owner's own professional history |
+| Work experience (Kirstein, Funimate sponsorship, Kaspi freelance videos, JUZ40 ONLINE history curator), Zhasyl El programme | Public | Owner's own professional history; payment amounts omitted |
 | Teammates' names (team projects, volunteering) | **Omitted** | No permission obtained; roles described without names |
+| Own portrait photo | Public | Owner's choice; GPS/EXIF location removed |
 | Photos of other people | **Omitted** | No permission |
 
 ## 4. Privacy and ethical risk assessment

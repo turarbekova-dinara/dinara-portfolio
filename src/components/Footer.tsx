@@ -19,13 +19,13 @@ export function Footer() {
           <div>
             <p className="font-display text-5xl leading-none">
               <span className="text-gradient">dinara</span>
-              <span className="text-sakura">.</span>
+              <span className="text-gold">.</span>
             </p>
             <p className="mt-5 max-w-sm text-muted">{t(ui.hero.tagline)}</p>
           </div>
 
           <nav aria-label={t(ui.footer.sections)}>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-violet-soft">{t(ui.footer.sections)}</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-beige">{t(ui.footer.sections)}</p>
             <ul className="mt-4 grid grid-cols-2 gap-y-2 text-sm">
               {navLinks.map((l) => (
                 <li key={l.id}>
@@ -38,7 +38,7 @@ export function Footer() {
           </nav>
 
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-violet-soft">{t(ui.footer.elsewhere)}</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-beige">{t(ui.footer.elsewhere)}</p>
             <div className="mt-4">
               <SocialIconRow accounts={socials} />
             </div>

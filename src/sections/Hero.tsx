@@ -33,7 +33,7 @@ export function Hero() {
           {/* vertical katakana name */}
           <motion.span
             {...fade(0.5)}
-            className="vertical-jp absolute -left-1 top-24 hidden font-display text-lg text-sakura/80 xl:-left-14 xl:block"
+            className="vertical-jp absolute -left-1 top-24 hidden font-display text-lg text-gold/80 xl:-left-14 xl:block"
             aria-hidden="true"
           >
             ディナラ
@@ -41,11 +41,11 @@ export function Hero() {
 
           <motion.p
             {...fade(0)}
-            className="inline-flex items-center gap-3 rounded-full border border-violet/30 bg-white/[0.04] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-violet-soft backdrop-blur"
+            className="inline-flex items-center gap-3 rounded-full border border-caramel/30 bg-white/[0.04] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-beige backdrop-blur"
           >
             <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-sakura opacity-70" />
-              <span className="relative inline-flex size-2 rounded-full bg-sakura" />
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-gold opacity-70" />
+              <span className="relative inline-flex size-2 rounded-full bg-gold" />
             </span>
             {t(profile.location)} · KBTU
           </motion.p>
@@ -53,11 +53,11 @@ export function Hero() {
           <motion.h1
             {...fade(0.1)}
             id="hero-title"
-            className="mt-8 font-display text-[clamp(2.1rem,9.6vw,6.5rem)] leading-[1.05] [overflow-wrap:anywhere] tracking-tight"
+            className="mt-8 font-display text-[clamp(2rem,8.4vw,5.6rem)] leading-[1.05] [overflow-wrap:break-word] tracking-tight"
           >
             {t(ui.hero.hi)}
             <br />
-            <span className="text-gradient drop-shadow-[0_0_40px_rgb(139_92_246/0.45)]">{t(ui.hero.name)}</span>
+            <span className="text-gradient drop-shadow-[0_0_40px_rgb(196_154_108/0.45)]">{t(ui.hero.name)}</span>
           </motion.h1>
 
           <motion.p {...fade(0.2)} className="mt-8 text-lg font-bold text-white md:text-xl">
@@ -96,7 +96,7 @@ export function Hero() {
   );
 }
 
-/** Decorative "editing timeline" mixing code and video tracks — developer and creator in one picture. */
+/** Decorative "editing timeline" mixing code and video tracks - developer and creator in one picture. */
 function EditorVisual() {
   const tracks = [
     { label: "CODE", clips: [{ l: 2, w: 30, t: "html" }, { l: 36, w: 22, t: "css" }, { l: 62, w: 34, t: "react.tsx" }] },
@@ -104,31 +104,31 @@ function EditorVisual() {
     { label: "TEXT", clips: [{ l: 0, w: 18, t: "title" }, { l: 22, w: 30, t: "kinetic_type" }, { l: 56, w: 24, t: "credits" }] },
   ];
   const clipStyle = [
-    "bg-gradient-to-r from-blue to-blue-soft/80 text-night",
-    "bg-gradient-to-r from-violet to-[#a855f7] text-white",
+    "bg-gradient-to-r from-bronze to-sand/80 text-night",
+    "bg-gradient-to-r from-caramel to-[#c08a5a] text-white",
     "bg-white/15 text-ink",
   ];
 
   return (
     <div className="relative mx-auto max-w-md animate-float lg:max-w-none" aria-hidden="true">
-      <div className="absolute -inset-6 rounded-[40px] bg-gradient-to-br from-violet/40 to-blue/30 blur-3xl" />
-      <div className="panel relative p-5 shadow-[0_40px_100px_-30px_rgb(76_29_149/0.9)]">
+      <div className="absolute -inset-6 rounded-[40px] bg-gradient-to-br from-caramel/40 to-bronze/30 blur-3xl" />
+      <div className="panel relative p-5 shadow-[0_40px_100px_-30px_rgb(61_42_28/0.9)]">
         <div className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-full bg-sakura" />
-          <span className="size-2.5 rounded-full bg-violet" />
-          <span className="size-2.5 rounded-full bg-blue" />
+          <span className="size-2.5 rounded-full bg-gold" />
+          <span className="size-2.5 rounded-full bg-caramel" />
+          <span className="size-2.5 rounded-full bg-bronze" />
           <span className="ml-auto font-mono text-[10px] text-muted">portfolio.project</span>
         </div>
 
         <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-night/70 p-5">
           <pre className="font-mono text-[12px] leading-6 text-ink/85">
-            <span className="text-muted">// 私について — who I am</span>
+            <span className="text-muted">// 私について - who I am</span>
             {"\n"}
-            <span className="text-[#c084fc]">const</span> dinara = {"{"}
-            {"\n"}  student: <span className="text-sakura">"KBTU · IT"</span>,
-            {"\n"}  focus: <span className="text-sakura">"frontend"</span>,
-            {"\n"}  editingSince: <span className="text-blue-soft">2020</span>,
-            {"\n"}  learning: <span className="text-blue-soft">true</span>,
+            <span className="text-[#d8b48a]">const</span> dinara = {"{"}
+            {"\n"}  student: <span className="text-gold">"KBTU · IT"</span>,
+            {"\n"}  focus: <span className="text-gold">"frontend"</span>,
+            {"\n"}  editingSince: <span className="text-sand">2020</span>,
+            {"\n"}  learning: <span className="text-sand">true</span>,
             {"\n"}{"}"};
           </pre>
         </div>
@@ -155,8 +155,8 @@ function EditorVisual() {
               </div>
             ))}
             <div className="pointer-events-none absolute -bottom-1 -top-2 left-12 right-0">
-              <div className="absolute bottom-0 top-0 w-px animate-playhead bg-sakura shadow-[0_0_10px_#f9a8d4]">
-                <span className="absolute -left-[5px] -top-1 size-[11px] rotate-45 rounded-[2px] bg-sakura" />
+              <div className="absolute bottom-0 top-0 w-px animate-playhead bg-gold shadow-[0_0_10px_#e3b778]">
+                <span className="absolute -left-[5px] -top-1 size-[11px] rotate-45 rounded-[2px] bg-gold" />
               </div>
             </div>
           </div>
@@ -165,9 +165,9 @@ function EditorVisual() {
 
       {/* manga speech bubble */}
       <div className="absolute -bottom-10 -left-3 md:-left-8">
-        <div className="relative rounded-[22px] border-2 border-night bg-white px-5 py-3 text-night shadow-[6px_6px_0_rgb(139_92_246)]">
+        <div className="relative rounded-[22px] border-2 border-night bg-white px-5 py-3 text-night shadow-[6px_6px_0_rgb(196_154_108)]">
           <p className="font-display text-lg leading-none">コード × 編集</p>
-          <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-violet-deep">developer & creator</p>
+          <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-umber">developer & creator</p>
           <span className="absolute -top-[11px] left-8 size-5 rotate-45 border-l-2 border-t-2 border-night bg-white" />
         </div>
       </div>

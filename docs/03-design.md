@@ -13,7 +13,7 @@ or the menu button (mobile/tablet). The language switcher is in the navbar on ev
 │                 EPAM × Astana Hub course, extracurricular activities
 ├── #experience   Work experience — creator/editor (2021–now), JUZ40 ONLINE mentor (2025–2026)
 ├── #skills       Technical skills — 4 groups with learning status
-├── #projects     Projects — Kesh, Smart Study, Kazakhstan History, this portfolio, Data Analysis Labs
+├── #projects     Projects — Kesh, Smart Study, Kazakhstan History, this portfolio, University Management System (OOP, Java)
 ├── #creative     Creative portfolio — audience, real analytics, filterable video gallery, toolkit
 ├── #journey      Creative journey timeline (2020 → today)
 ├── #hobbies      Hobbies — music (Spotify), drawing, anime, manhwa, books
@@ -158,7 +158,7 @@ classDiagram
 | D1 | **React + TypeScript + Vite SPA**, built to static files | Plain HTML/CSS/JS; PHP pages on InfinityFree | + reusable components, type-checked translations, fast build. − Needs JavaScript; larger first download (~160 KB gzipped JS) than plain HTML. |
 | D2 | **Client-side i18n with typed `{kk, ru, en}` objects in one page** | Three separate HTML pages (`/kk/`, `/ru/`, `/en/`); i18n library (i18next) | + instant switching without reload, one source of truth, compiler catches missing languages, no extra dependency. − Search engines see one URL (mitigated with `?lang=`); all three languages are downloaded at once (text only, small). |
 | D3 | **`mailto:` contact form** with validation | PHP `mail()` on InfinityFree; third-party form service (Formspree) | + no server, no stored personal data, no third-party account, works on free hosting (InfinityFree blocks `mail()`). − Requires the visitor to have an email app; delivery isn't confirmed by the site. |
-| D4 | **Self-hosted fonts via @fontsource; Unbounded for KZ/RU headings** | Google Fonts CDN; one font for all languages | + works offline, no third-party requests (privacy); Unbounded contains every Kazakh letter. − Japanese decorative font adds files; mitigated by dropping legacy `.woff` copies (983 → 149 build files). |
+| D4 | **Self-hosted fonts via @fontsource; Rubik for KZ/RU headings** | Google Fonts CDN; one font for all languages | + works offline, no third-party requests (privacy); Rubik contains every Kazakh letter. − Japanese decorative font adds files; mitigated by dropping legacy `.woff` copies (983 → 149 build files). |
 | D5 | **Canvas background, paused when hidden, disabled for reduced motion** | Video background; heavy WebGL | + "live" anime atmosphere at low cost. − Some CPU use on old phones (petal count reduced below 640 px). |
 
 ## 6. Reused components and licences
@@ -172,6 +172,6 @@ classDiagram
 | framer-motion | Scroll-reveal and layout animations | MIT |
 | lucide-react | UI icons | ISC |
 | simple-icons | Brand logos | CC0-1.0 |
-| @fontsource/dela-gothic-one, unbounded, inter, jetbrains-mono | Fonts | SIL OFL 1.1 |
+| @fontsource/dela-gothic-one, rubik, inter, jetbrains-mono | Fonts | SIL OFL 1.1 |
 
 All other code was generated with an AI assistant (Claude) from the owner's requirements and reviewed/edited by the owner. Project licence: MIT (see `LICENSE`); personal content © Dinara Turarbekova.

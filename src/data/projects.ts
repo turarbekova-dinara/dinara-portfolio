@@ -2,7 +2,7 @@ import type { Project } from "./types";
 
 /**
  * ─────────────────────────────────────────────
- *  PROJECTS — only real projects, with links that are safe to publish.
+ *  PROJECTS - only real projects, with links that are safe to publish.
  *  image: screenshot in /public/images/projects/ ("" = generated cover)
  *  githubUrl / demoUrl: "" = button shown as "soon" (disabled)
  * ─────────────────────────────────────────────
@@ -10,10 +10,10 @@ import type { Project } from "./types";
 
 export const projects: Project[] = [
   {
-    title: { kk: "Kesh — билет брондау жүйесі", ru: "Kesh — система бронирования билетов", en: "Kesh — Ticket Booking System" },
+    title: { kk: "Kesh - билет брондау жүйесі", ru: "Kesh - система бронирования билетов", en: "Kesh - Ticket Booking System" },
     description: {
-      kk: "«Ақпараттық жүйелер негіздері» пәні бойынша командалық жоба (6-команда, 5 қатысушы). Іс-шараларға билет брондайтын веб-қосымша. Менің рөлім — архитектура және қауіпсіздік; сонымен қатар орын таңдау мен email арқылы құпиясөзді қалпына келтіруді жасадым.",
-      ru: "Командный проект по курсу «Основы информационных систем» (команда 6, 5 участников). Веб-приложение для бронирования билетов на мероприятия. Моя роль — архитектура и безопасность; также я сделала выбор мест и восстановление пароля по email.",
+      kk: "«Ақпараттық жүйелер негіздері» пәні бойынша командалық жоба (6-команда, 5 қатысушы). Іс-шараларға билет брондайтын веб-қосымша. Менің рөлім - архитектура және қауіпсіздік; сонымен қатар орын таңдау мен email арқылы құпиясөзді қалпына келтіруді жасадым.",
+      ru: "Командный проект по курсу «Основы информационных систем» (команда 6, 5 участников). Веб-приложение для бронирования билетов на мероприятия. Моя роль - архитектура и безопасность; также я сделала выбор мест и восстановление пароля по email.",
       en: "Team project for Basics of Information Systems (Team 6, 5 contributors). A web app for booking event tickets. My role was Architecture & Security; I also built seat selection and password reset by email.",
     },
     technologies: ["React", "TypeScript", "Supabase", "PostgreSQL"],
@@ -39,7 +39,7 @@ export const projects: Project[] = [
     isPlaceholder: false,
   },
   {
-    title: { kk: "Қазақстан тарихы — курс сайты", ru: "История Казахстана — сайт курса", en: "Kazakhstan History — Course Website" },
+    title: { kk: "Қазақстан тарихы - курс сайты", ru: "История Казахстана - сайт курса", en: "Kazakhstan History - Course Website" },
     description: {
       kk: "Апта сайынғы видео сабақтар мен тақырыптық тесттері бар 20 апталық курс сайты. Телефонда ыңғайлы әрі бөлісуге оңай.",
       ru: "Сайт 20-недельного курса по истории Казахстана с еженедельными видеоуроками и тестами по темам. Удобен на телефоне и легко делится.",
@@ -67,17 +67,17 @@ export const projects: Project[] = [
     isPlaceholder: false,
   },
   {
-    title: { kk: "Деректерді талдау зертханалары", ru: "Лабораторные по анализу данных", en: "Data Analysis Labs" },
+    title: { kk: "Университетті басқару жүйесі", ru: "Система управления университетом", en: "University Management System" },
     description: {
-      kk: "Университеттегі деректерді талдау пәні бойынша Jupyter-дегі зертханалық жұмыстар.",
-      ru: "Лабораторные работы по анализу данных в Jupyter из университетского курса.",
-      en: "Data analysis laboratory works from my university course, done in Jupyter notebooks.",
+      kk: "ООП пәні бойынша командалық Java жобасы: студент пен оқытушыға арналған интерфейстер, курстарды басқару, академиялық модельдер және деректерді файлдарда сақтау (serialization).",
+      ru: "Командный Java-проект по ООП: интерфейсы для студента и преподавателя, управление курсами, академические модели и хранение данных в файлах (сериализация).",
+      en: "Team Java project for the OOP course: student and teacher views, course management, academic models and persistent storage with serialized data files.",
     },
-    technologies: ["Python", "Jupyter Notebook"],
-    githubUrl: "https://github.com/turarbekova-dinara/DATA_ANALYSIS_LABS",
+    technologies: ["Java", "OOP", "Serialization"],
+    githubUrl: "https://github.com/turarbekova-dinara/OOP-Project",
     demoUrl: "",
     image: "",
-    category: { kk: "Оқу жұмысы", ru: "Учебная работа", en: "University coursework" },
+    category: { kk: "Университет · командалық жоба", ru: "Университет · командный проект", en: "University · team project" },
     isPlaceholder: false,
   },
 ];

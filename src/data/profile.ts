@@ -12,22 +12,22 @@ export const profile = {
   location: { kk: "Алматы, Қазақстан", ru: "Алматы, Казахстан", en: "Almaty, Kazakhstan" } as L,
 
   /**
-   * Public contact email. Leave "" until you add it — the contact form
+   * Public contact email. Leave "" until you add it - the contact form
    * then shows a friendly "coming soon" message instead of breaking.
    */
-  email: "", // ← TODO: e.g. "dinara.portfolio@gmail.com"
+  email: "turarbekovadinara5@gmail.com",
 
   /** Personal Telegram for contact (not the creator channel). */
   telegramContact: { handle: "@tt_ddina", url: "https://t.me/tt_ddina" },
 
   /** Photo in /public, e.g. "images/dinara.jpg". "" = monogram card. */
-  photo: "",
+  photo: "images/me.jpeg",
 
   about: [
     {
-      kk: "Мен — Алматыдағы KBTU-дің үшінші курс IT студентімін, университеттік грантпен оқимын. Күнім көбіне алгоритмдер туралы дәріс пен видео клиптерге толы таймлайн арасында өтеді — және бұл екі әлемнің ортақ тұсы көп екенін түсіндім.",
-      ru: "Я — студентка третьего курса IT в KBTU в Алматы, учусь на университетском гранте. Мои дни проходят между лекциями по алгоритмам и таймлайном, полным видеоклипов, — и я поняла, что у этих двух миров гораздо больше общего, чем кажется.",
-      en: "I'm a third-year IT student at KBTU in Almaty, studying on a university grant. Most days I'm somewhere between a lecture on algorithms and a timeline full of video clips — and I've learned that those two worlds have more in common than people think.",
+      kk: "Мен - Алматыдағы KBTU-дің үшінші курс IT студентімін, университеттік грантпен оқимын. Күнім көбіне алгоритмдер туралы дәріс пен видео клиптерге толы таймлайн арасында өтеді - және бұл екі әлемнің ортақ тұсы көп екенін түсіндім.",
+      ru: "Я - студентка третьего курса IT в KBTU в Алматы, учусь на университетском гранте. Мои дни проходят между лекциями по алгоритмам и таймлайном, полным видеоклипов, - и я поняла, что у этих двух миров гораздо больше общего, чем кажется.",
+      en: "I'm a third-year IT student at KBTU in Almaty, studying on a university grant. Most days I'm somewhere between a lecture on algorithms and a timeline full of video clips - and I've learned that those two worlds have more in common than people think.",
     },
     {
       kk: "Алдымен шығармашылық келді. 2020 жылы, мектепте оқып жүргенде, алғаш рет видео редакторды ашып, аниме мен манга эдиттерін жасай бастадым. Хоббиден басталған іс аудиторияға, басқаларға арналған монтаж сабақтарына, Funimate демеушілігіне және Kaspi-ге арналған өнім видеоларына ұласты.",
@@ -43,35 +43,34 @@ export const profile = {
 
   quickFacts: [
     { label: { kk: "Қала", ru: "Город", en: "Based in" }, value: { kk: "Алматы", ru: "Алматы", en: "Almaty, KZ" } },
-    { label: { kk: "Оқу", ru: "Учёба", en: "Studying" }, value: { kk: "IT · 3-курс", ru: "IT · 3 курс", en: "IT · 3rd year" } },
+    { label: { kk: "Оқу", ru: "Учёба", en: "Studying" }, value: { kk: "Ақпараттық жүйелер · 3-курс", ru: "Инф. системы · 3 курс", en: "Information Systems · 3rd year" } },
     { label: { kk: "Монтаж", ru: "Монтаж", en: "Editing since" }, value: { kk: "2020 жылдан", ru: "с 2020", en: "2020" } },
     { label: { kk: "Бағыт", ru: "Фокус", en: "Focus" }, value: { kk: "Frontend", ru: "Frontend", en: "Frontend" } },
   ] as { label: L; value: L }[],
 
-  /** Languages you speak. Edit levels as you like. */
+  /** Languages you speak. */
   languages: [
     { name: { kk: "Қазақ тілі", ru: "Казахский", en: "Kazakh" }, level: { kk: "Ана тілі", ru: "Родной", en: "Native" } },
-    { name: { kk: "Орыс тілі", ru: "Русский", en: "Russian" }, level: { kk: "Еркін", ru: "Свободно", en: "Fluent" } },
-    // ← TODO: confirm your English level
-    { name: { kk: "Ағылшын тілі", ru: "Английский", en: "English" }, level: { kk: "Жұмыс деңгейі", ru: "Рабочий уровень", en: "Working proficiency" } },
+    { name: { kk: "Орыс тілі", ru: "Русский", en: "Russian" }, level: { kk: "Жоғары орта (B2)", ru: "Выше среднего (B2)", en: "Upper-Intermediate (B2)" } },
+    { name: { kk: "Ағылшын тілі", ru: "Английский", en: "English" }, level: { kk: "Орта (B1)", ru: "Средний (B1)", en: "Intermediate (B1)" } },
   ] as { name: L; level: L }[],
 
   /** Future study and career plans. */
   futurePlans: [
     {
-      kk: "Frontend бағытында тағылымдамадан өтіп, junior frontend-әзірлеуші болу.",
-      ru: "Пройти стажировку во фронтенде и вырасти до junior frontend-разработчика.",
-      en: "Land a frontend internship and grow into a junior frontend developer.",
+      kk: "Кәсіби бағдарламалық инженер болу.",
+      ru: "Стать профессиональным программным инженером.",
+      en: "Become a professional Software Engineer.",
     },
     {
-      kk: "React пен TypeScript-ті тереңірек меңгеріп, нақты пайдаланушыларға арналған өнімдер жасау.",
-      ru: "Глубже освоить React и TypeScript и создавать продукты для реальных пользователей.",
-      en: "Go deeper into React and TypeScript and build products for real users.",
+      kk: "IT индустриясында нақты жұмыс тәжірибесін жинап, маңызды жобалар жасау.",
+      ru: "Получить реальный опыт в IT-индустрии и создавать значимые проекты.",
+      en: "Gain real-world industry experience and build meaningful projects.",
     },
     {
-      kk: "Шығармашылықты тастамай, монтаж бен дизайн тәжірибемді веб-интерфейстерге қолдану.",
-      ru: "Не бросать творчество и применять опыт монтажа и дизайна в веб-интерфейсах.",
-      en: "Keep creating, and bring my editing and design experience into web interfaces.",
+      kk: "Frontend-әзірлемеде, заманауи веб-сайттар жасауда өсіп, техникалық дағдыларымды үнемі жетілдіру.",
+      ru: "Развиваться во фронтенд-разработке и создании современных сайтов, постоянно улучшая технические навыки.",
+      en: "Grow in frontend development and modern websites, and keep improving my technical skills.",
     },
   ] as L[],
 };

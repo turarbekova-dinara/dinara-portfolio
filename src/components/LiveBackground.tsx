@@ -2,9 +2,9 @@ import { useEffect, useRef } from "react";
 
 /**
  * Fixed, full-screen animated background:
- *  – drifting violet/blue aurora blobs (CSS)
- *  – twinkling stars, falling sakura petals and the odd shooting star (canvas)
- *  – manga screentone + a soft spotlight that follows the cursor
+ *  - near-black night sky with soft warm brown glows (CSS)
+ *  - falling snow in two depth layers, faint stars and the odd shooting star (canvas)
+ *  - manga screentone + a soft spotlight that follows the cursor
  * Pauses when the tab is hidden and stays still for reduced-motion users.
  */
 export function LiveBackground() {
@@ -22,26 +22,29 @@ export function LiveBackground() {
     let h = 0;
 
     type Star = { x: number; y: number; r: number; phase: number; speed: number };
-    type Petal = { x: number; y: number; size: number; vy: number; vx: number; rot: number; vr: number; sway: number; hue: number };
+    /** depth 0..1: far flakes are small, dim and slow; near flakes are big, bright and fast */
+    type Flake = { x: number; y: number; r: number; depth: number; vy: number; drift: number; phase: number; warm: boolean };
     type Shooting = { x: number; y: number; vx: number; vy: number; life: number };
 
     let stars: Star[] = [];
-    let petals: Petal[] = [];
+    let flakes: Flake[] = [];
     let shooting: Shooting | null = null;
 
     const rand = (a: number, b: number) => a + Math.random() * (b - a);
 
-    const makePetal = (top = false): Petal => ({
-      x: rand(-50, w + 50),
-      y: top ? rand(-h, 0) : rand(0, h),
-      size: rand(5, 11),
-      vy: rand(0.25, 0.7),
-      vx: rand(-0.25, 0.35),
-      rot: rand(0, Math.PI * 2),
-      vr: rand(-0.015, 0.015),
-      sway: rand(0, Math.PI * 2),
-      hue: Math.random() < 0.6 ? 320 : 265, // pink sakura or violet petals
-    });
+    const makeFlake = (top = false): Flake => {
+      const depth = Math.random();
+      return {
+        x: rand(0, w),
+        y: top ? rand(-40, -5) : rand(0, h),
+        r: 0.5 + depth * depth * 1.6,
+        depth,
+        vy: 0.3 + depth * 0.9,
+        drift: rand(0.2, 0.8),
+        phase: rand(0, Math.PI * 2),
+        warm: Math.random() < 0.18, // a few flakes catch the warm light
+      };
+    };
 
     const resize = () => {
       w = window.innerWidth;
@@ -52,30 +55,44 @@ export function LiveBackground() {
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const area = (w * h) / 10000;
-      stars = Array.from({ length: Math.round(area * 1.4) }, () => ({
+      stars = Array.from({ length: Math.round(area * 0.6) }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: rand(0.3, 1.4),
+        r: rand(0.3, 1.1),
         phase: rand(0, Math.PI * 2),
         speed: rand(0.6, 2),
       }));
-      const petalCount = w < 640 ? 10 : 22;
-      petals = Array.from({ length: petalCount }, () => makePetal());
+      const flakeCount = Math.round(Math.min(area * 1.4, w < 640 ? 90 : 200));
+      flakes = Array.from({ length: flakeCount }, () => makeFlake());
     };
 
-    const drawPetal = (p: Petal) => {
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
+    const drawFlake = (f: Flake) => {
+      const alpha = 0.18 + f.depth * 0.55;
+      const color = f.warm ? `rgba(230, 211, 184, ${alpha})` : `rgba(246, 240, 230, ${alpha})`;
+      if (f.depth > 0.9) {
+        // near flakes get a soft glow
+        const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 2.2);
+        g.addColorStop(0, color);
+        g.addColorStop(1, "rgba(246, 240, 230, 0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = color;
       ctx.beginPath();
-      // simple sakura petal: two curves with a notch at the tip
-      const s = p.size;
-      ctx.moveTo(0, -s);
-      ctx.bezierCurveTo(s * 0.9, -s * 0.6, s * 0.7, s * 0.6, 0, s);
-      ctx.bezierCurveTo(-s * 0.7, s * 0.6, -s * 0.9, -s * 0.6, 0, -s);
-      ctx.fillStyle = `hsla(${p.hue}, 85%, 80%, 0.55)`;
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
       ctx.fill();
-      ctx.restore();
+    };
+
+    const drawStars = (t: number) => {
+      for (const s of stars) {
+        const a = 0.2 + 0.5 * Math.abs(Math.sin(t * s.speed + s.phase));
+        ctx.fillStyle = `rgba(244, 236, 225, ${a * 0.7})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
     };
 
     let t = 0;
@@ -83,25 +100,17 @@ export function LiveBackground() {
     const frame = () => {
       t += 1 / 60;
       ctx.clearRect(0, 0, w, h);
-
-      // stars
-      for (const s of stars) {
-        const a = 0.35 + 0.65 * Math.abs(Math.sin(t * s.speed + s.phase));
-        ctx.fillStyle = `rgba(226, 222, 255, ${a * 0.8})`;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      drawStars(t);
 
       // shooting star now and then
-      if (!shooting && Math.random() < 0.004) {
+      if (!shooting && Math.random() < 0.003) {
         shooting = { x: rand(w * 0.2, w), y: rand(0, h * 0.4), vx: -rand(7, 11), vy: rand(2.5, 4), life: 1 };
       }
       if (shooting) {
         const s = shooting;
         const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * 12, s.y - s.vy * 12);
-        grad.addColorStop(0, `rgba(196, 181, 253, ${s.life})`);
-        grad.addColorStop(1, "rgba(96, 165, 250, 0)");
+        grad.addColorStop(0, `rgba(230, 211, 184, ${s.life})`);
+        grad.addColorStop(1, "rgba(200, 160, 120, 0)");
         ctx.strokeStyle = grad;
         ctx.lineWidth = 1.6;
         ctx.beginPath();
@@ -114,15 +123,15 @@ export function LiveBackground() {
         if (s.life <= 0 || s.x < -100 || s.y > h + 100) shooting = null;
       }
 
-      // petals
-      for (let i = 0; i < petals.length; i++) {
-        const p = petals[i];
-        p.sway += 0.012;
-        p.x += p.vx + Math.sin(p.sway) * 0.4;
-        p.y += p.vy;
-        p.rot += p.vr;
-        if (p.y > h + 20 || p.x < -60 || p.x > w + 60) petals[i] = makePetal(true);
-        drawPetal(p);
+      // snow
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.phase += 0.01 + f.depth * 0.01;
+        f.y += f.vy;
+        f.x += Math.sin(f.phase) * f.drift * 0.6 + 0.15; // gentle sway + light wind
+        if (f.y > h + 10 || f.x > w + 10) flakes[i] = makeFlake(true);
+        else if (f.x < -10) f.x = w + 5;
+        drawFlake(f);
       }
 
       raf = requestAnimationFrame(frame);
@@ -130,13 +139,8 @@ export function LiveBackground() {
 
     const drawStatic = () => {
       ctx.clearRect(0, 0, w, h);
-      for (const s of stars) {
-        ctx.fillStyle = "rgba(226, 222, 255, 0.6)";
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      petals.forEach(drawPetal);
+      drawStars(0);
+      flakes.forEach(drawFlake);
     };
 
     resize();
@@ -170,12 +174,12 @@ export function LiveBackground() {
 
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-night" aria-hidden="true">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,#1a1250_0%,#07061a_60%)]" />
-      <div className="aurora aurora-a -left-[10vw] -top-[10vh] size-[55vw] bg-violet-deep" />
-      <div className="aurora aurora-b -right-[15vw] top-[30vh] size-[50vw] bg-blue-deep" />
-      <div className="aurora aurora-c bottom-[-20vh] left-[25vw] size-[40vw] bg-[#3b0764]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,#1c150e_0%,#0b0907_60%)]" />
+      <div className="aurora aurora-a -left-[10vw] -top-[10vh] size-[55vw] bg-umber opacity-40" />
+      <div className="aurora aurora-b -right-[15vw] top-[30vh] size-[50vw] bg-espresso opacity-25" />
+      <div className="aurora aurora-c bottom-[-20vh] left-[25vw] size-[40vw] bg-[#2a1a10] opacity-30" />
       <canvas ref={canvasRef} className="absolute inset-0" />
-      <div className="screentone absolute inset-0 opacity-25 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
+      <div className="screentone absolute inset-0 opacity-15 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
       <div className="spotlight absolute inset-0" />
     </div>
   );

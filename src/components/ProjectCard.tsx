@@ -18,7 +18,7 @@ function LinkButton({ href, label, icon }: { href: string; label: string; icon: 
       <a
         href={href}
         {...externalLinkProps}
-        className="inline-flex items-center gap-1.5 rounded-full border border-violet/40 bg-violet/10 px-3.5 py-1.5 text-xs font-bold text-ink transition-all [--icon-cutout:var(--color-night)] hover:border-violet hover:bg-violet/30 hover:shadow-[0_0_20px_-4px_rgb(139_92_246/0.8)]"
+        className="inline-flex items-center gap-1.5 rounded-full border border-caramel/40 bg-caramel/10 px-3.5 py-1.5 text-xs font-bold text-ink transition-all [--icon-cutout:var(--color-night)] hover:border-caramel hover:bg-caramel/30 hover:shadow-[0_0_20px_-4px_rgb(196_154_108/0.8)]"
       >
         {icon}
         {label}
@@ -30,7 +30,7 @@ function LinkButton({ href, label, icon }: { href: string; label: string; icon: 
     <span
       className="inline-flex cursor-default items-center gap-1.5 rounded-full border border-dashed border-white/15 px-3.5 py-1.5 text-xs text-muted/60"
       aria-disabled="true"
-      title={`${label} — ${t(ui.common.linkComingSoon)}`}
+      title={`${label} - ${t(ui.common.linkComingSoon)}`}
     >
       {icon}
       {label} · {t(ui.common.soon)}
@@ -54,20 +54,20 @@ export function ProjectCard({ project, index }: Props) {
           <GeneratedCover index={index} />
         )}
         {project.isPlaceholder && (
-          <span className="absolute left-4 top-4 rounded-full bg-sakura/90 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-night">
+          <span className="absolute left-4 top-4 rounded-full bg-gold/90 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-night">
             {t(ui.common.sample)}
           </span>
         )}
       </div>
 
       <div className="flex flex-1 flex-col p-6 md:p-7">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-blue-soft">{t(project.category)}</p>
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-sand">{t(project.category)}</p>
         <h3 className="mt-2 font-display text-2xl leading-tight">{t(project.title)}</h3>
         <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{t(project.description)}</p>
 
         <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={t(ui.sections.projects.tech)}>
           {project.technologies.map((t) => (
-            <li key={t} className="rounded-md bg-blue/15 px-2 py-1 font-mono text-[11px] text-blue-soft ring-1 ring-blue/25">
+            <li key={t} className="rounded-md bg-bronze/15 px-2 py-1 font-mono text-[11px] text-sand ring-1 ring-bronze/25">
               {t}
             </li>
           ))}
@@ -88,24 +88,24 @@ function GeneratedCover({ index }: { index: number }) {
   const kanji = ["壱", "弐", "参", "肆", "伍", "陸"][index % 6];
   return (
     <div
-      className="relative flex size-full items-center justify-center bg-gradient-to-br from-violet-deep/60 via-[#16124a] to-blue-deep/60"
+      className="relative flex size-full items-center justify-center bg-gradient-to-br from-umber/60 via-[#1e160f] to-espresso/60"
       aria-hidden="true"
     >
       <div className="speed-lines absolute inset-[-50%] animate-spin-slow opacity-80" />
       <div className="screentone absolute inset-0 opacity-30 [mask-image:linear-gradient(to_left,black,transparent)]" />
       <span className="kanji-outline absolute -left-2 bottom-0 font-display text-[8rem] leading-none">{kanji}</span>
-      <div className="relative w-[62%] rounded-xl border border-violet/40 bg-night/80 p-4 shadow-[0_10px_40px_-10px_rgb(124_58_237/0.7)] transition-transform duration-700 group-hover:-rotate-2 group-hover:scale-105">
+      <div className="relative w-[62%] rounded-xl border border-caramel/40 bg-night/80 p-4 shadow-[0_10px_40px_-10px_rgb(156_106_66/0.7)] transition-transform duration-700 group-hover:-rotate-2 group-hover:scale-105">
         <div className="mb-3 flex items-center gap-1.5">
-          <span className="size-2 rounded-full bg-sakura" />
-          <span className="size-2 rounded-full bg-violet" />
-          <span className="size-2 rounded-full bg-blue" />
+          <span className="size-2 rounded-full bg-gold" />
+          <span className="size-2 rounded-full bg-caramel" />
+          <span className="size-2 rounded-full bg-bronze" />
           <Code2 className="ml-auto size-3.5 text-muted" />
         </div>
         <div className="space-y-2">
           {lines.map((w, i) => (
             <div
               key={i}
-              className={`h-1.5 rounded-full ${i % 3 === index % 3 ? "bg-violet" : i % 2 ? "bg-blue/60" : "bg-white/15"}`}
+              className={`h-1.5 rounded-full ${i % 3 === index % 3 ? "bg-caramel" : i % 2 ? "bg-bronze/60" : "bg-white/15"}`}
               style={{ width: `${(w + index * 9) % 90 || 40}%`, marginLeft: i % 2 ? 12 : 0 }}
             />
           ))}

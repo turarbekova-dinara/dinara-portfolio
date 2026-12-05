@@ -2,7 +2,7 @@ import type { SkillGroup } from "./types";
 
 /**
  * ─────────────────────────────────────────────
- *  TECHNICAL SKILLS — learning skills, no percentages.
+ *  TECHNICAL SKILLS - learning skills, no percentages.
  *  status: "Studying" | "Using in coursework" | "Practicing"
  * ─────────────────────────────────────────────
  */
@@ -65,3 +65,6 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 export const creativeTools = ["Alight Motion", "CapCut", "VN Video Editor", "YouCut", "Funimate"];
+
+/** Tools I dream of learning next (shown in the Toolkit panel). */
+export const dreamTools = ["After Effects"];

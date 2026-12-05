@@ -9,9 +9,9 @@ const icons = [Layout, Braces, Database, Wrench];
 const jp = ["画面", "言語", "データ", "道具"];
 
 const statusStyle: Record<string, string> = {
-  Practicing: "bg-sakura shadow-[0_0_8px_#f9a8d4]",
-  "Using in coursework": "bg-violet shadow-[0_0_8px_#8b5cf6]",
-  Studying: "bg-blue shadow-[0_0_8px_#3b82f6]",
+  Practicing: "bg-gold shadow-[0_0_8px_#e3b778]",
+  "Using in coursework": "bg-caramel shadow-[0_0_8px_#c49a6c]",
+  Studying: "bg-bronze shadow-[0_0_8px_#9c6b45]",
 };
 
 export function Skills() {
@@ -36,7 +36,7 @@ export function Skills() {
                       <h3 className="font-display text-xl [overflow-wrap:anywhere] sm:text-2xl">{t(group.title)}</h3>
                       <p className="mt-1 text-sm text-muted">{t(group.description)}</p>
                     </div>
-                    <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-violet/15 text-violet-soft ring-1 ring-violet/30 transition-all duration-500 group-hover:bg-violet group-hover:text-white group-hover:shadow-[0_0_24px_rgb(139_92_246/0.8)]">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-caramel/15 text-beige ring-1 ring-caramel/30 transition-all duration-500 group-hover:bg-caramel group-hover:text-white group-hover:shadow-[0_0_24px_rgb(196_154_108/0.8)]">
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
                   </div>

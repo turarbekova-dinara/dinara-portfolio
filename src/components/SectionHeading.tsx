@@ -25,12 +25,12 @@ export function SectionHeading({ index, jp, eyebrow, heading, intro, id }: Props
       >
         {jp}
       </span>
-      <p className="relative flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-violet-soft">
-        <span className="rounded-md bg-violet/20 px-2 py-0.5 text-violet-soft ring-1 ring-violet/40">{index}</span>
-        <span className="font-sans text-sm normal-case tracking-[0.3em] text-blue-soft" lang="ja" aria-hidden="true">
+      <p className="relative flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-beige">
+        <span className="rounded-md bg-caramel/20 px-2 py-0.5 text-beige ring-1 ring-caramel/40">{index}</span>
+        <span className="font-sans text-sm normal-case tracking-[0.3em] text-sand" lang="ja" aria-hidden="true">
           {jp}
         </span>
-        <span className="h-px w-8 bg-gradient-to-r from-violet to-transparent" />
+        <span className="h-px w-8 bg-gradient-to-r from-caramel to-transparent" />
         <span className="text-muted">{t(eyebrow)}</span>
       </p>
       <h2 id={id} className="relative mt-5 font-display text-[clamp(1.6rem,6.8vw,3.2rem)] leading-[1.18] [overflow-wrap:break-word]">
