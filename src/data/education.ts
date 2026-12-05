@@ -76,6 +76,36 @@ export const subjects: { name: L; note: L; status: "completed" | "current" }[] =
     status: "completed",
   },
   {
+    name: { kk: "Бағдарламалау негіздері I–II", ru: "Принципы программирования I–II", en: "Principles of Programming I–II" },
+    note: { kk: "Бағдарламалаудың негізі: айнымалылар, циклдар, функциялар, алғашқы бағдарламалар.", ru: "Основы программирования: переменные, циклы, функции, первые программы.", en: "Programming fundamentals: variables, loops, functions, first programs." },
+    status: "completed",
+  },
+  {
+    name: { kk: "Веб-әзірлеу", ru: "Веб-разработка", en: "Web Development" },
+    note: { kk: "HTML, CSS және JavaScript арқылы веб-беттер жасау.", ru: "Создание веб-страниц на HTML, CSS и JavaScript.", en: "Building web pages with HTML, CSS and JavaScript." },
+    status: "completed",
+  },
+  {
+    name: { kk: "Дискретті құрылымдар", ru: "Дискретные структуры", en: "Discrete Structures" },
+    note: { kk: "Логика, жиындар, графтар - информатиканың математикалық негізі.", ru: "Логика, множества, графы - математическая основа информатики.", en: "Logic, sets and graphs - the maths behind computer science." },
+    status: "completed",
+  },
+  {
+    name: { kk: "Компьютерлік жүйелер архитектурасы", ru: "Архитектура компьютерных систем", en: "Computer Systems Architecture" },
+    note: { kk: "Компьютердің ішкі құрылымы: процессор, жад, деректерді ұсыну.", ru: "Как устроен компьютер: процессор, память, представление данных.", en: "How a computer works inside: processor, memory, data representation." },
+    status: "completed",
+  },
+  {
+    name: { kk: "Статистика", ru: "Статистика", en: "Statistics" },
+    note: { kk: "Сипаттамалық статистика және ықтималдық - деректерді талдауға негіз.", ru: "Описательная статистика и вероятность - основа анализа данных.", en: "Descriptive statistics and probability - a base for data analysis." },
+    status: "completed",
+  },
+  {
+    name: { kk: "Деректерді сақтау және талдау", ru: "Хранение и анализ данных", en: "Data Storage and Analysis" },
+    note: { kk: "Деректерді сақтау, өңдеу және талдау тәсілдері.", ru: "Способы хранения, обработки и анализа данных.", en: "Ways to store, process and analyse data." },
+    status: "completed",
+  },
+  {
     name: { kk: "Машиналық оқытуға кіріспе", ru: "Введение в машинное обучение", en: "Introduction to Machine Learning" },
     note: { kk: "Python-дағы ML модельдері және топтық жоба.", ru: "ML-модели на Python и групповой проект.", en: "ML models in Python and a group project." },
     status: "current",

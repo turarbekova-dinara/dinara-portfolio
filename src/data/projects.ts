@@ -61,7 +61,7 @@ export const projects: Project[] = [
     },
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS"],
     githubUrl: "https://github.com/turarbekova-dinara/dinara-portfolio",
-    demoUrl: "", // ← TODO: your InfinityFree HTTPS URL after deployment
+    demoUrl: "https://dinara-turarbekova.freedev.app/",
     image: "",
     category: { kk: "Жеке жоба", ru: "Личный проект", en: "Personal project" },
     isPlaceholder: false,
