@@ -105,7 +105,7 @@ async def main() -> None:
         sw = await m.evaluate("document.documentElement.scrollWidth")
         await m.click("button[aria-controls='mobile-menu']")
         await m.click("#mobile-menu a[href='#projects']")
-        await m.wait_for_timeout(1500)
+        await m.wait_for_timeout(3000)  # smooth scroll + position re-check on slower hosted network
         closed = await m.locator("#mobile-menu").count() == 0
         y = await m.evaluate("Math.round(document.getElementById('projects').getBoundingClientRect().top)")
         check("T12", "AC-12 NFR-01", sw <= 360 and closed and abs(y) < 120, f"scrollWidth={sw}, menu closed={closed}, projects top={y}px")

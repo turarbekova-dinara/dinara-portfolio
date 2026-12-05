@@ -30,5 +30,14 @@ export function getYouTubeId(url: string): string | null {
 
 /** Smooth-scroll to a section by id (respects reduced motion via CSS). */
 export function scrollToId(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const go = () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  go();
+  // On a slow connection images and fonts above the target can still load during the
+  // smooth scroll and push the section down. Re-check twice and correct the position.
+  for (const delay of [800, 1600]) {
+    window.setTimeout(() => {
+      const top = document.getElementById(id)?.getBoundingClientRect().top ?? 0;
+      if (Math.abs(top) > 100) go();
+    }, delay);
+  }
 }

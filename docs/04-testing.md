@@ -64,6 +64,7 @@ python tests/smoke_test.py https://<your-subdomain>.free.nf/   # hosted site
 | D-07 | Visual review of «Көкпекті», «Сүйікті» (4 Dec) | The replacement font **Unbounded** also lacked ә ғ қ ң ө ұ ү һ — but T17 still **passed**, because it only checked that the font file loaded, not that the letters exist in it (a weak AI-written test) | Checked glyph coverage of 9 fonts with fontTools; switched KZ/RU headings to **Rubik** (all 18 Kazakh letters); rewrote T17 to measure each Kazakh letter on a canvas and fail if any falls back | New T17 |
 | D-08 | Owner's phone on the live site (5 Dec) | Mobile browser "auto dark mode" repainted the beige/gold text dark brown, so the hero name and logo were barely visible | Declared `color-scheme: only dark` (meta + CSS) so the browser leaves the colours alone; switches to `only light` in the light theme | Manual re-check on phone |
 | D-09 | Screenshot review of the new light theme (5 Dec) | Speech bubble text in the hero became invisible (cream on white) because it used theme tokens on a fixed white background | Bubble uses fixed dark-on-cream colours in both themes | T19 + screenshots |
+| D-10 | T12 on the **hosted** site (5 Dec): 18/19 | Mobile menu link to Projects stopped 786 px short. Locally it passed; on the slower hosted network content above the section was still loading during the smooth scroll and pushed the target down | `scrollToId` re-checks the position after 0.8 s and 1.6 s and corrects it; T12 waits 3 s | T12 re-run on hosted site |
 
 ## 4. Security and dependability review
 
