@@ -21,6 +21,10 @@ classDiagram
     }
     class Navbar
     class LanguageSwitcher
+    class ThemeToggle {
+      +applyTheme(theme)
+      -saveTheme(theme) on click only
+    }
     class SectionHeading {
       +index, jp, eyebrow: L, heading: Heading, intro?: L
     }
@@ -40,13 +44,14 @@ classDiagram
       ProjectCard, VideoCard, SocialIconRow, BrandIcon, Button
     }
     class LiveBackground {
-      canvas: stars, petals, shooting stars
+      canvas: snow, stars, shooting stars
     }
     App *-- LanguageProvider
     App *-- Navbar
     App *-- Sections
     App *-- LiveBackground
     Navbar *-- LanguageSwitcher
+    Navbar *-- ThemeToggle
     Sections *-- SectionHeading
     Sections *-- Cards
     Sections *-- ContactForm

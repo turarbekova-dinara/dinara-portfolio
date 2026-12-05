@@ -1,12 +1,12 @@
-# Dinara Turarbekova - Personal Portfolio (KZ · RU · EN)
+# Dinara Turarbekova — Personal Portfolio (KZ · RU · EN)
 
 Personal website of **Dinara Turarbekova**, third-year IT student at KBTU (Almaty) and digital creator.
-Built for **Software Engineering - TSIS #01 "Vibe-Coded Personal Website"** through a documented AI-assisted workflow.
+Built for **Software Engineering — TSIS #01 "Vibe-Coded Personal Website"** through a documented AI-assisted workflow.
 
-- **Languages:** Қазақша · Русский · English - switcher in the top bar on every screen; `?lang=kk|ru|en` links
+- **Languages:** Қазақша · Русский · English — switcher in the top bar on every screen; `?lang=kk|ru|en` links
 - **Stack:** React 19, TypeScript (strict), Vite, Tailwind CSS v4, Framer Motion, Lucide icons
 - **Hosting:** InfinityFree free subdomain over HTTPS (static files)
-- **Live site:** *https://… (add after deployment)*
+- **Live site:** https://dinara-turarbekova.freedev.app
 
 ## Run it
 
@@ -20,7 +20,7 @@ npm run preview    # serve dist/ → http://localhost:4173
 ```
 
 Automated tests (optional, needs Python): `pip install playwright && playwright install chromium`, then
-`python tests/smoke_test.py` (local preview) or `python tests/smoke_test.py https://<live-url>/`.
+`python tests/smoke_test.py` (local preview) or `python tests/smoke_test.py https://dinara-turarbekova.freedev.app/`.
 
 ## Deploy (InfinityFree)
 

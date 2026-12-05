@@ -54,7 +54,9 @@ async def main() -> None:
 
         # T05 — education without grades
         body = await page.inner_text("body")
-        no_grades = not any(s in body for s in ["132/140", "49/50", "44/50", "UNT"])
+        # no exam scores: no "UNT" and no score-like fractions such as nn/50 or nnn/140 (values not listed here on purpose)
+        import re as _re
+        no_grades = "UNT" not in body and not _re.search(r"\b\d{1,3}\s?/\s?(50|140)\b", body)
         check("T05", "AC-05 NFR-04", no_grades and await page.is_visible("#education"), "no exam scores published")
 
         # T06 — external links safe; missing links disabled

@@ -5,10 +5,10 @@
 | Type | Tool | When |
 |---|---|---|
 | Static checks | `npm run build` (TypeScript strict `tsc -b` + Vite build) | Every change |
-| Automated end-to-end tests | `tests/smoke_test.py` (Playwright, headless Chromium) — 21 tests | Local build: 3 Dec 2026 · Hosted site: *(re-run after deployment)* |
+| Automated end-to-end tests | `tests/smoke_test.py` (Playwright, headless Chromium) — 21 tests | Local build: 3–5 Dec 2026 · Hosted site https://dinara-turarbekova.freedev.app: 5 Dec 2026, **21/21 pass** |
 | Overflow / layout scan | Playwright script checking every element at 360 px in KZ/RU/EN | 3 Dec 2026 |
-| Accessibility & performance audit | Chrome DevTools → Lighthouse (Accessibility, Best Practices, Performance) | *(run on the hosted URL, add scores + screenshot)* |
-| Manual browser tests | Chrome, Safari, Firefox (desktop) + phone | *(after deployment)* |
+| Accessibility checks | Tests T13, T14, T16, T21 + WCAG contrast ratios recalculated for both themes (agentic review R1, R3) | 5 Dec 2026 (a Lighthouse audit was not run for this release) |
+| Manual browser tests | Chrome (macOS), Safari (macOS, during the user test), Chrome on an Android phone | 5 Dec 2026, hosted site |
 | User test | One other person completes 5 tasks (section 5) | 5 Dec 2026 · 5/5 tasks completed, ≈5 min |
 
 Run the automated suite yourself:
@@ -16,42 +16,42 @@ Run the automated suite yourself:
 npm run build && npm run preview           # terminal 1
 pip install playwright && playwright install chromium
 python tests/smoke_test.py                 # terminal 2 (local)
-python tests/smoke_test.py https://<your-subdomain>.free.nf/   # hosted site
+python tests/smoke_test.py https://dinara-turarbekova.freedev.app/   # hosted site
 ```
 
 ## 2. Requirements traceability
 
-| AC | Requirement(s) | Test | How it is checked | Result (local, 3 Dec) | Result (hosted) |
+| AC | Requirement(s) | Test | How it is checked | Result (local) | Result (hosted, 5 Dec) |
 |---|---|---|---|---|---|
-| AC-01 | FR-02, FR-03 | T01 | Click РУС → `<html lang>`, `<h1>` and title change, no reload | ✅ Pass | ☐ |
-| AC-02 | FR-04 | T02 | Reload without `?lang` keeps Russian (localStorage) | ✅ Pass | ☐ |
-| AC-03 | FR-04 | T03 | Open `?lang=en` → English | ✅ Pass | ☐ |
-| AC-04 | FR-01 | T04 | Hero shows name, role, two CTA links | ✅ Pass | ☐ |
-| AC-05 | FR-05, NFR-04 | T05 | Education visible; page contains no "132/140", "49/50", "44/50", "UNT" | ✅ Pass | ☐ |
-| AC-06 | FR-07, NFR-05 | T06 | All `target=_blank` links have `noopener`; no empty `href`; missing links rendered disabled | ✅ Pass (2 disabled) | ☐ |
-| AC-07 | FR-08 | T07 | Filter "Anime edits" → 1 card, `aria-pressed=true` | ✅ Pass | ☐ |
-| AC-08 | FR-08, NFR-04 | T08 | Creative section shows public counts, no "$" | ✅ Pass | ☐ |
-| AC-09 | FR-10, NFR-03 | T09 | Empty submit → 3 errors (`role=alert`), focus on Name | ✅ Pass | ☐ |
-| AC-10 | FR-03, FR-10 | T10 | Invalid email in Kazakh → «Дұрыс email енгізіңіз…» | ✅ Pass | ☐ |
-| AC-11 | FR-10, NFR-04 | T11 | Valid submit → no POST request; mailto opens, confirmation shown | ✅ Pass | ☐ |
-| AC-12 | NFR-01, FR-11 | T12 | 360 px: `scrollWidth` = 360; menu opens → Projects → closes, scrolls | ✅ Pass | ☐ |
-| AC-13 | NFR-03 | T13 | First Tab stop = "Skip to content" | ✅ Pass | ☐ |
-| AC-14 | NFR-03 | T14 | 0 unnamed links/buttons; icon label localized (RU) | ✅ Pass | ☐ |
-| AC-15 | NFR-04 | T15 | Privacy statement present in kk/ru/en | ✅ Pass | ☐ |
-| — | NFR-03 | T16 | All images have `alt`; exactly one `<h1>` | ✅ Pass | ☐ |
-| — | NFR-08 | T17 | Each of the 18 Kazakh letters (Ә ә Ғ ғ Қ қ Ң ң Ө ө Ұ ұ Ү ү Һ һ І і) renders in the heading font, not a fallback | ✅ Pass (after D-07 fix) | ☐ |
-| — | NFR-08 | T18 | No console / page errors during the run | ✅ Pass | ☐ |
-| AC-16 | FR-13 | T19 | Theme toggle switches, persists after reload, switches back | ✅ Pass | ☐ |
-| AC-15 | NFR-04 | T20 | First visit stores no theme in `localStorage` (agentic review R2) | ✅ Pass | ☐ |
-| AC-09 | NFR-03 | T21 | Leaving one field shows only that field's error, no screen-reader alerts before submit (review R6) | ✅ Pass | ☐ |
-| — | NFR-05 | M01 | Hosted URL opens with 🔒 HTTPS; `http://` redirects to `https://` | — | ☐ |
-| — | NFR-08 | M02 | Kazakh letters display correctly on the hosted site (UTF-8) | — | ☐ |
-| — | NFR-08 | M03 | Safari + Firefox desktop: switch language, open menu, submit form | — | ☐ |
-| — | NFR-01 | M04 | Real phone: all sections readable, no sideways scroll | — | ☐ |
-| — | NFR-06 | M05 | Lighthouse Performance / Accessibility / Best Practices scores recorded | — | ☐ |
-| — | NFR-05 | M06 | Unknown path (e.g. `/abc`) → returns to home page, no server error | — | ☐ |
+| AC-01 | FR-02, FR-03 | T01 | Click РУС → `<html lang>`, `<h1>` and title change, no reload | ✅ Pass | ✅ Pass |
+| AC-02 | FR-04 | T02 | Reload without `?lang` keeps Russian (localStorage) | ✅ Pass | ✅ Pass |
+| AC-03 | FR-04 | T03 | Open `?lang=en` → English | ✅ Pass | ✅ Pass |
+| AC-04 | FR-01 | T04 | Hero shows name, role, two CTA links | ✅ Pass | ✅ Pass |
+| AC-05 | FR-05, NFR-04 | T05 | Education visible; page contains no "UNT" and no score-like fraction (e.g. nn/50) | ✅ Pass | ✅ Pass |
+| AC-06 | FR-07, NFR-05 | T06 | All `target=_blank` links have `noopener`; no empty `href`; missing links rendered disabled | ✅ Pass (2 disabled) | ✅ Pass |
+| AC-07 | FR-08 | T07 | Filter "Anime edits" → 1 card, `aria-pressed=true` | ✅ Pass | ✅ Pass |
+| AC-08 | FR-08, NFR-04 | T08 | Creative section shows public counts, no "$" | ✅ Pass | ✅ Pass |
+| AC-09 | FR-10, NFR-03 | T09 | Empty submit → 3 errors (`role=alert`), focus on Name | ✅ Pass | ✅ Pass |
+| AC-10 | FR-03, FR-10 | T10 | Invalid email in Kazakh → «Дұрыс email енгізіңіз…» | ✅ Pass | ✅ Pass |
+| AC-11 | FR-10, NFR-04 | T11 | Valid submit → no POST request; mailto opens, confirmation shown | ✅ Pass | ✅ Pass |
+| AC-12 | NFR-01, FR-11 | T12 | 360 px: `scrollWidth` = 360; menu opens → Projects → closes, scrolls | ✅ Pass | ✅ Pass (after D-10 fix) |
+| AC-13 | NFR-03 | T13 | First Tab stop = "Skip to content" | ✅ Pass | ✅ Pass |
+| AC-14 | NFR-03 | T14 | 0 unnamed links/buttons; icon label localized (RU) | ✅ Pass | ✅ Pass |
+| AC-15 | NFR-04 | T15 | Privacy statement present in kk/ru/en | ✅ Pass | ✅ Pass |
+| — | NFR-03 | T16 | All images have `alt`; exactly one `<h1>` | ✅ Pass | ✅ Pass |
+| — | NFR-08 | T17 | Each of the 18 Kazakh letters (Ә ә Ғ ғ Қ қ Ң ң Ө ө Ұ ұ Ү ү Һ һ І і) renders in the heading font, not a fallback | ✅ Pass (after D-07 fix) | ✅ Pass |
+| — | NFR-08 | T18 | No console / page errors during the run | ✅ Pass | ✅ Pass |
+| AC-16 | FR-13 | T19 | Theme toggle switches, persists after reload, switches back | ✅ Pass | ✅ Pass |
+| AC-15 | NFR-04 | T20 | First visit stores no theme in `localStorage` (agentic review R2) | ✅ Pass | ✅ Pass |
+| AC-09 | NFR-03 | T21 | Leaving one field shows only that field's error, no screen-reader alerts before submit (review R6) | ✅ Pass | ✅ Pass |
+| — | NFR-05 | M01 | Hosted URL opens with 🔒 HTTPS; `http://` redirects to `https://` | — | ✅ 🔒 padlock in Chrome (macOS, Android) and Safari |
+| — | NFR-08 | M02 | Kazakh letters display correctly on the hosted site (UTF-8) | — | ✅ (T17 on the hosted site + Kazakh screenshots) |
+| — | NFR-08 | M03 | Safari + Firefox desktop: switch language, open menu, submit form | — | ✅ Safari (user test: language, menu, form) · Firefox not tested |
+| — | NFR-01 | M04 | Real phone: all sections readable, no sideways scroll | — | ✅ Android phone; found D-08 (forced dark mode), fixed |
+| — | NFR-06 | M05 | Lighthouse Performance / Accessibility / Best Practices scores recorded | — | Not run for this release |
+| — | NFR-05 | M06 | Unknown path (e.g. `/abc`) → returns to home page, no server error | — | ☐ not checked yet |
 
-**Automated result (local): 18 / 18 passed.** Raw output: see section 6.
+**Automated result: 21 / 21 passed locally and 21 / 21 on the hosted site (5 Dec 2026).** Raw output of an earlier local run: see section 6.
 
 ## 3. Defects found and fixed
 

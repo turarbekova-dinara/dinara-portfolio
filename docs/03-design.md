@@ -16,7 +16,7 @@ or the menu button (mobile/tablet). The language switcher is in the navbar on ev
 ├── #projects     Projects — Kesh, Smart Study, Kazakhstan History, this portfolio, University Management System (OOP, Java)
 ├── #creative     Creative portfolio — audience, real analytics, filterable video gallery, toolkit
 ├── #journey      Creative journey timeline (2020 → today)
-├── #hobbies      Hobbies — music (Spotify), drawing, anime, manhwa, books
+├── #hobbies      Hobbies — music, drawing, anime, manhwa, other hobbies
 ├── #find-me      Find me online — 7 profiles
 └── #contact      Contact — validated form (mailto), location, GitHub/LinkedIn/Telegram, privacy statement
     footer        Section links, socials, AI-assistance note
@@ -52,6 +52,8 @@ or the menu button (mobile/tablet). The language switcher is in the navbar on ev
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
+Since FR-13 (iteration 3) a sun/moon theme button sits next to the language switcher on every screen size.
+
 **Mobile (390 px)**
 ```
 ┌──────────────────────────┐
@@ -78,7 +80,7 @@ or the menu button (mobile/tablet). The language switcher is in the navbar on ev
 
 Sources: [`diagrams/sequence-language-switch.mmd`](diagrams/sequence-language-switch.mmd),
 [`diagrams/component-diagram.mmd`](diagrams/component-diagram.mmd), [`diagrams/use-case.mmd`](diagrams/use-case.mmd).
-GitHub renders the blocks below automatically. Export PNGs for the report at <https://mermaid.live>.
+GitHub renders the blocks below automatically; the report contains the same diagrams rendered.
 
 ### 3.1 Sequence diagram — switching language
 
@@ -87,27 +89,30 @@ sequenceDiagram
     autonumber
     actor V as Visitor
     participant LS as LanguageSwitcher
-    participant LP as LanguageProvider
+    participant LP as LanguageProvider (React context)
     participant ST as localStorage
     participant DOM as document / URL
-    participant UI as Sections (t())
-    V->>DOM: Opens /?lang=ru
+    participant UI as Sections (useLang → t())
+
+    V->>DOM: Opens https://<site>/?lang=ru
     DOM->>LP: detectInitialLang()
-    alt ?lang valid
+    LP->>DOM: read ?lang
+    alt ?lang is kk | ru | en
         DOM-->>LP: "ru"
-    else missing
-        LP->>ST: getItem(lang)
-        Note over LP: fallback: browser language → "kk"
+    else no / invalid param
+        LP->>ST: getItem("dinara-portfolio-lang")
+        ST-->>LP: saved language or null
+        Note over LP: fallback → browser language → "kk"
     end
-    LP->>UI: lang = "ru"
-    UI-->>V: Russian page
-    V->>LS: clicks ҚАЗ
+    LP->>UI: lang = "ru" (context value)
+    UI-->>V: Page rendered in Russian
+    V->>LS: Clicks "ҚАЗ"
     LS->>LP: setLang("kk")
-    LP->>DOM: html lang, title, meta description
-    LP->>ST: setItem(lang, "kk")
-    LP->>DOM: history.replaceState(?lang=kk)
-    LP->>UI: re-render t(value) = value.kk
-    UI-->>V: Kazakh text, same scroll position
+    LP->>DOM: html lang="kk", document.title, meta description
+    LP->>ST: setItem("dinara-portfolio-lang", "kk")
+    LP->>DOM: history.replaceState(?lang=kk) — no reload
+    LP->>UI: re-render with t(value) = value.kk
+    UI-->>V: Same scroll position, Kazakh text
 ```
 
 ### 3.2 Component diagram
@@ -115,27 +120,66 @@ sequenceDiagram
 ```mermaid
 classDiagram
     direction LR
-    class App
-    class LanguageProvider { -lang: Lang; +setLang(l); +t(value: L) string }
-    class ui { <<i18n/ui.ts>> }
-    class DataFiles { <<src/data/*.ts>> }
+    class App {
+      +LanguageProvider
+      +Page()
+    }
+    class LanguageProvider {
+      -lang: Lang
+      +setLang(l: Lang)
+      +t(value: L) string
+    }
+    class ui {
+      <<i18n/ui.ts>>
+      meta, common, hero, nav, sections, footer
+    }
+    class DataFiles {
+      <<src/data/*.ts>>
+      profile, education, experience,
+      skills, projects, creative,
+      hobbies, socials, navigation
+    }
     class Navbar
     class LanguageSwitcher
-    class Sections { <<sections/*.tsx>> }
-    class ContactForm { +validate(values) Errors }
-    class Cards { <<ProjectCard, VideoCard, SocialIconRow>> }
-    class LiveBackground
+    class ThemeToggle {
+      +applyTheme(theme)
+      -saveTheme(theme) on click only
+    }
+    class SectionHeading {
+      +index, jp, eyebrow: L, heading: Heading, intro?: L
+    }
+    class Sections {
+      <<sections/*.tsx>>
+      Hero, About, Education, Experience, Skills,
+      Projects, Creative, Journey, Hobbies,
+      FindMeOnline, Contact
+    }
+    class ContactForm {
+      -values, errors, status
+      +validate(values) Errors
+      +onSubmit() mailto
+    }
+    class Cards {
+      <<components>>
+      ProjectCard, VideoCard, SocialIconRow, BrandIcon, Button
+    }
+    class LiveBackground {
+      canvas: snow, stars, shooting stars
+    }
     App *-- LanguageProvider
     App *-- Navbar
     App *-- Sections
     App *-- LiveBackground
     Navbar *-- LanguageSwitcher
+    Navbar *-- ThemeToggle
+    Sections *-- SectionHeading
     Sections *-- Cards
     Sections *-- ContactForm
     LanguageSwitcher ..> LanguageProvider : setLang()
-    Sections ..> LanguageProvider : t()
-    Sections ..> DataFiles
-    Sections ..> ui
+    Sections ..> LanguageProvider : useLang().t()
+    Sections ..> DataFiles : reads content {kk,ru,en}
+    Sections ..> ui : reads labels {kk,ru,en}
+    LanguageProvider ..> ui : title / description
 ```
 
 ## 4. Architecture

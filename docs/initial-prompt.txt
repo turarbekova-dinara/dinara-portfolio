@@ -1,3 +1,5 @@
+[Note 5 Dec 2026: exam scores in this saved prompt were replaced with "[removed]" before publishing - TSIS forbids publishing grades. Everything else is exactly as sent.]
+
 # Create My Personal Website — Dinara Turarbekova
 
 Act as a senior frontend developer, UI/UX designer, and creative portfolio designer.
@@ -16,9 +18,9 @@ I study on a university grant.
 
 My academic achievements:
 - Altyn Belgi graduate
-- UNT score: 132/140
-- Mathematics: 49/50
-- Informatics: 44/50
+- UNT score: [removed - grades are not published]
+- Mathematics: [removed - grades are not published]
+- Informatics: [removed - grades are not published]
 
 My current career direction is frontend development and software engineering. I am interested in building useful, beautiful, and functional digital products.
 
@@ -141,9 +143,9 @@ Include:
 - Third-year IT student
 - University grant
 - Altyn Belgi
-- UNT 132/140
-- Mathematics 49/50
-- Informatics 44/50
+- UNT [removed - grades are not published]
+- Mathematics [removed - grades are not published]
+- Informatics [removed - grades are not published]
 - EPAM and Astana Hub AI Frontend Developer educational program
 
 Use elegant cards, a timeline, or another creative layout.
