@@ -71,7 +71,7 @@ export function Contact() {
                   <Mail className="size-5 text-ink" aria-hidden="true" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm text-muted">Email</span>
+                  <span className="block text-sm text-muted">{t(c.emailCard)}</span>
                   <span className="block break-all font-bold">{profile.email}</span>
                 </span>
               </a>
@@ -142,11 +142,23 @@ function ContactForm({ hasEmail }: { hasEmail: boolean }) {
   const [errors, setErrors] = useState<Errors>({});
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
   const [status, setStatus] = useState<"idle" | "sent" | "noEmail">("idle");
+  const [submitted, setSubmitted] = useState(false);
+
+  /** Show errors only for fields the visitor has already reached (review finding #6). */
+  const errorsFor = (v: Record<Field, string>, seen: Partial<Record<Field, boolean>>): Errors => {
+    const all = validate(v);
+    return Object.fromEntries(Object.entries(all).filter(([k]) => seen[k as Field])) as Errors;
+  };
+  const blur = (f: Field) => {
+    const seen = { ...touched, [f]: true };
+    setTouched(seen);
+    setErrors(errorsFor(values, seen));
+  };
 
   const update = (f: Field, v: string) => {
     const next = { ...values, [f]: v };
     setValues(next);
-    if (touched[f]) setErrors(validate(next));
+    if (touched[f]) setErrors(errorsFor(next, touched));
   };
 
   const onSubmit = (e: FormEvent) => {
@@ -154,6 +166,7 @@ function ContactForm({ hasEmail }: { hasEmail: boolean }) {
     const errs = validate(values);
     setErrors(errs);
     setTouched({ name: true, email: true, message: true });
+    setSubmitted(true);
     if (Object.keys(errs).length > 0) {
       const first = (["name", "email", "message"] as Field[]).find((f) => errs[f]);
       document.getElementById(`${uid}-${first}`)?.focus();
@@ -176,7 +189,7 @@ function ContactForm({ hasEmail }: { hasEmail: boolean }) {
 
   const renderError = (f: Field) =>
     errors[f] ? (
-      <p id={`${uid}-${f}-err`} className="mt-1.5 text-sm text-gold" role="alert">
+      <p id={`${uid}-${f}-err`} className="mt-1.5 text-sm text-gold" role={submitted ? "alert" : undefined}>
         {t(errors[f]!)}
       </p>
     ) : null;
@@ -204,10 +217,7 @@ function ContactForm({ hasEmail }: { hasEmail: boolean }) {
               placeholder={f === "email" ? "name@mail.com" : t(c.namePh)}
               value={values[f]}
               onChange={(e) => update(f, e.target.value)}
-              onBlur={() => {
-                setTouched((x) => ({ ...x, [f]: true }));
-                setErrors(validate(values));
-              }}
+              onBlur={() => blur(f)}
               aria-invalid={Boolean(errors[f])}
               aria-describedby={errors[f] ? `${uid}-${f}-err` : undefined}
               aria-required="true"
@@ -228,10 +238,7 @@ function ContactForm({ hasEmail }: { hasEmail: boolean }) {
             placeholder={t(c.messagePh)}
             value={values.message}
             onChange={(e) => update("message", e.target.value)}
-            onBlur={() => {
-              setTouched((x) => ({ ...x, message: true }));
-              setErrors(validate(values));
-            }}
+            onBlur={() => blur("message")}
             aria-invalid={Boolean(errors.message)}
             aria-describedby={`${uid}-message-count${errors.message ? ` ${uid}-message-err` : ""}`}
             aria-required="true"

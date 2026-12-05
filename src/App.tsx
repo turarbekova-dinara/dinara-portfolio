@@ -15,6 +15,7 @@ import { FindMeOnline } from "./sections/FindMeOnline";
 import { Contact } from "./sections/Contact";
 import { LanguageProvider, useLang } from "./i18n/LanguageContext";
 import { ui } from "./i18n/ui";
+import { MotionConfig } from "framer-motion";
 
 function Page() {
   const { t } = useLang();
@@ -22,7 +23,7 @@ function Page() {
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-caramel focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:font-bold focus:text-night"
       >
         {t(ui.common.skip)}
       </a>
@@ -50,7 +51,10 @@ function Page() {
 export default function App() {
   return (
     <LanguageProvider>
-      <Page />
+      {/* framer-motion follows the OS "reduce motion" setting for every motion.* element (review finding #4) */}
+      <MotionConfig reducedMotion="user">
+        <Page />
+      </MotionConfig>
     </LanguageProvider>
   );
 }

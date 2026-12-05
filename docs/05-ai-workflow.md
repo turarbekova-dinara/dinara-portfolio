@@ -31,37 +31,47 @@ Instead of vague prompts, each request gave the assistant:
 | E9 | 4 Dec 2026 | Refactoring (content) | "Remove Data Analysis Labs, show my OOP project instead" (screenshot of the repo) | Project card replaced with the University Management System (Java) | Assistant described it from the repo's commit messages only; it is a team project (fork), so no individual claims were made | — | Checked the card text against the repository |
 | E10 | 4 Dec 2026 | Refactoring (design) | "Add my photo; make the style darker with snow falling, keep the violet tint"; also: After Effects as a learning goal | Darker palette, canvas snow (two depth layers) instead of sakura petals, styled photo frame with fallback, After Effects in the toolkit | First snow looked like blurry bokeh; Kazakh hero name broke mid-word in the wider font | Smaller flakes, smaller hero font | Screenshots desktop/mobile, 18/18 tests |
 | E10b | 5 Dec 2026 | Implementation (new feature) + debugging | "Where is the mode button? Let's add it now" (after the deploy); earlier: "light mode is not visible" with phone screenshots | Light theme by re-pointing the colour tokens under `data-theme="light"`, sun/moon toggle with localStorage and a pre-paint script, canvas snow turns into brown specks, test T19 | Hard-coded dark gradients and white text broke in light mode (speech bubble text invisible); phone forced-dark mode repainted beige text | Replaced hard-coded colours with tokens, kept white text only on caramel buttons, declared `color-scheme` | Screenshots desktop 1440 / mobile 360, 19/19 tests |
-| E11 | *(date)* | Agentic review | See section 3 | *(fill)* | *(fill)* | *(fill)* | *(fill)* |
+| E11 | 5 Dec 2026 | Agentic review | Prompt in section 3 (Claude Code, Opus 5.5, separate session; Copilot Free failed while its licence was provisioned) | 12 findings with file/line, severity and fix | Two HIGH issues I had missed: light-theme gold text failed WCAG contrast, and the privacy statement became untrue after the theme toggle was added | 9 accepted, 2 corrected, 1 rejected (section 3) | Re-calculated contrast myself, reproduced the form bug, `git status` clean after review, 21/21 tests |
 
 *(Add your own later exchanges here — e.g. filling TODOs, fixes after the user test, deployment problems.)*
 
 ## 3. Agentic code review
 
-Open the project in VS Code → Copilot Chat → **Agent** mode, and paste this prompt (it gives the agent the context it needs):
+**Tool:** Claude Code v2.1.337 (model Opus 5.5) in the VS Code terminal, a **separate session** that had not seen the chat in which the site was built. (GitHub Copilot Free was tried first, but its licence was still being provisioned and every request failed - see E11.) The agent ran in auto mode; afterwards `git status` showed that it had changed no files. Full prompt and answer: `docs/agentic-review.txt` (exported with `/export`).
+
+Prompt (exact):
 
 ```text
 You are reviewing my personal portfolio website for a university Software Engineering assignment (TSIS #01).
 Read AGENTS.md and docs/01-requirements.md first. Stack: React 19 + TypeScript + Vite + Tailwind CSS v4.
 Content is in src/data and src/i18n (every text is { kk, ru, en }); UI is in src/sections and src/components.
+The site is deployed at https://dinara-turarbekova.freedev.app (InfinityFree, static files + public/.htaccess).
 
 Review the code against:
-1. the requirements FR-01..FR-12 and NFR-01..NFR-08 in docs/01-requirements.md,
-2. security (input validation, external links, secrets, .htaccess),
-3. accessibility (WCAG 2.1 AA: labels, focus, aria, contrast, reduced motion),
+1. the requirements FR-01..FR-13 and NFR-01..NFR-08 in docs/01-requirements.md,
+2. security (input validation, external links, secrets, public/.htaccess),
+3. accessibility (WCAG 2.1 AA: labels, focus, aria, colour contrast in BOTH dark and light theme, reduced motion),
 4. maintainability (duplication, naming, component size, typing).
 
-Do NOT change any files. Return a numbered list of findings. For each: file + line, severity
-(high/medium/low), what is wrong, why it matters, and a concrete suggested fix.
+Do NOT change any files. Return a numbered list of at least 6 findings.
+For each: file + line, severity (high/medium/low), what is wrong, why it matters, and a concrete suggested fix.
 ```
 
-Then verify **every** important finding yourself and record your decision:
+The agent returned **12 findings** (2 high, 6 medium, 4 low) and a list of things that were already fine. Every finding was checked against the code before deciding; contrast ratios were recalculated independently with the WCAG 2.1 luminance formula.
 
-| # | Agent finding (summary) | Decision | Reason & evidence (what you checked) | Change / commit |
+| # | Agent finding (summary) | Decision | Reason & evidence (what I checked) | Change |
 |---|---|---|---|---|
-| R1 | | ✅ Accepted | | |
-| R2 | | ✅ Accepted | | |
-| R3 | | ✅ Accepted | | |
-| R4 | | ✏️ Corrected (accepted with a different fix) | | |
-| R5 | | ❌ Rejected | | |
+| R1 | #1 HIGH - gold text in the light theme is 3.24:1 on cream (form errors, dates, badges); AA needs 4.5:1 | ✅ Accepted | Recalculated: #b07a34 on #f6efe4 = 3.24:1 (fail). The suggested #8c5c24 gives 5.01:1 on cream and 5.36:1 on panels. Dark theme unchanged. | `--color-gold: #8c5c24` in the light theme (`src/index.css`) |
+| R2 | #2 HIGH - privacy statement says only the language is stored, but the theme was written to `localStorage` on every first visit | ✅ Accepted | Confirmed: `useEffect(() => applyTheme(theme))` saved the theme on mount. This made the privacy statement (AC-15) untrue - a real ethics issue. | Theme saved only inside the button's click; privacy text updated in KZ/RU/EN; NFR-04 and design/privacy docs updated; new test **T20** |
+| R3 | #3 MEDIUM - skip link is white on caramel (2.57:1 dark, 4.01:1 light) | ✅ Accepted | Recalculated 2.57:1. The first element a keyboard user meets must be readable. | Skip link uses `bg-ink text-night` (16.98:1 dark, 14.32:1 light) |
+| R4 | #4 MEDIUM - `scrollIntoView({behavior:"smooth"})` and framer-motion ignore "reduce motion"; the code comment claiming otherwise was wrong | ✅ Accepted | Confirmed: the CSS media query only stops CSS animations. | `MotionConfig reducedMotion="user"` wraps the app; `scrollToId` uses `auto` when reduced motion is on |
+| R5 | #5 MEDIUM - the D-10 re-check timers can pull the page back if the visitor scrolls within 1.6 s | ✅ Accepted | Confirmed by reading `links.ts`: timers were never cancelled. My own D-10 fix had introduced a new usability bug. | Timers cancelled on `wheel`, `touchstart` or `keydown`; T12 still passes |
+| R6 | #6 MEDIUM - leaving one form field showed "required" under all fields, each announced as `role="alert"` | ✅ Accepted | Confirmed in `Contact.tsx`: every `onBlur` ran `validate()` on all three fields, so leaving Name also showed the Email and Message errors. | Errors shown only for touched fields; `role="alert"` only after submit; new test **T21** |
+| R7 | #7 MEDIUM - no HSTS and no Content-Security-Policy in `.htaccess` | ✏️ Corrected (accepted with a different fix) | HSTS is safe and was added. A CSP needs a hash for the inline theme script and `unsafe-inline` styles for framer-motion; `vite preview` ignores `.htaccess`, so a wrong CSP could only be found on the live site and would blank it one day before the deadline. | HSTS header added now; CSP recorded as the next improvement (see reflection) |
+| R8 | #8 MEDIUM - visitor text hard-coded outside i18n ("Email", "Student · Creator", Gumroad labels, "Link", YouTube handle) | ✅ Accepted | Confirmed each place; "Student · Creator" stayed English on the KZ/RU pages (FR-03, AGENTS.md rule). | Labels moved to `ui.ts` in 3 languages; handle read from `data/socials.ts` |
+| R9 | #9 LOW - duplicated "link or coming-soon" logic in 6 components; Contact repeats the SectionHeading markup | ❌ Rejected (for this release) | True, but it is a refactor of 6 components with no visible effect; doing it one day before the deadline risks new bugs, and the behaviour is already covered by T06/T14. | Not changed; listed as future work in the reflection |
+| R10 | #10 LOW - weak types (`Record<string,string>`, `Partial<Record>` for icons, a `!` assertion) | ✅ Accepted | Confirmed; a new platform without an icon would compile and render an invisible icon. | `Record<SkillStatus,…>`, `Record<Exclude<SocialPlatform,"linkedin">,…>`, `?? LANGS[0]` instead of `!` |
+| R11 | #11 LOW - `aria-label` on a plain `<div>` and `aria-disabled` on a `<span>` have no effect | ✅ Accepted | Checked ARIA 1.2: generic elements cannot be named. | Removed both; "coming soon" added as `sr-only` text; T06 now uses a `data-link-state` attribute |
+| R12 | #12 LOW - `index.html` is English while Kazakh is the default; a comment about browser languages is wrong | ✏️ Corrected | Agent suggested `lang="kk"` in the static HTML. I kept English as the deliberate no-JavaScript fallback for crawlers and link previews (the page switches to the visitor's language on load) and fixed the comment and documented the decision. | Comment in `LanguageContext.tsx` corrected; decision documented here |
 
-Typical examples of a **rejected** suggestion: adding a heavy i18n library (adds dependency, our typed objects already catch missing translations — see design decision D2), or a PHP mail script (InfinityFree free plan blocks `mail()` — see D3).
+**Summary:** 9 accepted, 2 corrected, 1 rejected. After the changes: `npm run build` OK, **21/21** tests pass (two new tests, T20 and T21, came from this review).

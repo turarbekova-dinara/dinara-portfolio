@@ -29,7 +29,7 @@ function LinkButton({ href, label, icon }: { href: string; label: string; icon: 
   return (
     <span
       className="inline-flex cursor-default items-center gap-1.5 rounded-full border border-dashed border-white/15 px-3.5 py-1.5 text-xs text-muted/60"
-      aria-disabled="true"
+      data-link-state="soon"
       title={`${label} - ${t(ui.common.linkComingSoon)}`}
     >
       {icon}

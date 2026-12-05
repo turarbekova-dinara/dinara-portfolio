@@ -5,7 +5,7 @@
 | Type | Tool | When |
 |---|---|---|
 | Static checks | `npm run build` (TypeScript strict `tsc -b` + Vite build) | Every change |
-| Automated end-to-end tests | `tests/smoke_test.py` (Playwright, headless Chromium) — 19 tests | Local build: 3 Dec 2026 · Hosted site: *(re-run after deployment)* |
+| Automated end-to-end tests | `tests/smoke_test.py` (Playwright, headless Chromium) — 21 tests | Local build: 3 Dec 2026 · Hosted site: *(re-run after deployment)* |
 | Overflow / layout scan | Playwright script checking every element at 360 px in KZ/RU/EN | 3 Dec 2026 |
 | Accessibility & performance audit | Chrome DevTools → Lighthouse (Accessibility, Best Practices, Performance) | *(run on the hosted URL, add scores + screenshot)* |
 | Manual browser tests | Chrome, Safari, Firefox (desktop) + phone | *(after deployment)* |
@@ -42,6 +42,8 @@ python tests/smoke_test.py https://<your-subdomain>.free.nf/   # hosted site
 | — | NFR-08 | T17 | Each of the 18 Kazakh letters (Ә ә Ғ ғ Қ қ Ң ң Ө ө Ұ ұ Ү ү Һ һ І і) renders in the heading font, not a fallback | ✅ Pass (after D-07 fix) | ☐ |
 | — | NFR-08 | T18 | No console / page errors during the run | ✅ Pass | ☐ |
 | AC-16 | FR-13 | T19 | Theme toggle switches, persists after reload, switches back | ✅ Pass | ☐ |
+| AC-15 | NFR-04 | T20 | First visit stores no theme in `localStorage` (agentic review R2) | ✅ Pass | ☐ |
+| AC-09 | NFR-03 | T21 | Leaving one field shows only that field's error, no screen-reader alerts before submit (review R6) | ✅ Pass | ☐ |
 | — | NFR-05 | M01 | Hosted URL opens with 🔒 HTTPS; `http://` redirects to `https://` | — | ☐ |
 | — | NFR-08 | M02 | Kazakh letters display correctly on the hosted site (UTF-8) | — | ☐ |
 | — | NFR-08 | M03 | Safari + Firefox desktop: switch language, open menu, submit form | — | ☐ |

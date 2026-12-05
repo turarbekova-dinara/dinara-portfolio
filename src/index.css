@@ -272,7 +272,7 @@ html[data-theme="light"] {
   --color-bronze: #8a5a3b;
   --color-sand: #85654a;
   --color-espresso: #dcc6a6;
-  --color-gold: #b07a34;
+  --color-gold: #8c5c24; /* 5.0:1 on cream (WCAG AA) - review finding #1 */
 }
 html[data-theme="light"] .sky-gradient {
   background: radial-gradient(ellipse at top, #fffaf2 0%, #f6efe4 55%, #eadbc4 100%);

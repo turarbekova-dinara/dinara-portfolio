@@ -148,7 +148,7 @@ classDiagram
   4. **Style** — Tailwind CSS v4 utilities + design tokens in `src/index.css` (`@theme`).
 - **Navigation:** anchor links (`#about`, …) with smooth scrolling; `IntersectionObserver` highlights the active section; mobile menu with `aria-expanded`, closes on Escape or selection.
 - **Language switching:** see the sequence diagram. Priority: `?lang=` URL parameter → saved choice → browser language → Kazakh. Switching updates `<html lang>`, `document.title`, the meta description and the URL via `history.replaceState` — no reload, no lost scroll position.
-- **Storage:** only `localStorage["dinara-portfolio-lang"]` (wrapped in `try/catch` so blocked storage doesn't break the page). No cookies, no server storage.
+- **Storage:** only `localStorage["dinara-portfolio-lang"]` and, once the visitor presses the sun/moon button, `localStorage["dinara-portfolio-theme"]` (wrapped in `try/catch` so blocked storage doesn't break the page). No cookies, no server storage.
 - **Contact:** client-side validation (`validate()` in `Contact.tsx`) → `mailto:` link opens the visitor's email app.
 
 ## 5. Design decisions and trade-offs

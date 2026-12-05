@@ -13,6 +13,8 @@ import { useLang } from "../i18n/LanguageContext";
 import { ui } from "../i18n/ui";
 import type { CreativeCategory } from "../data/types";
 
+const youtubeHandle = creatorAccounts.find((x) => x.platform === "youtube")?.handle ?? "";
+
 export function Creative() {
   const { lang, t } = useLang();
   const s = ui.sections.creative;
@@ -70,7 +72,7 @@ export function Creative() {
               <h3 className="flex items-center gap-2 font-display text-2xl">
                 <BarChart3 className="size-6 text-gold" aria-hidden="true" /> {t(s.analytics)}
               </h3>
-              <p className="mt-2 text-sm text-muted">YouTube · @kirs1ein</p>
+              <p className="mt-2 text-sm text-muted">YouTube · {youtubeHandle}</p>
               <dl className="mt-6 grid grid-cols-2 gap-4">
                 {analytics.youtube.map((x) => (
                   <div key={x.label.en} className="rounded-2xl border border-line bg-white/[0.03] p-4">
@@ -90,9 +92,9 @@ export function Creative() {
               <p className="mt-2 text-sm text-muted">{t(s.gumroadPeriod)}</p>
               <div className="mt-6 grid grid-cols-3 gap-2 text-center sm:gap-3">
                 {[
-                  { v: nf.format(g.products), l: { kk: "өнім", ru: "продуктов", en: "products" } },
-                  { v: nf.format(g.sales), l: { kk: "сатылым", ru: "продаж", en: "sales" } },
-                  { v: nf.format(g.views), l: { kk: "қаралым", ru: "просмотров", en: "page views" } },
+                  { v: nf.format(g.products), l: ui.common.gumroadProducts },
+                  { v: nf.format(g.sales), l: ui.common.gumroadSales },
+                  { v: nf.format(g.views), l: ui.common.gumroadViews },
                 ].map((x) => (
                   <div key={x.l.en} className="rounded-2xl border border-line bg-white/[0.03] px-1.5 py-3 sm:p-3">
                     <p className="font-display text-base text-ink sm:text-2xl">{x.v}</p>

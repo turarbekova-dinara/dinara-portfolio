@@ -1,3 +1,4 @@
+import type { SkillStatus } from "../data/types";
 import { Braces, Database, Layout, Wrench } from "lucide-react";
 import { SectionHeading } from "../components/SectionHeading";
 import { Reveal } from "../components/Reveal";
@@ -8,7 +9,7 @@ import { ui } from "../i18n/ui";
 const icons = [Layout, Braces, Database, Wrench];
 const jp = ["画面", "言語", "データ", "道具"];
 
-const statusStyle: Record<string, string> = {
+const statusStyle: Record<SkillStatus, string> = {
   Practicing: "bg-gold shadow-[0_0_8px_#e3b778]",
   "Using in coursework": "bg-caramel shadow-[0_0_8px_#c49a6c]",
   Studying: "bg-bronze shadow-[0_0_8px_#9c6b45]",

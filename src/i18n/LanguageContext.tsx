@@ -8,7 +8,9 @@ import { ui } from "./ui";
  * Language handling
  *  1. ?lang=kk|ru|en in the URL wins (shareable links),
  *  2. otherwise the visitor's saved choice (localStorage),
- *  3. otherwise the browser language (kk / ru), falling back to Kazakh.
+ *  3. otherwise the browser language (ru or en), falling back to Kazakh.
+ * Without JavaScript, index.html shows the English title/description on purpose:
+ * it is the neutral fallback for crawlers and link previews (review finding #12).
  * The choice updates <html lang>, the page title, the meta description
  * and the URL - without reloading the page or losing the scroll position.
  */
@@ -45,7 +47,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const setLang = useCallback((l: Lang) => setLangState(l), []);
 
   useEffect(() => {
-    const meta = LANGS.find((x) => x.code === lang)!;
+    const meta = LANGS.find((x) => x.code === lang) ?? LANGS[0];
     document.documentElement.lang = meta.htmlLang;
     document.title = ui.meta.title[lang];
     document.querySelector('meta[name="description"]')?.setAttribute("content", ui.meta.description[lang]);

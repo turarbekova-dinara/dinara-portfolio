@@ -68,7 +68,7 @@ Proper names (KBTU, Kaspi.kz, Funimate, JUZ40 ONLINE, tool names, anime/manhwa t
 | Bias in generated text | AI writing in an inflated "expert" tone or gendered phrasing | Text rewritten in a student voice; Russian/Kazakh grammatical gender checked by the owner (e.g. «студентка», «я научилась») |
 | Account security | Leaking tokens or hosting passwords in the repo | No secrets used; `.gitignore` excludes build output; 2FA recommended on GitHub and InfinityFree; no credentials in `04_Demo.txt` |
 | Third-party data | Naming teammates or customers | Not published without permission |
-| Tracking | Analytics scripts collecting visitor data | None installed; only `localStorage` key `dinara-portfolio-lang` |
+| Tracking | Analytics scripts collecting visitor data | None installed; only `localStorage` keys `dinara-portfolio-lang` and `dinara-portfolio-theme` (theme saved only after the visitor presses the button; test T20) |
 
 ## 5. Contact method
 

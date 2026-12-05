@@ -1,0 +1,294 @@
+ ▐▛███▛█   Claude Code v2.1.337
+▝▜██████▀  Opus 5.5 · Claude Pro
+ ▝▝   ▝▝   ~/Desktop/dinara-portfolio
+
+
+❯ You are reviewing my personal portfolio website for a university Software     
+  Engineering assignment (TSIS #01).                                            
+  Read AGENTS.md and docs/01-requirements.md first. Stack: React 19 +           
+  TypeScript + Vite + Tailwind CSS v4.                                          
+  Content is in src/data and src/i18n (every text is { kk, ru, en }); UI is in  
+  src/sections and src/components.                                              
+  The site is deployed at https://dinara-turarbekova.freedev.app (InfinityFree, 
+  static files + public/.htaccess).                                             
+                                                                                
+  Review the code against:                                                      
+  1. the requirements FR-01..FR-13 and NFR-01..NFR-08 in                        
+  docs/01-requirements.md,                                                      
+  2. security (input validation, external links, secrets, public/.htaccess),    
+  3. accessibility (WCAG 2.1 AA: labels, focus, aria, colour contrast in BOTH   
+  dark and light theme, reduced motion),                                        
+  4. maintainability (duplication, naming, component size, typing).             
+                                                                                
+  Do NOT change any files. Return a numbered list of at least 6 findings.       
+  For each: file + line, severity (high/medium/low), what is wrong, why it      
+  matters, and a concrete suggested fix.                                        
+
+⏺ I'll start by reading AGENTS.md's referenced requirements and the repo
+  structure.
+
+  Searched for 1 pattern (ctrl+o to expand)
+
+⏺ Bash(for f in src/i18n/LanguageContext.tsx src/i18n/types.ts src/lib/links.ts
+      src/main.tsx src/App.tsx src/components/*.tsx; do echo "=== $f"; cat -n
+      "$f"; done)
+  ⎿  === src/i18n/LanguageContext.tsx
+          1  import { createContext, useCallback, useContext, useEffect,
+     useM
+     emo, useState } from "react";
+     … +692 lines (ctrl+o to expand)
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Bash(for f in src/sections/*.tsx; do echo "=== $f"; cat -n "$f"; done >
+      /private/tmp/claude-501/-Users-dinaraturarbekova-Desktop-dinara-portfolio/
+      eb9a6b16-9b86-44ca-…)
+  ⎿       130 src/sections/About.tsx
+          275 src/sections/Contact.tsx
+          196 src/sections/Creative.tsx
+     … +23 lines (ctrl+o to expand)
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Bash(cd /private/tmp/claude-501/-Users-dinaraturarbekova-Desktop-dinara-portfo
+      lio/eb9a6b16-9b86-44ca-9160-e62b0ee824b0/scratchpad && cat > c.py <<'EOF'
+      def lum(h):…)
+  ⎿  D muted/night                            #b8a994 on #0b0907: 8.65
+     D skip white/caramel                     #ffffff on #c49a6c: 2.57
+     D white/btn #a47148                      #ffffff on #a47148: 4.17
+     … +20 lines (ctrl+o to expand)
+  ⎿  Shell cwd was reset to 
+     /Users/dinaraturarbekova/Desktop/dinara-portfolio
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ I've reviewed the requirements, .htaccess, all components, and the contrast
+  ratios for both themes. Next I'll check the privacy text, data types, and
+  whether a headless browser is available to test the navbar at 360 px. 
+  · summary
+
+  Listed 1 directory (ctrl+o to expand)
+
+⏺ Bash(cd /private/tmp/claude-501/-Users-dinaraturarbekova-Desktop-dinara-portfo
+      lio/eb9a6b16-9b86-44ca-9160-e62b0ee824b0/scratchpad && cat >> c.py <<'EOF'
+      print("---")…)
+  ⎿  ---
+     #b07a34 on cream 3.24 on panel #fbf7f0 3.46 cream text on it 3.24
+     #94622a on cream 4.55 on panel #fbf7f0 4.87 cream text on it 4.55
+     … +6 lines (ctrl+o to expand)
+  ⎿  Shell cwd was reset to 
+     /Users/dinaraturarbekova/Desktop/dinara-portfolio
+
+⏺ Bash(grep -rn 'dangerouslySetInnerHTML\|innerHTML\|eval(' src; grep -n
+      'SocialPlatform =' -A2 src/data/types.ts; git status --short)
+  ⎿  8:export type SocialPlatform = "youtube" | "tiktok" | "instagram" | "t
+     elegram" | "github" | "linkedin" | "gumroad";
+     9-
+     10-export interface SocialAccount {
+
+⏺ I found 12 issues. Two are high severity: the gold text in the light theme
+  fails WCAG AA contrast, and the privacy statement is no longer accurate. I
+  didn't change any files (git status is clean). The contrast figures below come
+  from the WCAG 2.1 luminance formula applied to the tokens in src/index.css.
+
+  ---
+
+  1. Gold text in the light theme fails WCAG AA — HIGH
+  - Where: src/index.css:275 (--color-gold: #b07a34). It's used in:
+    - form error messages and the required * marks:
+      src/sections/Contact.tsx:179, :195, :222
+    - experience dates: src/sections/Experience.tsx:34
+    - small labels in Creative: src/sections/Creative.tsx:172, :186
+    - badges that put text-night on bg-gold: src/sections/Education.tsx:104,
+      src/components/ProjectCard.tsx:57, src/components/VideoCard.tsx:70, :89
+  - What's wrong: gold on cream (#f6efe4) is 3.24:1. Cream text on the
+    bg-gold/90 badge is 2.82:1. Small text needs 4.5:1. The dark theme is fine
+    (gold on night is 10.7:1).
+  - Why it matters: NFR-03 asks for AA. The validation messages (AC-09, AC-10)
+    are essential text, and in the light theme they are the hardest thing on the
+    page to read.
+  - Fix: in the light theme, set --color-gold: #8c5c24. That gives 5.0:1 on
+    cream, 5.4:1 on the panel, and 5.0:1 for cream text on it. Nothing in the
+    dark theme changes.
+
+  2. The privacy statement is false since FR-13 was added — HIGH
+  - Where:
+    - src/components/ThemeToggle.tsx:21 and :31
+    - src/i18n/ui.ts:277-279
+    - docs/01-requirements.md:61 (NFR-04), docs/02-privacy-ethics.md:71,
+      docs/03-design.md:151
+  - What's wrong: the statement says the site "only remembers your language
+    choice". But applyTheme writes dinara-portfolio-theme to localStorage.
+    Because useEffect(() => applyTheme(theme), [theme]) also runs on mount, this
+    happens for every visitor, even one who never touches the toggle.
+  - Why it matters: AC-15 and NFR-04 are privacy requirements a teacher will
+    check. A privacy statement that doesn't match what the site stores is a real
+    ethics and accuracy problem, not just a doc mismatch.
+  - Fix:
+    - Save only inside the button's onClick. Keep applyTheme for the DOM and
+      <meta> updates, without writing storage on mount.
+    - Update the privacy text in all three languages, e.g. "…remembers only your
+      language and colour-theme choice in your browser".
+    - Update NFR-04 and the two docs to match.
+
+  3. The skip link has low contrast — MEDIUM
+  - Where: src/App.tsx:25 (focus:bg-caramel focus:text-white)
+  - What's wrong: white on caramel is 2.57:1 in the dark theme and 4.01:1 in the
+    light theme. Both fail.
+  - Why it matters: this is the first element a keyboard user meets (AC-13).
+  - Fix: use focus:bg-ink focus:text-night, which stays high-contrast in both
+    themes because the tokens swap. Or use the dark button brown #8a5a3b with
+    white text (5.82:1).
+
+  4. Reduced-motion is bypassed by JavaScript animations — MEDIUM
+  - Where:
+    - src/lib/links.ts:33: scrollIntoView({ behavior: "smooth" })
+    - src/components/Navbar.tsx:72-76 (nav-pill spring) and :102-107 (mobile
+      menu height animation)
+    - src/sections/Creative.tsx:160-163 (layout and scale on the gallery)
+  - What's wrong: an explicit behavior: "smooth" overrides the CSS
+    scroll-behavior: auto, so the comment on line 31 ("respects reduced motion
+    via CSS") is wrong. The @media (prefers-reduced-motion) block in
+    index.css:243 only affects CSS animations, not framer-motion's JavaScript
+    animations.
+  - Why it matters: NFR-03 requires reduced-motion support. Long smooth scrolls
+    and spring animations are exactly the motion that triggers vestibular
+    problems.
+  - Fix:
+    - In scrollToId, use behavior: matchMedia("(prefers-reduced-motion: 
+      reduce)").matches ? "auto" : "smooth".
+    - Wrap the app once in <MotionConfig reducedMotion="user"> in App.tsx. That
+      covers every motion.* element, including Hero and Reveal, so their
+      separate useReducedMotion checks become unnecessary.
+
+  5. scrollToId can jump the page back after the user scrolls — MEDIUM
+  - Where: src/lib/links.ts:37-42 (the D-10 fix)
+  - What's wrong: the two setTimeout checks at 800 ms and 1600 ms are never
+    cancelled. If the visitor taps a menu item and starts scrolling within 1.6
+    s, the section moves more than 100 px from the top and go() pulls them back.
+  - Why it matters: this breaks NFR-02 (usability) on exactly the mobile flow
+    (AC-12) it was meant to fix.
+  - Fix: register one-time wheel, touchstart and keydown listeners that clear
+    both timers. Or re-check only until the scrollend event fires for the first
+    time.
+
+  6. The contact form shows errors on fields the visitor hasn't reached — MEDIUM
+  - Where: src/sections/Contact.tsx:149, :209, :233
+    (setErrors(validate(values))) and :179 (role="alert")
+  - What's wrong: validate returns errors for all three fields, and they're all
+    stored. Tabbing out of Name immediately shows "Required" under Email and
+    Message too. Each error has role="alert", so a screen reader announces two
+    or three alerts at once.
+  - Why it matters: it's confusing for sighted users and noisy for screen-reader
+    users (NFR-03). It also isn't the per-field behaviour AC-09 describes.
+  - Fix: keep only the errors for touched fields: const all = validate(next); 
+    setErrors(Object.fromEntries(Object.entries(all).filter(([k]) => 
+    touchedNext[k as Field]))). Use role="alert" only for errors produced on
+    submit; for errors shown on blur, aria-describedby with aria-invalid is
+    enough.
+
+  7. .htaccess has no CSP and no HSTS — MEDIUM
+  - Where: public/.htaccess:15-20
+  - What's wrong: HTTPS is enforced by redirect only. There is no
+    Strict-Transport-Security header and no Content-Security-Policy, so a first
+    visit over HTTP can be downgraded and nothing limits where scripts load
+    from.
+  - Why it matters: NFR-05 (security) and the security part of this review. A
+    CSP is cheap protection if a dependency is ever compromised.
+  - Fix: add the following.
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 
+  'self' 'sha256-<hash of the index.html theme script>'; style-src 'self' 
+  'unsafe-inline'; img-src 'self' https://i.ytimg.com data:; font-src 'self'; 
+  frame-ancestors 'self'; base-uri 'self'; form-action 'none'"
+    - The inline theme script in index.html needs that hash.
+    - framer-motion sets inline style attributes, which is why style-src
+      includes 'unsafe-inline'.
+    - Free hosts sometimes drop custom headers. Check with curl -I 
+      https://dinara-turarbekova.freedev.app after you upload.
+
+  8. Some visitor-facing text is hard-coded outside i18n — MEDIUM
+  - Where:
+    - src/sections/Contact.tsx:74: "Email"
+    - src/sections/About.tsx:102, :117: "Student · Creator"
+    - src/sections/Creative.tsx:93-95: inline {kk, ru, en} objects for products,
+      sales and page views, written inside the component
+    - src/sections/Creative.tsx:73: the "YouTube · @kirs1ein" handle written
+      into the JSX
+    - src/components/VideoCard.tsx:13: "Link"
+  - What's wrong: this text stays in English in the Kazakh and Russian versions,
+    or lives in a component instead of ui.ts or src/data.
+  - Why it matters: FR-03 says all essential text exists in three languages.
+    AGENTS.md §4 says "Never hard-code visitor-facing text in components".
+  - Fix: move the labels to ui.ts as {kk, ru, en}. Read the YouTube handle from
+    creatorAccounts in data/socials.ts.
+
+  9. The same patterns are copied in several places — LOW (maintainability)
+  - Where:
+    - src/sections/Contact.tsx:50-60 rebuilds the eyebrow and heading markup
+      from SectionHeading.tsx:28-40.
+    - The "linked, or disabled and coming soon" logic, including the new-tab
+      screen-reader text, is written six times: ProjectCard.tsx:14-39,
+      SocialIconRow.tsx:15-29, FindMeOnline.tsx:69-77, Contact.tsx:90-121,
+      Creative.tsx:53-61, VideoCard.tsx:104-116.
+  - Why it matters: NFR-07 asks for reusable components. Copies drift apart;
+    issue 11 is already an example.
+  - Fix:
+    - Add a size="xl" prop to SectionHeading and use it in Contact.
+    - Add one <MaybeExternalLink href label className disabledClassName>
+      component that handles externalLinkProps, the newTab text, and the
+      disabled state.
+
+  10. A few types are weaker than they should be — LOW
+  - Where:
+    - src/sections/Skills.tsx:11: Record<string, string> keyed by English status
+      strings. A renamed status fails silently and the dot loses its colour.
+    - src/components/BrandIcon.tsx:4: Partial<Record<…>>. If a new platform is
+      added to SocialPlatform without a path, it renders <path d={undefined}>,
+      an invisible icon, with no compile error.
+    - src/i18n/LanguageContext.tsx:48: a non-null assertion !.
+  - Why it matters: AGENTS.md requires strict TypeScript. Strict typing only
+    helps if the types let the compiler catch these mistakes.
+  - Fix: use Record<SkillStatus, string> and Record<Exclude<SocialPlatform, 
+    "linkedin">, string>. Replace the ! with a Record<Lang, …> lookup.
+
+  11. Two ARIA attributes are used where they have no effect — LOW
+  - Where:
+    - src/sections/FindMeOnline.tsx:76: aria-label on a plain <div> with no
+      role. ARIA 1.2 prohibits naming a generic element, so screen readers
+      ignore it.
+    - src/components/ProjectCard.tsx:32: aria-disabled on a <span> with no role,
+      which also does nothing.
+  - Why it matters: NFR-03 asks for correct aria-* on custom controls. Both
+    labels are currently ignored.
+  - Fix: remove both, since the visible "soon" text already tells the user. Or
+    add an sr-only span with the "coming soon" text.
+
+  12. The static HTML is in English while Kazakh is the default — LOW
+  - Where: index.html:2-10 (lang="en", English title and description)
+  - What's wrong: DEFAULT_LANG is kk, but crawlers, link previews and visitors
+    without JavaScript get English. Also, the comment at LanguageContext.tsx:11
+    says the browser-language check covers "kk / ru", but line 29 also matches
+    en.
+  - Why it matters: this is FR-03 page metadata, and it makes the first state of
+    the page inconsistent.
+  - Fix: either accept English as the no-JavaScript fallback and say so in the
+    docs, or set lang="kk" with the Kazakh title and description. Correct the
+    comment either way.
+
+  ---
+
+  What's already fine:
+  - No dangerouslySetInnerHTML, innerHTML or eval anywhere in src.
+  - The mailto subject and body go through encodeURIComponent, so line breaks
+    can't inject headers.
+  - Every external link uses externalLinkProps.
+  - Empty URLs render a disabled state, never an empty href.
+  - localStorage access is wrapped in try/catch.
+  - .htaccess forces HTTPS and sets nosniff and -Indexes.
+
+  I couldn't confirm the 360 px layout without a headless browser (none is
+  installed). Your docs record it as passing with screenshots, so I didn't count
+  it as a finding.
+
+✻ Baked for 2m 16s · done 1:24 PM

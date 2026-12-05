@@ -1,7 +1,8 @@
 import { siGithub, siGumroad, siInstagram, siTelegram, siTiktok, siYoutube } from "simple-icons";
 import type { SocialPlatform } from "../data/types";
 
-const paths: Partial<Record<SocialPlatform, string>> = {
+/** Every platform except LinkedIn (drawn by hand below) must have a path - the compiler checks it. */
+const paths: Record<Exclude<SocialPlatform, "linkedin">, string> = {
   youtube: siYoutube.path,
   tiktok: siTiktok.path,
   instagram: siInstagram.path,

@@ -60,7 +60,7 @@ async def main() -> None:
         # T06 — external links safe; missing links disabled
         bad_rel = await page.evaluate("[...document.querySelectorAll('a[target=_blank]')].filter(a=>!a.rel.includes('noopener')).length")
         empty_href = await page.evaluate("[...document.querySelectorAll('a')].filter(a=>!a.getAttribute('href')||a.getAttribute('href')==='#').length")
-        disabled = await page.locator("#projects [aria-disabled='true']").count()
+        disabled = await page.locator("#projects [data-link-state='soon']").count()  # aria-disabled removed (review #11)
         check("T06", "AC-06 NFR-05", bad_rel == 0 and empty_href == 0 and disabled >= 1, f"noopener ok, empty href={empty_href}, disabled buttons={disabled}")
 
         # T07 — creative filter
@@ -163,6 +163,21 @@ async def main() -> None:
         back = await page.evaluate("document.documentElement.dataset.theme || 'dark'")
         check("T19", "AC-16 NFR-03", light_attr == "light" and kept == "light" and back == "dark" and light_bg != dark_bg and "dark" in (label or ""),
               f"{dark_bg} -> {light_bg}, kept after reload={kept}, back={back}")
+
+        # T20 — review finding #2: nothing about the theme is stored unless the visitor presses the button
+        fresh = await browser.new_context(viewport={"width": 1440, "height": 900})
+        fp = await fresh.new_page()
+        await fp.goto(BASE + "?lang=en", wait_until="networkidle")
+        stored = await fp.evaluate("Object.keys(localStorage)")
+        check("T20", "AC-15 NFR-04", "dinara-portfolio-theme" not in stored, f"localStorage keys on first visit: {stored}")
+
+        # T21 — review finding #6: leaving one field shows only that field's error, without alerts
+        await fp.click("#contact input[name=name]")
+        await fp.click("#contact input[name=email]")
+        shown = await fp.locator("#contact p[id$='-err']").count()
+        alerts21 = await fp.locator("#contact [role=alert]").count()
+        check("T21", "AC-09 NFR-03", shown == 1 and alerts21 == 0, f"errors shown={shown}, alerts={alerts21} after leaving Name")
+        await fresh.close()
 
         # T18 — no JavaScript errors during the run
         check("T18", "NFR-08", len(errors) == 0, f"{len(errors)} console/page errors")

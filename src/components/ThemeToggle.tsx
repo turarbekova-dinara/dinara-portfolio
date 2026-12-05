@@ -10,13 +10,17 @@ function readTheme(): Theme {
   return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }
 
-/** Sets data-theme on <html>, keeps browser chrome in sync and remembers the choice. */
+/** Sets data-theme on <html> and keeps the browser chrome in sync (no storage). */
 export function applyTheme(theme: Theme) {
   const root = document.documentElement;
   if (theme === "light") root.dataset.theme = "light";
   else delete root.dataset.theme;
   document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", theme === "light" ? "only light" : "only dark");
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f6efe4" : "#0b0907");
+}
+
+/** Remembers the choice - called only when the visitor presses the button (privacy statement). */
+function saveTheme(theme: Theme) {
   try {
     localStorage.setItem(STORAGE_KEY, theme);
   } catch {
@@ -35,7 +39,10 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      onClick={() => setTheme(next)}
+      onClick={() => {
+        setTheme(next);
+        saveTheme(next);
+      }}
       aria-label={label}
       title={label}
       data-testid="theme-toggle"

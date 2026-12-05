@@ -71,8 +71,9 @@ function SocialCard({ account: s }: { account: SocialAccount }) {
       {body}
     </a>
   ) : (
-    <div className={`${cls} opacity-80`} aria-label={`${s.label}: ${t(ui.common.linkComingSoon)}`}>
+    <div className={`${cls} opacity-80`}>
       {body}
+      <span className="sr-only">{t(ui.common.linkComingSoon)}</span>
     </div>
   );
 }

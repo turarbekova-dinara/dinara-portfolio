@@ -6,11 +6,10 @@ import { useLang } from "../i18n/LanguageContext";
 import { ui } from "../i18n/ui";
 import { categoryLabels } from "../data/creative";
 
-const platformName: Record<CreativeWork["platform"], string> = {
+const platformName: Record<Exclude<CreativeWork["platform"], "other">, string> = {
   youtube: "YouTube",
   tiktok: "TikTok",
   instagram: "Instagram",
-  other: "Link",
 };
 
 function thumbnailFor(work: CreativeWork): string | null {
@@ -64,7 +63,7 @@ export function VideoCard({ work, index }: { work: CreativeWork; index: number }
           ) : (
             <Play className="size-3" />
           )}
-          {isStore ? "Gumroad" : platformName[work.platform]}
+          {isStore ? "Gumroad" : work.platform === "other" ? t(ui.common.otherLink) : platformName[work.platform]}
         </div>
         {work.views && (
           <span className="absolute right-4 top-5 rounded-full bg-gold/90 px-2.5 py-1 font-mono text-[10px] font-bold text-night">
@@ -107,7 +106,7 @@ export function VideoCard({ work, index }: { work: CreativeWork; index: number }
         href={work.url}
         {...externalLinkProps}
         className="group block"
-        aria-label={`${t(work.title)} - ${isStore ? "Gumroad" : platformName[work.platform]} ${t(ui.common.newTab)}`}
+        aria-label={`${t(work.title)} - ${isStore ? "Gumroad" : work.platform === "other" ? t(ui.common.otherLink) : platformName[work.platform]} ${t(ui.common.newTab)}`}
       >
         {inner}
       </a>

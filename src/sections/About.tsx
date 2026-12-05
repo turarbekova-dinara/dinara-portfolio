@@ -99,7 +99,7 @@ function Portrait() {
               ディナラ
             </span>
             <figcaption className="absolute inset-x-0 bottom-0 p-4">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-beige">Student · Creator</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-beige">{t(ui.common.roleTag)}</p>
               <p className="mt-1 font-display text-lg leading-tight text-ink">{profile.fullName}</p>
               <p className="mt-0.5 text-xs text-muted">{t(profile.location)}</p>
             </figcaption>
@@ -114,7 +114,7 @@ function Portrait() {
       <div className="speed-lines absolute inset-[-60%] animate-spin-slow" />
       <div className="screentone absolute inset-0 opacity-30 [mask-image:linear-gradient(to_top,black,transparent)]" />
       <div className="relative flex items-start justify-between">
-        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-beige">Student · Creator</p>
+        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-beige">{t(ui.common.roleTag)}</p>
         <span className="vertical-jp font-display text-lg text-ink/80" lang="ja">ディナラ</span>
       </div>
       <p className="relative font-display text-[5rem] leading-[0.8]">

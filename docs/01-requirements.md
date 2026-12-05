@@ -58,7 +58,7 @@ a validated contact form (opens the visitor's email app), public channel analyti
 | NFR-01 | Responsiveness | No horizontal scroll and readable layout at 360, 768, 1024 and 1440 px widths. |
 | NFR-02 | Usability | A visitor reaches any section in ≤ 2 clicks/taps from any position; language switch never resets the scroll position. |
 | NFR-03 | Accessibility | Semantic landmarks, one `<h1>`, `alt` on all images, visible keyboard focus, labelled form fields, `aria-*` on custom controls, reduced-motion support; target WCAG 2.1 AA contrast for body text. |
-| NFR-04 | Privacy | No cookies, trackers or analytics; only the language choice is stored in `localStorage`; no grades, IDs, phone, address, revenue or customer data published. |
+| NFR-04 | Privacy | No cookies, trackers or analytics; only the language choice and - after the visitor presses the theme button - the colour theme are stored in `localStorage`; no grades, IDs, phone, address, revenue or customer data published. |
 | NFR-05 | Security | Served over HTTPS; external links use `rel="noopener noreferrer"`; no secrets in the repository; form input is validated and never injected as HTML. |
 | NFR-06 | Performance | Production build is minified; fonts are self-hosted and split by unicode range; animations pause when the tab is hidden. |
 | NFR-07 | Maintainability | Content separated from presentation (`src/data`, `src/i18n`); TypeScript strict; reusable components; documented in README and AGENTS.md. |
