@@ -49,7 +49,7 @@ python tests/smoke_test.py https://dinara-turarbekova.freedev.app/   # hosted si
 | — | NFR-08 | M03 | Safari + Firefox desktop: switch language, open menu, submit form | — | ✅ Safari (user test: language, menu, form) · Firefox not tested |
 | — | NFR-01 | M04 | Real phone: all sections readable, no sideways scroll | — | ✅ Android phone; found D-08 (forced dark mode), fixed |
 | — | NFR-06 | M05 | Lighthouse Performance / Accessibility / Best Practices scores recorded | — | Not run for this release |
-| — | NFR-05 | M06 | Unknown path (e.g. `/abc`) → returns to home page, no server error | — | ☐ not checked yet |
+| — | NFR-05 | M06 | Unknown path (e.g. `/abc`) → returns to home page, no server error | — | ✅ home page opens (`ErrorDocument 404 /index.html`) |
 
 **Automated result: 21 / 21 passed locally and 21 / 21 on the hosted site (5 Dec 2026).** Raw output of an earlier local run: see section 6.
 
