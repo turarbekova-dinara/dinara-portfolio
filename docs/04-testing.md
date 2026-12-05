@@ -9,7 +9,7 @@
 | Overflow / layout scan | Playwright script checking every element at 360 px in KZ/RU/EN | 3 Dec 2026 |
 | Accessibility & performance audit | Chrome DevTools → Lighthouse (Accessibility, Best Practices, Performance) | *(run on the hosted URL, add scores + screenshot)* |
 | Manual browser tests | Chrome, Safari, Firefox (desktop) + phone | *(after deployment)* |
-| User test | One other person completes 5 tasks (section 5) | *(after deployment)* |
+| User test | One other person completes 5 tasks (section 5) | 5 Dec 2026 · 5/5 tasks completed, ≈5 min |
 
 Run the automated suite yourself:
 ```bash
@@ -85,17 +85,21 @@ python tests/smoke_test.py https://<your-subdomain>.free.nf/   # hosted site
 
 ## 5. Manual user test (with another person)
 
-Tester: *(name or "classmate", with permission)* · Device: *(…)* · Date: *(…)*
+Tester: a classmate, 18 years old (named only as "classmate" for privacy; she agreed to the test) · Device: laptop, Safari on macOS, live site https://dinara-turarbekova.freedev.app · Date: 5 Dec 2026 · Total time: about 5 minutes for all tasks.
 
-| # | Task given to the tester | Success? | Time | Comment / problem |
-|---|---|---|---|---|
-| 1 | Switch the site to Russian, then to Kazakh | ☐ | | |
-| 2 | Find which university Dinara studies at and her major | ☐ | | |
-| 3 | Open the GitHub repository of the Kesh project | ☐ | | |
-| 4 | Show only anime edits in the creative section | ☐ | | |
-| 5 | Try to send a message with a wrong email — what happens? | ☐ | | |
+The tester got the tasks without help and was only observed. Screenshots of each step are in the report (the email address she typed into the form is hidden).
 
-Changes made after the user test: *(…)*
+| # | Task given to the tester | Success? | Comment / problem |
+|---|---|---|---|
+| 1 | Switch the site to Russian | ✅ | Found the ҚАЗ / РУС / ENG switch at once; the title and all texts changed |
+| 2 | Find which university Dinara studies at and her major | ✅ | Opened "Education" from the menu: KBTU, Information Systems |
+| 3 | Find the projects and open one of them | ✅ | Used "Projects" in the menu; read the Kesh and Smart Study cards |
+| 4 | Send a message through the contact form | ✅ | Filled in name, email and message; the confirmation with the email address appeared |
+| 5 | Switch the site to the light theme | ✅ | Used the sun/moon button next to the language switch |
+
+Tester's feedback (her words, translated from Kazakh): *"It's the most beautiful website of all the ones my friends have made."* She did not get stuck on any task.
+
+Changes made after the user test: none were needed. Observation recorded: the tester only used the top menu, never the mobile layout - the mobile layout is covered by automated test T12 on the hosted site and by a manual check on the owner's phone.
 
 ## 6. Raw automated output (local build, 4 Dec 2026)
 

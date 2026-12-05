@@ -25,13 +25,12 @@ export const projects: Project[] = [
   },
   {
     title: { kk: "Smart Study веб-қосымшасы", ru: "Веб-приложение Smart Study", en: "Smart Study Web App" },
-    // ← TODO: add one sentence about what the app does for students
     description: {
-      kk: "Студенттерге арналған командалық веб-қосымша: Angular фронтенді және Django REST бэкенді. Ашық демо нұсқасы тек браузерде жұмыс істейді.",
-      ru: "Командное веб-приложение для студентов: фронтенд на Angular и бэкенд на Django REST. Публичная демо-версия работает только в браузере.",
-      en: "A team web app for students with an Angular frontend and a Django REST backend. The public demo runs in browser-only mode.",
+      kk: "Студенттерге арналған өнімділік қосымшасы: тапсырмалар, жазбалар, сабақ пен емтихан күнтізбесі, Pomodoro фокус-таймері, фондық дыбыстар мен оқу аналитикасы бір жерде. Командалық жоба: Angular фронтенді және Django REST бэкенді, демо нұсқасы браузерде жұмыс істейді.",
+      ru: "Приложение продуктивности для студентов: задачи, заметки, календарь занятий и экзаменов, фокус-таймер Pomodoro, фоновые звуки и аналитика учёбы в одном месте. Командный проект: фронтенд на Angular и бэкенд на Django REST, демо-версия работает в браузере.",
+      en: "A productivity app for students: tasks, notes, a class and exam calendar, a Pomodoro focus timer, ambient study sounds and study analytics in one place. Team project with an Angular frontend and a Django REST backend; the demo runs in the browser.",
     },
-    technologies: ["Angular", "Django REST", "Python"],
+    technologies: ["Angular", "TypeScript", "Django REST", "Python", "SQLite"],
     githubUrl: "https://github.com/turarbekova-dinara/smart-study-app",
     demoUrl: "https://smart-study-app-weld.vercel.app",
     image: "",
@@ -61,7 +60,7 @@ export const projects: Project[] = [
     },
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS"],
     githubUrl: "https://github.com/turarbekova-dinara/dinara-portfolio",
-    demoUrl: "", // ← TODO: your InfinityFree HTTPS URL after deployment
+    demoUrl: "https://dinara-turarbekova.freedev.app/",
     image: "",
     category: { kk: "Жеке жоба", ru: "Личный проект", en: "Personal project" },
     isPlaceholder: false,
