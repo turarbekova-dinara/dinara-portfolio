@@ -1,4 +1,4 @@
-# Dinara Turarbekova — Personal Portfolio (KZ · RU · EN)
+# Dinara Turarbekova - Personal Portfolio (KZ · RU · EN)
 
 Personal website of **Dinara Turarbekova**, third-year IT student at KBTU (Almaty) and digital creator.
 Built for **Software Engineering — TSIS #01 "Vibe-Coded Personal Website"** through a documented AI-assisted workflow.
